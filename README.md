@@ -16,8 +16,8 @@ and what is missing — and the order always leaves at **20:00**, even when part
 | **Who has the problem** | The managers of the 3 dark stores, who order fresh products every evening by gut feeling. |
 | **What it costs** | Too much ordered → products thrown away (about **4.8 %** of fresh sales, see [`ASSUMPTIONS.md`](ASSUMPTIONS.md)). Too little → "missing item" tickets and customers who leave. |
 | **The decision that changes** | How much of each fresh category to order, per store, for tomorrow. |
-| **Business metric** | € of fresh products thrown away per store per week. Target: **−25 %**. |
-| **Guardrail** | "Missing item" tickets per 100 orders. Must not go up. |
+| **Business metric** | **Total cost of the fresh order** per store per week: € thrown away (at purchase price) + € of stock-outs (lost margin + 0.50 € penalty). Target: below the fallback. Backtest: **−3 %** ([`docs/backtest.md`](docs/backtest.md)). |
+| **Guardrails** | Neither part may go up vs the fallback: € thrown away (backtest −2 %) and missing units per 100 orders (backtest −5 %; in production: "missing item" tickets per 100 orders). |
 | **Baseline** | The fallback order: average of the same weekday over the last 4 weeks. |
 
 ---

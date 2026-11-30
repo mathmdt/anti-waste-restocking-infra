@@ -25,8 +25,12 @@ One page, not graded. Keep it at the root of the repository until the oral (sess
 
 ## The KPIs (step 2)
 
-- **Business metric:** € of fresh products thrown away per store per week. **Target: −25%.**
-- **Guardrail:** stockout rate, measured by "missing item" tickets per 100 orders. It must not go up.
+- **Business metric:** total cost of the fresh order per store per week = € thrown away + € of stock-outs
+  (lost margin + penalty). **Target: below the fallback; backtest −3 %.** Changed on 30 Nov after the
+  backtest: the first target (−25 % of € thrown away) is not reachable without raising stock-outs (see
+  `docs/DECISIONS.md`, D2); it stays a hypothesis for the pilot.
+- **Guardrails:** neither part goes up vs the fallback: € thrown away, and stock-outs (missing units per 100
+  orders in the backtest; "missing item" tickets per 100 orders in production).
 - **How we prove it moved:** backtest over the same weeks, model against the fallback ("same weekday, last 4
   weeks"); in production, one pilot store against the other two over the same period.
 

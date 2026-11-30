@@ -32,11 +32,17 @@ check proves is that no other day got one.
 
 | What we measured | Before | After | Where and how | Date |
 | --- | --- | --- | --- | --- |
-| € thrown away per store per week | fallback: ........ | model: ........ | `analysis/backtest.py` | |
-| "Missing item" tickets per 100 orders | fallback: ........ | model: ........ | `analysis/backtest.py` | |
+| **Total cost per store per week (business metric)** | fallback: 322.4 € | model: **313.2 € (−3 %)** | `python analysis/backtest.py` → `docs/backtest.md` | 2026-11-30 |
+| € thrown away per store per week | fallback: 191.6 € | model: 188.2 € (−2 %) | same | 2026-11-30 |
+| Missing units per 100 orders | fallback: 36.8 | model: 35.1 (−5 %) | same | 2026-11-30 |
+| Days with a stock-out (store × category) | fallback: 41.6 % | model: 41.0 % | same | 2026-11-30 |
 | Pipeline duration (18:30 run) | | | pipeline logs | |
 
-What surprised us: ........
+What surprised us: the model barely beats the fallback. With the catalogue's mean prices (bread 3.40 €, fruit-veg
+2.82 €, dairy 3.54 €) and a 40 % margin, a missing unit costs less than a thrown one (bread: Cu 1.86 € < Co
+2.04 €), so the critical ratio is 0.47–0.49: the newsvendor orders close to the median, which is close to the
+fallback's mean. We expected the opposite (Cu > Co, ratio 0.58 with a 1.20 € baguette). Backtest setup: seed 42,
+309 scored days (2026-01-01 .. 2026-11-05), 3 stores × 3 categories, same days for both policies.
 
 ### Module 2: the 20:00 order (restock, outbox, queue)
 
@@ -73,18 +79,28 @@ once-a-day decision) · a spreadsheet filled by the manager (no measurement, no 
 
 ### D2 · Quantile forecast + newsvendor, compared with "same weekday, last 4 weeks"
 
-Date and session: ........
+Date and session: 30 Nov, after the backtest (step 2)
 
-**The decision.** Order the demand quantile at the ratio Cu / (Cu + Co) per category.
+**The decision.** Order the demand quantile at the ratio Cu / (Cu + Co) per category, and judge it on the
+**total cost** (€ thrown + € missing), not on € thrown alone. Our first KPI was "−25 % of € thrown away"; the
+backtest shows the model cannot reach it without raising stock-outs, so the business metric became the total
+cost, with € thrown and stock-outs as two guardrails that must not go up.
 
-**The options we dropped.** Order the average forecast (ignores the cost asymmetry) · a gradient-boosting model
-(only worth it if it beats the empirical quantile in the backtest).
+**The options we dropped.** Keep "−25 % of waste" and lower the stock-out penalty until it is reached: at 0 €
+the model throws away 22 % less but misses 19 % more units, the guardrail breaks, and tuning an assumption to hit a
+target is not a result (sensitivity table in `docs/backtest.md`) · order the average forecast (ignores the cost
+asymmetry) · a gradient-boosting model (only worth it if it beats the empirical quantile in the backtest).
 
-**Our number.** ........
+**Our number.** Total cost −3 % (322.4 € → 313.2 € per store per week), € thrown −2 %, missing units −5 %:
+`python analysis/backtest.py`, 2026-11-30.
 
-**What breaks first.** ........
+**What breaks first.** The size of the gain: demand per store × day × category is noisy (standard deviation 35–48
+% of the mean), so the 4-week average is already a fair guess and the 8-week quantile adds little. The −25 % stays
+a hypothesis to test in the pilot (one store against the other two), where the baseline is the manager's gut
+feeling, not our fallback.
 
-**With ten times more customers.** ........
+**With ten times more customers.** Demand per store-day grows, relative noise shrinks, and the quantile becomes
+more precise; the computation stays a few seconds (the backtest regenerates and scores a year in about 7 s).
 
 ### D3 · The order goes through an outbox and a queue
 

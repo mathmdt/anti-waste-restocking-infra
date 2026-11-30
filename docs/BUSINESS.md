@@ -25,8 +25,13 @@ today? What does your product change, and how will we know?
 
 | | What | Today (fallback, backtest) | Target |
 | --- | --- | --- | --- |
-| Business metric | € of fresh products thrown away per store per week | ........ | −25 % |
-| Guardrail | "missing item" tickets per 100 orders | ........ | not higher |
+| Business metric | total cost per store per week: € thrown away (purchase price) + € missing (margin + 0.50 €) | 322.4 € | below the fallback — backtest: **313.2 € (−3 %)** |
+| Guardrail 1 | € thrown away per store per week | 191.6 € | not higher — backtest: 188.2 € (−2 %) |
+| Guardrail 2 | missing units per 100 orders (production: "missing item" tickets per 100 orders) | 36.8 | not higher — backtest: 35.1 (−5 %) |
+
+Measured with `python analysis/backtest.py` on 30 Nov 2026 (seed 42, 44 weeks, 3 stores, same days for both
+policies): [`backtest.md`](backtest.md). Why the metric is the total cost and not "−25 % of waste": D2 in
+[`DECISIONS.md`](DECISIONS.md).
 
 - **Proof:** backtest over the same weeks, model against the fallback. In production: one pilot store against
   the other two for 4 weeks.
@@ -42,7 +47,7 @@ today? What does your product change, and how will we know?
 | Penalty per missing unit | 0.50 € | Assumed, `ASSUMPTIONS.md` §2 |
 | Fresh sales per store per day | ........ | Course data (generated lines) |
 
-- **Wrong by half:** with a waste rate of 2.4 %, the monthly pain and the −25 % gain are halved
+- **Wrong by half:** with a waste rate of 2.4 %, the monthly pain and the gain are halved
   (........ € instead of ........ €). Does the product still pay for its running cost? ........
 
 ## Risks
