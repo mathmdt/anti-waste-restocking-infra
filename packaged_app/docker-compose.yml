@@ -1,0 +1,52 @@
+# Anti-waste restocking — one command: docker compose up -d --build --wait
+# TODO: replace the postgres, minio, notify and hub blocks with the ones from the course lab (same images,
+# same healthchecks), so that only our three folders (generator, pipeline, restock) are new.
+
+services:
+  postgres:
+    image: postgres:16
+    environment:
+      POSTGRES_USER: popote
+      POSTGRES_PASSWORD: popote
+      POSTGRES_DB: popote
+    volumes: [db_data:/var/lib/postgresql/data]
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U popote"]
+      interval: 5s
+      retries: 10
+    # private: no published port
+
+  minio:                                  # the lake (bucket)
+    image: minio/minio
+    command: server /data
+    volumes: [bucket_data:/data]
+    # private
+
+  generator:                              # job: runs once, then exits
+    build: ./generator
+    volumes: [../world:/world:ro, ./data:/data]
+    depends_on:
+      postgres: {condition: service_healthy}
+    restart: "no"
+
+  pipeline:                               # job: the 18:30 DAG
+    build: ./pipeline
+    environment:
+      DATABASE_URL: postgresql://popote:popote@postgres:5432/popote
+    depends_on:
+      postgres: {condition: service_healthy}
+
+  restock:                                # service: holds the 20:00 deadline
+    build: ./restock
+    environment:
+      DATABASE_URL: postgresql://popote:popote@postgres:5432/popote
+    ports: ["127.0.0.1:8060:8060"]        # the manager's screen
+    depends_on:
+      postgres: {condition: service_healthy}
+
+  # notify: TODO copy from the lab (reads the queue, sends to supplier + manager)
+  # hub:    TODO copy from the lab (dashboard on 127.0.0.1:8000)
+
+volumes:
+  db_data:
+  bucket_data:

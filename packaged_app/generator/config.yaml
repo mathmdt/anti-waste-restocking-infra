@@ -1,0 +1,36 @@
+# Generator settings. Every value is explained and sourced in ../../ASSUMPTIONS.md: change both together.
+seed: 42
+
+paths:
+  world: ../world                  # the course data, read only
+  orders: ../world/orders.csv      # TODO: check the real file name and columns in world/
+  products: ../world/products.json
+  tickets: ../world/tickets.csv    # "missing item" tickets; TODO: check name and columns
+
+columns:                           # TODO: map to the real column names of the course data
+  order_id: order_id
+  store: store_id
+  date: placed_at
+  total: total
+  n_items: n_items
+
+categories:
+  bread:
+    waste_rate: 0.080              # ASSUMPTIONS §1
+    share_of_fresh_spend: 0.30     # ASSUMPTIONS §3 (proposal)
+    shelf_life_days: [1, 1]
+    weekend_uplift: 0.30           # +30 % on Sat and Sun
+  fruit_veg:
+    waste_rate: 0.048
+    share_of_fresh_spend: 0.45
+    shelf_life_days: [3, 5]
+    weekend_uplift: 0.0
+  dairy:
+    waste_rate: 0.015
+    share_of_fresh_spend: 0.25
+    shelf_life_days: [10, 20]
+    weekend_uplift: 0.0
+
+fresh_share_of_order: [0.30, 0.40] # share of an order's total spent on fresh products
+gross_margin: 0.40                 # purchase price = selling price x (1 - margin)
+stockout_penalty_eur: 0.50         # added to the lost margin (Cu)
