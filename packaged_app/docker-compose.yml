@@ -3,17 +3,27 @@
 # same healthchecks), so that only our three folders (generator, pipeline, restock) are new.
 
 services:
-  postgres:
-    image: postgres:16
+  db:
+    # From the course lab 7 (same image, same healthcheck). Postgres runs world/db/01_schema.sql, 02_seed.sql
+    # (the course's orders, tickets) and then our db/03_restock.sql, once, on an empty volume (db_data).
+    image: pgvector/pgvector:0.8.7-pg16-bookworm@sha256:0dd3149a06e4579a0d70d8fef9945636cd514005e7237deb27f9b67886f8dc4f
     environment:
-      POSTGRES_USER: popote
-      POSTGRES_PASSWORD: popote
       POSTGRES_DB: popote
-    volumes: [db_data:/var/lib/postgresql/data]
+      POSTGRES_USER: popote
+      POSTGRES_PASSWORD: ${DB_PASSWORD:-popote-local-only}
+    command: ["postgres", "-c", "shared_buffers=256MB"]
+    shm_size: 1gb
+    volumes:
+      - db_data:/var/lib/postgresql/data
+      - ../world/db/01_schema.sql:/docker-entrypoint-initdb.d/01_schema.sql:ro
+      - ../world/db/02_seed.sql:/docker-entrypoint-initdb.d/02_seed.sql:ro
+      - ./db/03_restock.sql:/docker-entrypoint-initdb.d/03_restock.sql:ro
+      - ../world/data:/world/data:ro
     healthcheck:
-      test: ["CMD-SHELL", "pg_isready -U popote"]
-      interval: 5s
-      retries: 10
+      test: ["CMD", "pg_isready", "-h", "127.0.0.1", "-U", "popote", "-d", "popote"]
+      start_period: 120s
+      start_interval: 1s
+      interval: 30s
     # private: no published port
 
   minio:                                  # the lake (bucket)
@@ -22,27 +32,30 @@ services:
     volumes: [bucket_data:/data]
     # private
 
-  generator:                              # job: runs once, then exits
+  generator:                              # job: generates, loads into Postgres, runs the checks, then exits
     build: ./generator
-    volumes: [../world:/world:ro, ./data:/data]
+    environment:
+      DATABASE_URL: postgresql://popote:${DB_PASSWORD:-popote-local-only}@db:5432/popote
+      WORLD_DIR: /world
+    volumes: [../world:/world:ro]
     depends_on:
-      postgres: {condition: service_healthy}
+      db: {condition: service_healthy}
     restart: "no"
 
   pipeline:                               # job: the 18:30 DAG
     build: ./pipeline
     environment:
-      DATABASE_URL: postgresql://popote:popote@postgres:5432/popote
+      DATABASE_URL: postgresql://popote:${DB_PASSWORD:-popote-local-only}@db:5432/popote
     depends_on:
-      postgres: {condition: service_healthy}
+      db: {condition: service_healthy}
 
   restock:                                # service: holds the 20:00 deadline
     build: ./restock
     environment:
-      DATABASE_URL: postgresql://popote:popote@postgres:5432/popote
+      DATABASE_URL: postgresql://popote:${DB_PASSWORD:-popote-local-only}@db:5432/popote
     ports: ["127.0.0.1:8060:8060"]        # the manager's screen
     depends_on:
-      postgres: {condition: service_healthy}
+      db: {condition: service_healthy}
 
   # notify: TODO copy from the lab (reads the queue, sends to supplier + manager)
   # hub:    TODO copy from the lab (dashboard on 127.0.0.1:8000)

@@ -2,9 +2,9 @@
 seed: 42
 
 paths:
-  world: ../world                            # the course data, read only (mounted at /world in compose)
-  customers: ../world/data/customers.json    # customers with their store, orders and tickets (nested)
-  products: ../world/data/products.json      # 400 products, 10 categories, price_eur
+  world: ../../world                         # the course data, read only (relative to this file; /world in compose)
+  customers: ../../world/data/customers.json    # customers with their store, orders and tickets (nested)
+  products: ../../world/data/products.json      # 400 products, 10 categories, price_eur
 
 # customers.json: {"today": "2026-11-06", "customers": [{"id", "store", ..., "orders": [...], "tickets": [...]}]}
 # Postgres (world/db/01_schema.sql) holds the same data: orders(order_id, customer_id, placed_at, total_eur,
@@ -43,3 +43,4 @@ categories:
 fresh_share_of_order: [0.30, 0.40] # share of an order's total spent on fresh products
 gross_margin: 0.40                 # purchase price = selling price x (1 - margin)
 stockout_penalty_eur: 0.50         # added to the lost margin (Cu)
+stockout_missing_share: [0.05, 0.15] # on a stock-out day, units missing = 5-15 % of the category's sales (ASSUMPTIONS §3)

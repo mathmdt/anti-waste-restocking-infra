@@ -1,4 +1,5 @@
-pandas
-numpy
-pyarrow
-pyyaml
+pandas==2.2.3
+numpy==2.1.3
+pyarrow==18.1.0
+pyyaml==6.0.2
+psycopg[binary]==3.2.3

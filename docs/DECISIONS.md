@@ -9,6 +9,25 @@ measured it and say where (command, notebook cell, dashboard panel) and when.
 
 ## Our numbers
 
+### Module 0: the generated data (professor's three checks)
+
+Measured on 2026-11-30 at 15:23 CET, seed 42, on the course data (33,364 orders, 2025-11-06 .. 2026-11-05).
+Command: `cd packaged_app && docker compose up --build generator` (the generator loads Postgres, then runs
+`checks.py` on the loaded tables; a failed check makes the container exit 1).
+
+| Check | Result | Status |
+| --- | --- | --- |
+| 1. Generated lines never exceed the real order | 0 of 33,364 orders over their real total, 0 over their item count; 31,643 orders hold fresh products; fresh share of spend: mean 34.9 %, max 100 % | PASS |
+| 2. Weekend effect on bread (+30 % claimed) | bread units per order: 1.032 Mon–Fri, 1.341 Sat–Sun → **+29.9 %** | PASS |
+| 3. Stock-out days = "missing item" ticket days | 129 generated stock-out store-days, 129 ticket store-days, 129 in both, 0 without ticket, 0 ticket without stock-out (of 1,095 store-days) | PASS |
+| 4. (ours) Realised waste rate vs sourced rate | bread **7.65 %** (8.0 %) · fruit-veg **4.39 %** (4.8 %) · dairy **1.48 %** (1.5 %); tolerance ±20 % of the rate | PASS |
+| Same data on every run | 126,331 order lines, 3,285 stock rows; fingerprint `order_lines=7946b5efcd66e9db daily_stock=2edb26512840abf8`, identical on two local runs (byte-identical Parquet) and two compose runs (identical md5 of both Postgres tables) | PASS |
+
+What surprised us: the realised waste rates are a little under the sourced ones (fruit-veg 4.39 % for 4.8 %),
+because on a stock-out day the category throws nothing away. Check 3 holds by construction: the generator
+places stock-outs on the ticket days (the tickets are the only stock-out signal the course data has); what the
+check proves is that no other day got one.
+
 ### Module 1: data pipeline and forecast
 
 | What we measured | Before | After | Where and how | Date |

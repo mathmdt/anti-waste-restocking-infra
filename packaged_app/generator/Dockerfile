@@ -3,4 +3,4 @@ WORKDIR /app
 COPY requirements.txt .
 RUN pip install --no-cache-dir -r requirements.txt
 COPY . .
-CMD ["python", "generate.py", "--config", "config.yaml", "--out", "/data"]
+CMD ["sh", "-c", "python generate.py --config config.yaml && python checks.py --config config.yaml"]

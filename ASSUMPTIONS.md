@@ -52,6 +52,9 @@ exceeds about 4 days in 10.
 | Stock-outs | days where generated evening stock hits 0 | Course data | They match days with "missing item" tickets |
 | History length | the whole period of the course's orders (at least 8 weeks) | Course data | Needed for 8 same-weekday quantiles |
 | Random seed | 42 | Rule | Same data on every run |
+| Category of a stock-out | the "missing item" ticket does not say which product: one category is drawn per ticket store-day, weighted by the spend split (30 / 45 / 25) | Assumed | `checks.py` check 3 |
+| Size of a stock-out | units missing = 5–15 % of the category's sales that day | Assumed | — (only feeds `demand = sold + missing`) |
+| One batch per day | each day's delivery is one batch; what is left at closing is thrown at its expiry, nothing carries over to the next day (the same one-period view as the newsvendor) | Assumed (simplification) | `daily_stock.thrown`, `expiry_day` |
 
 ## 4. Operations
 
