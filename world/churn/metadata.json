@@ -1,0 +1,57 @@
+{
+  "name": "churn-xgb",
+  "version": "1.0",
+  "trained_on": "2026-11-06",
+  "predicts": "probability that the customer does NOT order in the next 30 days",
+  "features": [
+    "recency_days",
+    "orders_30d",
+    "orders_90d",
+    "orders_365d",
+    "avg_basket_eur",
+    "tenure_days",
+    "late_share_90d",
+    "avg_delay_last5_min",
+    "complaints_90d",
+    "days_since_complaint",
+    "delivery_minutes"
+  ],
+  "at_risk_above": 0.6,
+  "examples": {
+    "train": 3629,
+    "test": 1180,
+    "churn_share": 0.392
+  },
+  "auc": {
+    "train": 0.863,
+    "test": 0.845,
+    "recency_only_baseline": 0.823
+  },
+  "ms_per_prediction_1_core": 0.154,
+  "xgboost": "2.1.4",
+  "params": {
+    "objective": "binary:logistic",
+    "eval_metric": "auc",
+    "max_depth": 3,
+    "eta": 0.1,
+    "subsample": 0.8,
+    "colsample_bytree": 0.8,
+    "min_child_weight": 20,
+    "seed": 2026,
+    "nthread": 4
+  },
+  "rounds": 100,
+  "importance_gain": {
+    "recency_days": 0.325,
+    "orders_30d": 0.339,
+    "orders_90d": 0.067,
+    "orders_365d": 0.058,
+    "avg_basket_eur": 0.028,
+    "tenure_days": 0.032,
+    "late_share_90d": 0.024,
+    "avg_delay_last5_min": 0.039,
+    "complaints_90d": 0.015,
+    "days_since_complaint": 0.046,
+    "delivery_minutes": 0.026
+  }
+}

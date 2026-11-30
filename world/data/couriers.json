@@ -1,0 +1,214 @@
+{
+ "couriers": [
+  {
+   "id": "K-01",
+   "name": "Yanis",
+   "store": "S1",
+   "vehicle": "e-scooter",
+   "speed": 1.06
+  },
+  {
+   "id": "K-02",
+   "name": "Moussa",
+   "store": "S2",
+   "vehicle": "e-bike",
+   "speed": 1.06
+  },
+  {
+   "id": "K-03",
+   "name": "Lea",
+   "store": "S3",
+   "vehicle": "e-scooter",
+   "speed": 1.1
+  },
+  {
+   "id": "K-04",
+   "name": "Sofiane",
+   "store": "S1",
+   "vehicle": "e-bike",
+   "speed": 1.07
+  },
+  {
+   "id": "K-05",
+   "name": "Clara",
+   "store": "S2",
+   "vehicle": "e-scooter",
+   "speed": 1.16
+  },
+  {
+   "id": "K-06",
+   "name": "Kevin",
+   "store": "S3",
+   "vehicle": "e-bike",
+   "speed": 0.96
+  },
+  {
+   "id": "K-07",
+   "name": "Aya",
+   "store": "S1",
+   "vehicle": "e-scooter",
+   "speed": 1.15
+  },
+  {
+   "id": "K-08",
+   "name": "Mathis",
+   "store": "S2",
+   "vehicle": "e-scooter",
+   "speed": 1.15
+  },
+  {
+   "id": "K-09",
+   "name": "Nadia",
+   "store": "S3",
+   "vehicle": "e-scooter",
+   "speed": 1.16
+  },
+  {
+   "id": "K-10",
+   "name": "Ousmane",
+   "store": "S1",
+   "vehicle": "e-scooter",
+   "speed": 1.1
+  },
+  {
+   "id": "K-11",
+   "name": "Lou",
+   "store": "S2",
+   "vehicle": "bike",
+   "speed": 0.97
+  },
+  {
+   "id": "K-12",
+   "name": "Bastien",
+   "store": "S3",
+   "vehicle": "e-bike",
+   "speed": 1.06
+  },
+  {
+   "id": "K-13",
+   "name": "Imane",
+   "store": "S1",
+   "vehicle": "bike",
+   "speed": 0.87
+  },
+  {
+   "id": "K-14",
+   "name": "Dylan",
+   "store": "S2",
+   "vehicle": "e-bike",
+   "speed": 1.06
+  },
+  {
+   "id": "K-15",
+   "name": "Sami",
+   "store": "S3",
+   "vehicle": "e-scooter",
+   "speed": 1.13
+  },
+  {
+   "id": "K-16",
+   "name": "Jeanne",
+   "store": "S1",
+   "vehicle": "e-scooter",
+   "speed": 1.06
+  },
+  {
+   "id": "K-17",
+   "name": "Malik",
+   "store": "S2",
+   "vehicle": "e-bike",
+   "speed": 0.92
+  },
+  {
+   "id": "K-18",
+   "name": "Elsa",
+   "store": "S3",
+   "vehicle": "bike",
+   "speed": 0.86
+  },
+  {
+   "id": "K-19",
+   "name": "Ryan",
+   "store": "S1",
+   "vehicle": "e-bike",
+   "speed": 1.04
+  },
+  {
+   "id": "K-20",
+   "name": "Lila",
+   "store": "S2",
+   "vehicle": "bike",
+   "speed": 0.95
+  },
+  {
+   "id": "K-21",
+   "name": "Adrien",
+   "store": "S3",
+   "vehicle": "e-bike",
+   "speed": 0.97
+  },
+  {
+   "id": "K-22",
+   "name": "Kenza",
+   "store": "S1",
+   "vehicle": "e-scooter",
+   "speed": 1.05
+  },
+  {
+   "id": "K-23",
+   "name": "Marius",
+   "store": "S2",
+   "vehicle": "e-scooter",
+   "speed": 1.04
+  },
+  {
+   "id": "K-24",
+   "name": "Selma",
+   "store": "S3",
+   "vehicle": "e-scooter",
+   "speed": 1.07
+  },
+  {
+   "id": "K-25",
+   "name": "Axel",
+   "store": "S1",
+   "vehicle": "bike",
+   "speed": 0.94
+  },
+  {
+   "id": "K-26",
+   "name": "Noemie",
+   "store": "S2",
+   "vehicle": "e-bike",
+   "speed": 1.05
+  },
+  {
+   "id": "K-27",
+   "name": "Idriss",
+   "store": "S3",
+   "vehicle": "bike",
+   "speed": 0.92
+  },
+  {
+   "id": "K-28",
+   "name": "Pauline",
+   "store": "S1",
+   "vehicle": "e-bike",
+   "speed": 0.98
+  },
+  {
+   "id": "K-29",
+   "name": "Tom",
+   "store": "S2",
+   "vehicle": "bike",
+   "speed": 0.96
+  },
+  {
+   "id": "K-30",
+   "name": "Hana",
+   "store": "S3",
+   "vehicle": "e-bike",
+   "speed": 1.04
+  }
+ ]
+}

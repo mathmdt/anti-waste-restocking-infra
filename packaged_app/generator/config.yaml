@@ -2,30 +2,39 @@
 seed: 42
 
 paths:
-  world: ../world                  # the course data, read only
-  orders: ../world/orders.csv      # TODO: check the real file name and columns in world/
-  products: ../world/products.json
-  tickets: ../world/tickets.csv    # "missing item" tickets; TODO: check name and columns
+  world: ../world                            # the course data, read only (mounted at /world in compose)
+  customers: ../world/data/customers.json    # customers with their store, orders and tickets (nested)
+  products: ../world/data/products.json      # 400 products, 10 categories, price_eur
 
-columns:                           # TODO: map to the real column names of the course data
-  order_id: order_id
-  store: store_id
-  date: placed_at
-  total: total
-  n_items: n_items
+# customers.json: {"today": "2026-11-06", "customers": [{"id", "store", ..., "orders": [...], "tickets": [...]}]}
+# Postgres (world/db/01_schema.sql) holds the same data: orders(order_id, customer_id, placed_at, total_eur,
+# items) and customers(customer_id, store_id); tickets(ticket_id, customer_id, order_id, opened_at, reason).
+columns:
+  customer_store: store              # S1, S2, S3: the store is a property of the customer
+  order: [order_id, placed_at, total_eur, items, promised_min, delivered_min]   # positions in each order list
+  ticket: [ticket_id, order_id, opened_at, reason]                              # positions in each ticket list
+  product_category: category
+  product_price: price_eur
+
+world_today: "2026-11-06"            # the world's "today" (Fri); history covers 2025-11-06 .. 2026-11-05
+stores: [S1, S2, S3]
+missing_item_reason: missing item    # the ticket reason that marks a stock-out
 
 categories:
   bread:
+    catalogue_category: Bakery              # 34 products, mean 3.40 EUR
     waste_rate: 0.080              # ASSUMPTIONS §1
     share_of_fresh_spend: 0.30     # ASSUMPTIONS §3 (proposal)
     shelf_life_days: [1, 1]
     weekend_uplift: 0.30           # +30 % on Sat and Sun
   fruit_veg:
+    catalogue_category: Fruit & vegetables  # 66 products, mean 2.82 EUR
     waste_rate: 0.048
     share_of_fresh_spend: 0.45
     shelf_life_days: [3, 5]
     weekend_uplift: 0.0
   dairy:
+    catalogue_category: Dairy & cheese      # 48 products, mean 3.54 EUR
     waste_rate: 0.015
     share_of_fresh_spend: 0.25
     shelf_life_days: [10, 20]

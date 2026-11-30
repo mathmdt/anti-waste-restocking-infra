@@ -1,0 +1,4799 @@
+{
+"about": "synthetic catalogue, made by make_products.py",
+"products": [
+{
+"id": "P-0001",
+"name": "Baby puree apple 4 x 100 g (Bio Village)",
+"category": "Baby & household",
+"price_eur": 3.36,
+"description": "Smooth apple puree for babies from 4 months. Certified organic.",
+"tags": [
+"gluten-free",
+"organic",
+"vegan"
+],
+"brand": "Bio Village"
+},
+{
+"id": "P-0002",
+"name": "Baby puree apple 4 x 100 g (Les Halles)",
+"category": "Baby & household",
+"price_eur": 2.8,
+"description": "Smooth apple puree for babies from 4 months.",
+"tags": [
+"gluten-free",
+"vegan"
+],
+"brand": "Les Halles"
+},
+{
+"id": "P-0003",
+"name": "Baby puree apple 4 x 100 g (Maison Dupont)",
+"category": "Baby & household",
+"price_eur": 2.7,
+"description": "Smooth apple puree for babies from 4 months.",
+"tags": [
+"gluten-free",
+"vegan"
+],
+"brand": "Maison Dupont"
+},
+{
+"id": "P-0004",
+"name": "Baby puree apple 4 x 100 g (Popote)",
+"category": "Baby & household",
+"price_eur": 2.66,
+"description": "Smooth apple puree for babies from 4 months.",
+"tags": [
+"gluten-free",
+"vegan"
+],
+"brand": "Popote"
+},
+{
+"id": "P-0005",
+"name": "Baby puree apple 4 x 100 g (Terroir & Co)",
+"category": "Baby & household",
+"price_eur": 2.54,
+"description": "Smooth apple puree for babies from 4 months.",
+"tags": [
+"gluten-free",
+"vegan"
+],
+"brand": "Terroir & Co"
+},
+{
+"id": "P-0006",
+"name": "Bin bags 30 L x20 (Bio Village)",
+"category": "Baby & household",
+"price_eur": 3.08,
+"description": "Strong bin bags with ties. Certified organic.",
+"tags": [
+"organic"
+],
+"brand": "Bio Village"
+},
+{
+"id": "P-0007",
+"name": "Bin bags 30 L x20 (Les Halles)",
+"category": "Baby & household",
+"price_eur": 2.63,
+"description": "Strong bin bags with ties.",
+"tags": [],
+"brand": "Les Halles"
+},
+{
+"id": "P-0008",
+"name": "Bin bags 30 L x20 (Maison Dupont)",
+"category": "Baby & household",
+"price_eur": 3.1,
+"description": "Strong bin bags with ties.",
+"tags": [],
+"brand": "Maison Dupont"
+},
+{
+"id": "P-0009",
+"name": "Bin bags 30 L x20 (Popote)",
+"category": "Baby & household",
+"price_eur": 3.41,
+"description": "Strong bin bags with ties.",
+"tags": [],
+"brand": "Popote"
+},
+{
+"id": "P-0010",
+"name": "Bin bags 30 L x20 (Terroir & Co)",
+"category": "Baby & household",
+"price_eur": 2.67,
+"description": "Strong bin bags with ties.",
+"tags": [],
+"brand": "Terroir & Co"
+},
+{
+"id": "P-0011",
+"name": "Dishwasher tablets x30 (Les Halles)",
+"category": "Baby & household",
+"price_eur": 5.91,
+"description": "All-in-one tablets.",
+"tags": [],
+"brand": "Les Halles"
+},
+{
+"id": "P-0012",
+"name": "Dishwasher tablets x30 (Maison Dupont)",
+"category": "Baby & household",
+"price_eur": 6.53,
+"description": "All-in-one tablets.",
+"tags": [],
+"brand": "Maison Dupont"
+},
+{
+"id": "P-0013",
+"name": "Dishwasher tablets x30 (Popote)",
+"category": "Baby & household",
+"price_eur": 6.11,
+"description": "All-in-one tablets.",
+"tags": [],
+"brand": "Popote"
+},
+{
+"id": "P-0014",
+"name": "Dishwasher tablets x30 (Terroir & Co)",
+"category": "Baby & household",
+"price_eur": 6.93,
+"description": "All-in-one tablets.",
+"tags": [],
+"brand": "Terroir & Co"
+},
+{
+"id": "P-0015",
+"name": "Laundry liquid 1.5 L (Les Halles)",
+"category": "Baby & household",
+"price_eur": 7.31,
+"description": "Gentle on colours, 30 washes.",
+"tags": [],
+"brand": "Les Halles"
+},
+{
+"id": "P-0016",
+"name": "Laundry liquid 1.5 L (Popote)",
+"category": "Baby & household",
+"price_eur": 8.5,
+"description": "Gentle on colours, 30 washes.",
+"tags": [],
+"brand": "Popote"
+},
+{
+"id": "P-0017",
+"name": "Laundry liquid 1.5 L (Terroir & Co)",
+"category": "Baby & household",
+"price_eur": 6.68,
+"description": "Gentle on colours, 30 washes.",
+"tags": [],
+"brand": "Terroir & Co"
+},
+{
+"id": "P-0018",
+"name": "Nappies size 4 x 40 (Bio Village)",
+"category": "Baby & household",
+"price_eur": 13.49,
+"description": "Soft and absorbent nappies. Certified organic.",
+"tags": [
+"organic"
+],
+"brand": "Bio Village"
+},
+{
+"id": "P-0019",
+"name": "Nappies size 4 x 40 (Les Halles)",
+"category": "Baby & household",
+"price_eur": 13.63,
+"description": "Soft and absorbent nappies.",
+"tags": [],
+"brand": "Les Halles"
+},
+{
+"id": "P-0020",
+"name": "Nappies size 4 x 40 (Maison Dupont)",
+"category": "Baby & household",
+"price_eur": 13.75,
+"description": "Soft and absorbent nappies.",
+"tags": [],
+"brand": "Maison Dupont"
+},
+{
+"id": "P-0021",
+"name": "Nappies size 4 x 40 (Popote)",
+"category": "Baby & household",
+"price_eur": 13.79,
+"description": "Soft and absorbent nappies.",
+"tags": [],
+"brand": "Popote"
+},
+{
+"id": "P-0022",
+"name": "Nappies size 4 x 40 (Terroir & Co)",
+"category": "Baby & household",
+"price_eur": 13.52,
+"description": "Soft and absorbent nappies.",
+"tags": [],
+"brand": "Terroir & Co"
+},
+{
+"id": "P-0023",
+"name": "Paper towels x4 (Bio Village)",
+"category": "Baby & household",
+"price_eur": 3.92,
+"description": "Strong kitchen towels. Certified organic.",
+"tags": [
+"organic"
+],
+"brand": "Bio Village"
+},
+{
+"id": "P-0024",
+"name": "Paper towels x4 (Les Halles)",
+"category": "Baby & household",
+"price_eur": 3.77,
+"description": "Strong kitchen towels.",
+"tags": [],
+"brand": "Les Halles"
+},
+{
+"id": "P-0025",
+"name": "Paper towels x4 (Maison Dupont)",
+"category": "Baby & household",
+"price_eur": 3.58,
+"description": "Strong kitchen towels.",
+"tags": [],
+"brand": "Maison Dupont"
+},
+{
+"id": "P-0026",
+"name": "Paper towels x4 (Popote)",
+"category": "Baby & household",
+"price_eur": 3.35,
+"description": "Strong kitchen towels.",
+"tags": [],
+"brand": "Popote"
+},
+{
+"id": "P-0027",
+"name": "Paper towels x4 (Terroir & Co)",
+"category": "Baby & household",
+"price_eur": 3.65,
+"description": "Strong kitchen towels.",
+"tags": [],
+"brand": "Terroir & Co"
+},
+{
+"id": "P-0028",
+"name": "Baguette tradition (Bio Village)",
+"category": "Bakery",
+"price_eur": 1.36,
+"description": "Crusty French baguette, baked this morning. Contains wheat gluten. Certified organic.",
+"tags": [
+"organic",
+"vegan"
+],
+"brand": "Bio Village"
+},
+{
+"id": "P-0029",
+"name": "Baguette tradition (Les Halles)",
+"category": "Bakery",
+"price_eur": 1.49,
+"description": "Crusty French baguette, baked this morning. Contains wheat gluten.",
+"tags": [
+"vegan"
+],
+"brand": "Les Halles"
+},
+{
+"id": "P-0030",
+"name": "Baguette tradition (Maison Dupont)",
+"category": "Bakery",
+"price_eur": 1.54,
+"description": "Crusty French baguette, baked this morning. Contains wheat gluten.",
+"tags": [
+"vegan"
+],
+"brand": "Maison Dupont"
+},
+{
+"id": "P-0031",
+"name": "Baguette tradition (Popote)",
+"category": "Bakery",
+"price_eur": 1.38,
+"description": "Crusty French baguette, baked this morning. Contains wheat gluten.",
+"tags": [
+"vegan"
+],
+"brand": "Popote"
+},
+{
+"id": "P-0032",
+"name": "Baguette tradition (Terroir & Co)",
+"category": "Bakery",
+"price_eur": 1.28,
+"description": "Crusty French baguette, baked this morning. Contains wheat gluten.",
+"tags": [
+"vegan"
+],
+"brand": "Terroir & Co"
+},
+{
+"id": "P-0033",
+"name": "Brioche loaf 400 g (Bio Village)",
+"category": "Bakery",
+"price_eur": 4.04,
+"description": "Soft brioche, perfect for French toast. Certified organic.",
+"tags": [
+"organic",
+"vegetarian"
+],
+"brand": "Bio Village"
+},
+{
+"id": "P-0034",
+"name": "Brioche loaf 400 g (Les Halles)",
+"category": "Bakery",
+"price_eur": 2.69,
+"description": "Soft brioche, perfect for French toast.",
+"tags": [
+"vegetarian"
+],
+"brand": "Les Halles"
+},
+{
+"id": "P-0035",
+"name": "Brioche loaf 400 g (Maison Dupont)",
+"category": "Bakery",
+"price_eur": 3.05,
+"description": "Soft brioche, perfect for French toast.",
+"tags": [
+"vegetarian"
+],
+"brand": "Maison Dupont"
+},
+{
+"id": "P-0036",
+"name": "Brioche loaf 400 g (Popote)",
+"category": "Bakery",
+"price_eur": 2.96,
+"description": "Soft brioche, perfect for French toast.",
+"tags": [
+"vegetarian"
+],
+"brand": "Popote"
+},
+{
+"id": "P-0037",
+"name": "Brioche loaf 400 g (Terroir & Co)",
+"category": "Bakery",
+"price_eur": 3.61,
+"description": "Soft brioche, perfect for French toast.",
+"tags": [
+"vegetarian"
+],
+"brand": "Terroir & Co"
+},
+{
+"id": "P-0038",
+"name": "Buckwheat galettes x6 (Bio Village)",
+"category": "Bakery",
+"price_eur": 3.97,
+"description": "Breton buckwheat crepes for savoury fillings. Certified organic.",
+"tags": [
+"gluten-free",
+"organic",
+"vegan"
+],
+"brand": "Bio Village"
+},
+{
+"id": "P-0039",
+"name": "Buckwheat galettes x6 (Les Halles)",
+"category": "Bakery",
+"price_eur": 4.08,
+"description": "Breton buckwheat crepes for savoury fillings.",
+"tags": [
+"gluten-free",
+"vegan"
+],
+"brand": "Les Halles"
+},
+{
+"id": "P-0040",
+"name": "Buckwheat galettes x6 (Maison Dupont)",
+"category": "Bakery",
+"price_eur": 3.49,
+"description": "Breton buckwheat crepes for savoury fillings.",
+"tags": [
+"gluten-free",
+"vegan"
+],
+"brand": "Maison Dupont"
+},
+{
+"id": "P-0041",
+"name": "Buckwheat galettes x6 (Popote)",
+"category": "Bakery",
+"price_eur": 3.56,
+"description": "Breton buckwheat crepes for savoury fillings.",
+"tags": [
+"gluten-free",
+"vegan"
+],
+"brand": "Popote"
+},
+{
+"id": "P-0042",
+"name": "Buckwheat galettes x6 (Terroir & Co)",
+"category": "Bakery",
+"price_eur": 4.07,
+"description": "Breton buckwheat crepes for savoury fillings.",
+"tags": [
+"gluten-free",
+"vegan"
+],
+"brand": "Terroir & Co"
+},
+{
+"id": "P-0043",
+"name": "Butter croissants x4 (Bio Village)",
+"category": "Bakery",
+"price_eur": 3.94,
+"description": "Flaky all-butter croissants. Certified organic.",
+"tags": [
+"organic",
+"vegetarian"
+],
+"brand": "Bio Village"
+},
+{
+"id": "P-0044",
+"name": "Butter croissants x4 (Les Halles)",
+"category": "Bakery",
+"price_eur": 3.96,
+"description": "Flaky all-butter croissants.",
+"tags": [
+"vegetarian"
+],
+"brand": "Les Halles"
+},
+{
+"id": "P-0045",
+"name": "Butter croissants x4 (Maison Dupont)",
+"category": "Bakery",
+"price_eur": 4.35,
+"description": "Flaky all-butter croissants.",
+"tags": [
+"vegetarian"
+],
+"brand": "Maison Dupont"
+},
+{
+"id": "P-0046",
+"name": "Butter croissants x4 (Terroir & Co)",
+"category": "Bakery",
+"price_eur": 3.33,
+"description": "Flaky all-butter croissants.",
+"tags": [
+"vegetarian"
+],
+"brand": "Terroir & Co"
+},
+{
+"id": "P-0047",
+"name": "Gluten-free bread 400 g (Bio Village)",
+"category": "Bakery",
+"price_eur": 5.04,
+"description": "Sliced bread made with rice and buckwheat flour, no gluten. Certified organic.",
+"tags": [
+"gluten-free",
+"organic",
+"vegetarian"
+],
+"brand": "Bio Village"
+},
+{
+"id": "P-0048",
+"name": "Gluten-free bread 400 g (Maison Dupont)",
+"category": "Bakery",
+"price_eur": 4.34,
+"description": "Sliced bread made with rice and buckwheat flour, no gluten.",
+"tags": [
+"gluten-free",
+"vegetarian"
+],
+"brand": "Maison Dupont"
+},
+{
+"id": "P-0049",
+"name": "Gluten-free bread 400 g (Terroir & Co)",
+"category": "Bakery",
+"price_eur": 5.02,
+"description": "Sliced bread made with rice and buckwheat flour, no gluten.",
+"tags": [
+"gluten-free",
+"vegetarian"
+],
+"brand": "Terroir & Co"
+},
+{
+"id": "P-0050",
+"name": "Pain au chocolat x4 (Bio Village)",
+"category": "Bakery",
+"price_eur": 4.24,
+"description": "Croissant dough with two dark chocolate bars. Certified organic.",
+"tags": [
+"organic",
+"vegetarian"
+],
+"brand": "Bio Village"
+},
+{
+"id": "P-0051",
+"name": "Pain au chocolat x4 (Les Halles)",
+"category": "Bakery",
+"price_eur": 3.9,
+"description": "Croissant dough with two dark chocolate bars.",
+"tags": [
+"vegetarian"
+],
+"brand": "Les Halles"
+},
+{
+"id": "P-0052",
+"name": "Pain au chocolat x4 (Popote)",
+"category": "Bakery",
+"price_eur": 4.46,
+"description": "Croissant dough with two dark chocolate bars.",
+"tags": [
+"vegetarian"
+],
+"brand": "Popote"
+},
+{
+"id": "P-0053",
+"name": "Pain au chocolat x4 (Terroir & Co)",
+"category": "Bakery",
+"price_eur": 3.45,
+"description": "Croissant dough with two dark chocolate bars.",
+"tags": [
+"vegetarian"
+],
+"brand": "Terroir & Co"
+},
+{
+"id": "P-0054",
+"name": "Pain de campagne 500 g (Bio Village)",
+"category": "Bakery",
+"price_eur": 4.76,
+"description": "Country sourdough loaf with rye and wheat. Certified organic.",
+"tags": [
+"organic",
+"vegan"
+],
+"brand": "Bio Village"
+},
+{
+"id": "P-0055",
+"name": "Pain de campagne 500 g (Les Halles)",
+"category": "Bakery",
+"price_eur": 3.88,
+"description": "Country sourdough loaf with rye and wheat.",
+"tags": [
+"vegan"
+],
+"brand": "Les Halles"
+},
+{
+"id": "P-0056",
+"name": "Pain de campagne 500 g (Maison Dupont)",
+"category": "Bakery",
+"price_eur": 3.91,
+"description": "Country sourdough loaf with rye and wheat.",
+"tags": [
+"vegan"
+],
+"brand": "Maison Dupont"
+},
+{
+"id": "P-0057",
+"name": "Pain de campagne 500 g (Popote)",
+"category": "Bakery",
+"price_eur": 3.23,
+"description": "Country sourdough loaf with rye and wheat.",
+"tags": [
+"vegan"
+],
+"brand": "Popote"
+},
+{
+"id": "P-0058",
+"name": "Pain de campagne 500 g (Terroir & Co)",
+"category": "Bakery",
+"price_eur": 3.94,
+"description": "Country sourdough loaf with rye and wheat.",
+"tags": [
+"vegan"
+],
+"brand": "Terroir & Co"
+},
+{
+"id": "P-0059",
+"name": "Wholemeal sandwich bread (Bio Village)",
+"category": "Bakery",
+"price_eur": 2.78,
+"description": "Soft sliced bread with wholemeal flour. Certified organic.",
+"tags": [
+"organic",
+"vegan"
+],
+"brand": "Bio Village"
+},
+{
+"id": "P-0060",
+"name": "Wholemeal sandwich bread (Les Halles)",
+"category": "Bakery",
+"price_eur": 2.41,
+"description": "Soft sliced bread with wholemeal flour.",
+"tags": [
+"vegan"
+],
+"brand": "Les Halles"
+},
+{
+"id": "P-0061",
+"name": "Wholemeal sandwich bread (Terroir & Co)",
+"category": "Bakery",
+"price_eur": 2.17,
+"description": "Soft sliced bread with wholemeal flour.",
+"tags": [
+"vegan"
+],
+"brand": "Terroir & Co"
+},
+{
+"id": "P-0062",
+"name": "Camembert de Normandie (Bio Village)",
+"category": "Dairy & cheese",
+"price_eur": 3.51,
+"description": "Soft cheese made with raw milk. Certified organic.",
+"tags": [
+"gluten-free",
+"organic",
+"vegetarian"
+],
+"brand": "Bio Village"
+},
+{
+"id": "P-0063",
+"name": "Camembert de Normandie (Popote)",
+"category": "Dairy & cheese",
+"price_eur": 3.82,
+"description": "Soft cheese made with raw milk.",
+"tags": [
+"gluten-free",
+"vegetarian"
+],
+"brand": "Popote"
+},
+{
+"id": "P-0064",
+"name": "Camembert de Normandie (Terroir & Co)",
+"category": "Dairy & cheese",
+"price_eur": 3.54,
+"description": "Soft cheese made with raw milk.",
+"tags": [
+"gluten-free",
+"vegetarian"
+],
+"brand": "Terroir & Co"
+},
+{
+"id": "P-0065",
+"name": "Comte AOP 18 months 200 g (Les Halles)",
+"category": "Dairy & cheese",
+"price_eur": 7.11,
+"description": "Nutty mountain cheese aged 18 months.",
+"tags": [
+"gluten-free",
+"vegetarian"
+],
+"brand": "Les Halles"
+},
+{
+"id": "P-0066",
+"name": "Comte AOP 18 months 200 g (Maison Dupont)",
+"category": "Dairy & cheese",
+"price_eur": 5.27,
+"description": "Nutty mountain cheese aged 18 months.",
+"tags": [
+"gluten-free",
+"vegetarian"
+],
+"brand": "Maison Dupont"
+},
+{
+"id": "P-0067",
+"name": "Comte AOP 18 months 200 g (Terroir & Co)",
+"category": "Dairy & cheese",
+"price_eur": 5.05,
+"description": "Nutty mountain cheese aged 18 months.",
+"tags": [
+"gluten-free",
+"vegetarian"
+],
+"brand": "Terroir & Co"
+},
+{
+"id": "P-0068",
+"name": "Creme fraiche 20 cl (Bio Village)",
+"category": "Dairy & cheese",
+"price_eur": 2.16,
+"description": "Thick cream for sauces and gratins. Certified organic.",
+"tags": [
+"gluten-free",
+"organic",
+"vegetarian"
+],
+"brand": "Bio Village"
+},
+{
+"id": "P-0069",
+"name": "Creme fraiche 20 cl (Les Halles)",
+"category": "Dairy & cheese",
+"price_eur": 1.75,
+"description": "Thick cream for sauces and gratins.",
+"tags": [
+"gluten-free",
+"vegetarian"
+],
+"brand": "Les Halles"
+},
+{
+"id": "P-0070",
+"name": "Creme fraiche 20 cl (Maison Dupont)",
+"category": "Dairy & cheese",
+"price_eur": 1.8,
+"description": "Thick cream for sauces and gratins.",
+"tags": [
+"gluten-free",
+"vegetarian"
+],
+"brand": "Maison Dupont"
+},
+{
+"id": "P-0071",
+"name": "Creme fraiche 20 cl (Popote)",
+"category": "Dairy & cheese",
+"price_eur": 1.8,
+"description": "Thick cream for sauces and gratins.",
+"tags": [
+"gluten-free",
+"vegetarian"
+],
+"brand": "Popote"
+},
+{
+"id": "P-0072",
+"name": "Free-range eggs x6 (Bio Village)",
+"category": "Dairy & cheese",
+"price_eur": 3.16,
+"description": "Eggs from hens raised outdoors. Certified organic.",
+"tags": [
+"gluten-free",
+"organic",
+"vegetarian"
+],
+"brand": "Bio Village"
+},
+{
+"id": "P-0073",
+"name": "Free-range eggs x6 (Maison Dupont)",
+"category": "Dairy & cheese",
+"price_eur": 3.12,
+"description": "Eggs from hens raised outdoors.",
+"tags": [
+"gluten-free",
+"vegetarian"
+],
+"brand": "Maison Dupont"
+},
+{
+"id": "P-0074",
+"name": "Free-range eggs x6 (Popote)",
+"category": "Dairy & cheese",
+"price_eur": 3.2,
+"description": "Eggs from hens raised outdoors.",
+"tags": [
+"gluten-free",
+"vegetarian"
+],
+"brand": "Popote"
+},
+{
+"id": "P-0075",
+"name": "Free-range eggs x6 (Terroir & Co)",
+"category": "Dairy & cheese",
+"price_eur": 2.88,
+"description": "Eggs from hens raised outdoors.",
+"tags": [
+"gluten-free",
+"vegetarian"
+],
+"brand": "Terroir & Co"
+},
+{
+"id": "P-0076",
+"name": "Goat cheese log 150 g (Bio Village)",
+"category": "Dairy & cheese",
+"price_eur": 4.01,
+"description": "Fresh goat cheese, tangy and creamy. Certified organic.",
+"tags": [
+"gluten-free",
+"organic",
+"vegetarian"
+],
+"brand": "Bio Village"
+},
+{
+"id": "P-0077",
+"name": "Goat cheese log 150 g (Maison Dupont)",
+"category": "Dairy & cheese",
+"price_eur": 2.83,
+"description": "Fresh goat cheese, tangy and creamy.",
+"tags": [
+"gluten-free",
+"vegetarian"
+],
+"brand": "Maison Dupont"
+},
+{
+"id": "P-0078",
+"name": "Goat cheese log 150 g (Popote)",
+"category": "Dairy & cheese",
+"price_eur": 3.63,
+"description": "Fresh goat cheese, tangy and creamy.",
+"tags": [
+"gluten-free",
+"vegetarian"
+],
+"brand": "Popote"
+},
+{
+"id": "P-0079",
+"name": "Goat cheese log 150 g (Terroir & Co)",
+"category": "Dairy & cheese",
+"price_eur": 3.28,
+"description": "Fresh goat cheese, tangy and creamy.",
+"tags": [
+"gluten-free",
+"vegetarian"
+],
+"brand": "Terroir & Co"
+},
+{
+"id": "P-0080",
+"name": "Grated emmental 200 g (Bio Village)",
+"category": "Dairy & cheese",
+"price_eur": 3.0,
+"description": "For gratins, pasta and croque-monsieur. Certified organic.",
+"tags": [
+"gluten-free",
+"organic",
+"vegetarian"
+],
+"brand": "Bio Village"
+},
+{
+"id": "P-0081",
+"name": "Grated emmental 200 g (Les Halles)",
+"category": "Dairy & cheese",
+"price_eur": 1.97,
+"description": "For gratins, pasta and croque-monsieur.",
+"tags": [
+"gluten-free",
+"vegetarian"
+],
+"brand": "Les Halles"
+},
+{
+"id": "P-0082",
+"name": "Grated emmental 200 g (Maison Dupont)",
+"category": "Dairy & cheese",
+"price_eur": 2.36,
+"description": "For gratins, pasta and croque-monsieur.",
+"tags": [
+"gluten-free",
+"vegetarian"
+],
+"brand": "Maison Dupont"
+},
+{
+"id": "P-0083",
+"name": "Grated emmental 200 g (Popote)",
+"category": "Dairy & cheese",
+"price_eur": 2.37,
+"description": "For gratins, pasta and croque-monsieur.",
+"tags": [
+"gluten-free",
+"vegetarian"
+],
+"brand": "Popote"
+},
+{
+"id": "P-0084",
+"name": "Grated emmental 200 g (Terroir & Co)",
+"category": "Dairy & cheese",
+"price_eur": 2.34,
+"description": "For gratins, pasta and croque-monsieur.",
+"tags": [
+"gluten-free",
+"vegetarian"
+],
+"brand": "Terroir & Co"
+},
+{
+"id": "P-0085",
+"name": "Greek yoghurt 4 x 125 g (Bio Village)",
+"category": "Dairy & cheese",
+"price_eur": 3.1,
+"description": "Thick and creamy yoghurt. Certified organic.",
+"tags": [
+"gluten-free",
+"organic",
+"vegetarian"
+],
+"brand": "Bio Village"
+},
+{
+"id": "P-0086",
+"name": "Greek yoghurt 4 x 125 g (Les Halles)",
+"category": "Dairy & cheese",
+"price_eur": 2.67,
+"description": "Thick and creamy yoghurt.",
+"tags": [
+"gluten-free",
+"vegetarian"
+],
+"brand": "Les Halles"
+},
+{
+"id": "P-0087",
+"name": "Greek yoghurt 4 x 125 g (Popote)",
+"category": "Dairy & cheese",
+"price_eur": 2.83,
+"description": "Thick and creamy yoghurt.",
+"tags": [
+"gluten-free",
+"vegetarian"
+],
+"brand": "Popote"
+},
+{
+"id": "P-0088",
+"name": "Lactose-free milk 1 L (Maison Dupont)",
+"category": "Dairy & cheese",
+"price_eur": 1.67,
+"description": "Cow milk without lactose, easy to digest.",
+"tags": [
+"gluten-free",
+"lactose-free",
+"vegetarian"
+],
+"brand": "Maison Dupont"
+},
+{
+"id": "P-0089",
+"name": "Lactose-free milk 1 L (Popote)",
+"category": "Dairy & cheese",
+"price_eur": 1.92,
+"description": "Cow milk without lactose, easy to digest.",
+"tags": [
+"gluten-free",
+"lactose-free",
+"vegetarian"
+],
+"brand": "Popote"
+},
+{
+"id": "P-0090",
+"name": "Lactose-free milk 1 L (Terroir & Co)",
+"category": "Dairy & cheese",
+"price_eur": 1.77,
+"description": "Cow milk without lactose, easy to digest.",
+"tags": [
+"gluten-free",
+"lactose-free",
+"vegetarian"
+],
+"brand": "Terroir & Co"
+},
+{
+"id": "P-0091",
+"name": "Mozzarella di bufala 125 g (Bio Village)",
+"category": "Dairy & cheese",
+"price_eur": 4.05,
+"description": "Soft buffalo mozzarella from Italy. Certified organic.",
+"tags": [
+"gluten-free",
+"organic",
+"vegetarian"
+],
+"brand": "Bio Village"
+},
+{
+"id": "P-0092",
+"name": "Mozzarella di bufala 125 g (Les Halles)",
+"category": "Dairy & cheese",
+"price_eur": 2.58,
+"description": "Soft buffalo mozzarella from Italy.",
+"tags": [
+"gluten-free",
+"vegetarian"
+],
+"brand": "Les Halles"
+},
+{
+"id": "P-0093",
+"name": "Mozzarella di bufala 125 g (Maison Dupont)",
+"category": "Dairy & cheese",
+"price_eur": 2.62,
+"description": "Soft buffalo mozzarella from Italy.",
+"tags": [
+"gluten-free",
+"vegetarian"
+],
+"brand": "Maison Dupont"
+},
+{
+"id": "P-0094",
+"name": "Mozzarella di bufala 125 g (Popote)",
+"category": "Dairy & cheese",
+"price_eur": 2.97,
+"description": "Soft buffalo mozzarella from Italy.",
+"tags": [
+"gluten-free",
+"vegetarian"
+],
+"brand": "Popote"
+},
+{
+"id": "P-0095",
+"name": "Mozzarella di bufala 125 g (Terroir & Co)",
+"category": "Dairy & cheese",
+"price_eur": 3.24,
+"description": "Soft buffalo mozzarella from Italy.",
+"tags": [
+"gluten-free",
+"vegetarian"
+],
+"brand": "Terroir & Co"
+},
+{
+"id": "P-0096",
+"name": "Raclette cheese slices 400 g (Bio Village)",
+"category": "Dairy & cheese",
+"price_eur": 11.03,
+"description": "Melting cheese from Savoie for raclette night. Certified organic.",
+"tags": [
+"gluten-free",
+"organic",
+"vegetarian"
+],
+"brand": "Bio Village"
+},
+{
+"id": "P-0097",
+"name": "Raclette cheese slices 400 g (Les Halles)",
+"category": "Dairy & cheese",
+"price_eur": 8.02,
+"description": "Melting cheese from Savoie for raclette night.",
+"tags": [
+"gluten-free",
+"vegetarian"
+],
+"brand": "Les Halles"
+},
+{
+"id": "P-0098",
+"name": "Raclette cheese slices 400 g (Maison Dupont)",
+"category": "Dairy & cheese",
+"price_eur": 7.68,
+"description": "Melting cheese from Savoie for raclette night.",
+"tags": [
+"gluten-free",
+"vegetarian"
+],
+"brand": "Maison Dupont"
+},
+{
+"id": "P-0099",
+"name": "Raclette cheese slices 400 g (Popote)",
+"category": "Dairy & cheese",
+"price_eur": 9.61,
+"description": "Melting cheese from Savoie for raclette night.",
+"tags": [
+"gluten-free",
+"vegetarian"
+],
+"brand": "Popote"
+},
+{
+"id": "P-0100",
+"name": "Raclette cheese slices 400 g (Terroir & Co)",
+"category": "Dairy & cheese",
+"price_eur": 9.67,
+"description": "Melting cheese from Savoie for raclette night.",
+"tags": [
+"gluten-free",
+"vegetarian"
+],
+"brand": "Terroir & Co"
+},
+{
+"id": "P-0101",
+"name": "Salted butter 250 g (Bio Village)",
+"category": "Dairy & cheese",
+"price_eur": 3.5,
+"description": "Butter with Guerande sea salt. Certified organic.",
+"tags": [
+"gluten-free",
+"organic",
+"vegetarian"
+],
+"brand": "Bio Village"
+},
+{
+"id": "P-0102",
+"name": "Salted butter 250 g (Les Halles)",
+"category": "Dairy & cheese",
+"price_eur": 2.95,
+"description": "Butter with Guerande sea salt.",
+"tags": [
+"gluten-free",
+"vegetarian"
+],
+"brand": "Les Halles"
+},
+{
+"id": "P-0103",
+"name": "Salted butter 250 g (Maison Dupont)",
+"category": "Dairy & cheese",
+"price_eur": 3.44,
+"description": "Butter with Guerande sea salt.",
+"tags": [
+"gluten-free",
+"vegetarian"
+],
+"brand": "Maison Dupont"
+},
+{
+"id": "P-0104",
+"name": "Salted butter 250 g (Popote)",
+"category": "Dairy & cheese",
+"price_eur": 2.65,
+"description": "Butter with Guerande sea salt.",
+"tags": [
+"gluten-free",
+"vegetarian"
+],
+"brand": "Popote"
+},
+{
+"id": "P-0105",
+"name": "Salted butter 250 g (Terroir & Co)",
+"category": "Dairy & cheese",
+"price_eur": 2.96,
+"description": "Butter with Guerande sea salt.",
+"tags": [
+"gluten-free",
+"vegetarian"
+],
+"brand": "Terroir & Co"
+},
+{
+"id": "P-0106",
+"name": "Whole milk 1 L (Bio Village)",
+"category": "Dairy & cheese",
+"price_eur": 1.26,
+"description": "Fresh whole cow milk. Certified organic.",
+"tags": [
+"gluten-free",
+"organic",
+"vegetarian"
+],
+"brand": "Bio Village"
+},
+{
+"id": "P-0107",
+"name": "Whole milk 1 L (Maison Dupont)",
+"category": "Dairy & cheese",
+"price_eur": 1.21,
+"description": "Fresh whole cow milk.",
+"tags": [
+"gluten-free",
+"vegetarian"
+],
+"brand": "Maison Dupont"
+},
+{
+"id": "P-0108",
+"name": "Whole milk 1 L (Popote)",
+"category": "Dairy & cheese",
+"price_eur": 1.11,
+"description": "Fresh whole cow milk.",
+"tags": [
+"gluten-free",
+"vegetarian"
+],
+"brand": "Popote"
+},
+{
+"id": "P-0109",
+"name": "Whole milk 1 L (Terroir & Co)",
+"category": "Dairy & cheese",
+"price_eur": 1.35,
+"description": "Fresh whole cow milk.",
+"tags": [
+"gluten-free",
+"vegetarian"
+],
+"brand": "Terroir & Co"
+},
+{
+"id": "P-0110",
+"name": "Apremont white wine 75 cl (Bio Village)",
+"category": "Drinks",
+"price_eur": 8.78,
+"description": "Dry white from Savoie, the raclette wine. Certified organic.",
+"tags": [
+"gluten-free",
+"organic"
+],
+"brand": "Bio Village"
+},
+{
+"id": "P-0111",
+"name": "Apremont white wine 75 cl (Les Halles)",
+"category": "Drinks",
+"price_eur": 8.31,
+"description": "Dry white from Savoie, the raclette wine.",
+"tags": [
+"gluten-free"
+],
+"brand": "Les Halles"
+},
+{
+"id": "P-0112",
+"name": "Apremont white wine 75 cl (Maison Dupont)",
+"category": "Drinks",
+"price_eur": 8.56,
+"description": "Dry white from Savoie, the raclette wine.",
+"tags": [
+"gluten-free"
+],
+"brand": "Maison Dupont"
+},
+{
+"id": "P-0113",
+"name": "Apremont white wine 75 cl (Popote)",
+"category": "Drinks",
+"price_eur": 7.8,
+"description": "Dry white from Savoie, the raclette wine.",
+"tags": [
+"gluten-free"
+],
+"brand": "Popote"
+},
+{
+"id": "P-0114",
+"name": "Apremont white wine 75 cl (Terroir & Co)",
+"category": "Drinks",
+"price_eur": 7.75,
+"description": "Dry white from Savoie, the raclette wine.",
+"tags": [
+"gluten-free"
+],
+"brand": "Terroir & Co"
+},
+{
+"id": "P-0115",
+"name": "Cola 1.5 L (Bio Village)",
+"category": "Drinks",
+"price_eur": 1.95,
+"description": "Classic cola. Certified organic.",
+"tags": [
+"gluten-free",
+"organic",
+"vegan"
+],
+"brand": "Bio Village"
+},
+{
+"id": "P-0116",
+"name": "Cola 1.5 L (Les Halles)",
+"category": "Drinks",
+"price_eur": 2.29,
+"description": "Classic cola.",
+"tags": [
+"gluten-free",
+"vegan"
+],
+"brand": "Les Halles"
+},
+{
+"id": "P-0117",
+"name": "Cola 1.5 L (Maison Dupont)",
+"category": "Drinks",
+"price_eur": 2.25,
+"description": "Classic cola.",
+"tags": [
+"gluten-free",
+"vegan"
+],
+"brand": "Maison Dupont"
+},
+{
+"id": "P-0118",
+"name": "Cola 1.5 L (Popote)",
+"category": "Drinks",
+"price_eur": 1.99,
+"description": "Classic cola.",
+"tags": [
+"gluten-free",
+"vegan"
+],
+"brand": "Popote"
+},
+{
+"id": "P-0119",
+"name": "Cola 1.5 L (Terroir & Co)",
+"category": "Drinks",
+"price_eur": 2.01,
+"description": "Classic cola.",
+"tags": [
+"gluten-free",
+"vegan"
+],
+"brand": "Terroir & Co"
+},
+{
+"id": "P-0120",
+"name": "Cotes du Rhone red 75 cl (Bio Village)",
+"category": "Drinks",
+"price_eur": 8.32,
+"description": "Fruity red wine, great with cheese. Certified organic.",
+"tags": [
+"gluten-free",
+"organic",
+"vegan"
+],
+"brand": "Bio Village"
+},
+{
+"id": "P-0121",
+"name": "Cotes du Rhone red 75 cl (Les Halles)",
+"category": "Drinks",
+"price_eur": 7.94,
+"description": "Fruity red wine, great with cheese.",
+"tags": [
+"gluten-free",
+"vegan"
+],
+"brand": "Les Halles"
+},
+{
+"id": "P-0122",
+"name": "Cotes du Rhone red 75 cl (Maison Dupont)",
+"category": "Drinks",
+"price_eur": 9.63,
+"description": "Fruity red wine, great with cheese.",
+"tags": [
+"gluten-free",
+"vegan"
+],
+"brand": "Maison Dupont"
+},
+{
+"id": "P-0123",
+"name": "Cotes du Rhone red 75 cl (Popote)",
+"category": "Drinks",
+"price_eur": 8.58,
+"description": "Fruity red wine, great with cheese.",
+"tags": [
+"gluten-free",
+"vegan"
+],
+"brand": "Popote"
+},
+{
+"id": "P-0124",
+"name": "Cotes du Rhone red 75 cl (Terroir & Co)",
+"category": "Drinks",
+"price_eur": 8.5,
+"description": "Fruity red wine, great with cheese.",
+"tags": [
+"gluten-free",
+"vegan"
+],
+"brand": "Terroir & Co"
+},
+{
+"id": "P-0125",
+"name": "Craft IPA 33 cl (Bio Village)",
+"category": "Drinks",
+"price_eur": 2.88,
+"description": "Hoppy pale ale brewed in Montreuil. Contains barley. Certified organic.",
+"tags": [
+"organic",
+"vegan"
+],
+"brand": "Bio Village"
+},
+{
+"id": "P-0126",
+"name": "Craft IPA 33 cl (Maison Dupont)",
+"category": "Drinks",
+"price_eur": 2.38,
+"description": "Hoppy pale ale brewed in Montreuil. Contains barley.",
+"tags": [
+"vegan"
+],
+"brand": "Maison Dupont"
+},
+{
+"id": "P-0127",
+"name": "Craft IPA 33 cl (Popote)",
+"category": "Drinks",
+"price_eur": 2.25,
+"description": "Hoppy pale ale brewed in Montreuil. Contains barley.",
+"tags": [
+"vegan"
+],
+"brand": "Popote"
+},
+{
+"id": "P-0128",
+"name": "Gluten-free beer 33 cl (Bio Village)",
+"category": "Drinks",
+"price_eur": 3.36,
+"description": "Lager brewed without gluten. Certified organic.",
+"tags": [
+"gluten-free",
+"organic",
+"vegan"
+],
+"brand": "Bio Village"
+},
+{
+"id": "P-0129",
+"name": "Gluten-free beer 33 cl (Les Halles)",
+"category": "Drinks",
+"price_eur": 3.16,
+"description": "Lager brewed without gluten.",
+"tags": [
+"gluten-free",
+"vegan"
+],
+"brand": "Les Halles"
+},
+{
+"id": "P-0130",
+"name": "Gluten-free beer 33 cl (Maison Dupont)",
+"category": "Drinks",
+"price_eur": 2.88,
+"description": "Lager brewed without gluten.",
+"tags": [
+"gluten-free",
+"vegan"
+],
+"brand": "Maison Dupont"
+},
+{
+"id": "P-0131",
+"name": "Gluten-free beer 33 cl (Popote)",
+"category": "Drinks",
+"price_eur": 2.38,
+"description": "Lager brewed without gluten.",
+"tags": [
+"gluten-free",
+"vegan"
+],
+"brand": "Popote"
+},
+{
+"id": "P-0132",
+"name": "Gluten-free beer 33 cl (Terroir & Co)",
+"category": "Drinks",
+"price_eur": 3.34,
+"description": "Lager brewed without gluten.",
+"tags": [
+"gluten-free",
+"vegan"
+],
+"brand": "Terroir & Co"
+},
+{
+"id": "P-0133",
+"name": "Iced tea peach 1.5 L (Bio Village)",
+"category": "Drinks",
+"price_eur": 2.88,
+"description": "Peach-flavoured iced tea. Certified organic.",
+"tags": [
+"gluten-free",
+"organic",
+"vegan"
+],
+"brand": "Bio Village"
+},
+{
+"id": "P-0134",
+"name": "Iced tea peach 1.5 L (Les Halles)",
+"category": "Drinks",
+"price_eur": 2.5,
+"description": "Peach-flavoured iced tea.",
+"tags": [
+"gluten-free",
+"vegan"
+],
+"brand": "Les Halles"
+},
+{
+"id": "P-0135",
+"name": "Iced tea peach 1.5 L (Popote)",
+"category": "Drinks",
+"price_eur": 2.42,
+"description": "Peach-flavoured iced tea.",
+"tags": [
+"gluten-free",
+"vegan"
+],
+"brand": "Popote"
+},
+{
+"id": "P-0136",
+"name": "Iced tea peach 1.5 L (Terroir & Co)",
+"category": "Drinks",
+"price_eur": 2.22,
+"description": "Peach-flavoured iced tea.",
+"tags": [
+"gluten-free",
+"vegan"
+],
+"brand": "Terroir & Co"
+},
+{
+"id": "P-0137",
+"name": "Kombucha ginger 33 cl (Bio Village)",
+"category": "Drinks",
+"price_eur": 4.21,
+"description": "Fermented tea with ginger. Certified organic.",
+"tags": [
+"gluten-free",
+"organic",
+"vegan"
+],
+"brand": "Bio Village"
+},
+{
+"id": "P-0138",
+"name": "Kombucha ginger 33 cl (Maison Dupont)",
+"category": "Drinks",
+"price_eur": 2.84,
+"description": "Fermented tea with ginger.",
+"tags": [
+"gluten-free",
+"vegan"
+],
+"brand": "Maison Dupont"
+},
+{
+"id": "P-0139",
+"name": "Kombucha ginger 33 cl (Popote)",
+"category": "Drinks",
+"price_eur": 2.93,
+"description": "Fermented tea with ginger.",
+"tags": [
+"gluten-free",
+"vegan"
+],
+"brand": "Popote"
+},
+{
+"id": "P-0140",
+"name": "Kombucha ginger 33 cl (Terroir & Co)",
+"category": "Drinks",
+"price_eur": 3.27,
+"description": "Fermented tea with ginger.",
+"tags": [
+"gluten-free",
+"vegan"
+],
+"brand": "Terroir & Co"
+},
+{
+"id": "P-0141",
+"name": "Orange juice 1 L (Les Halles)",
+"category": "Drinks",
+"price_eur": 2.5,
+"description": "Freshly squeezed orange juice.",
+"tags": [
+"gluten-free",
+"vegan"
+],
+"brand": "Les Halles"
+},
+{
+"id": "P-0142",
+"name": "Orange juice 1 L (Maison Dupont)",
+"category": "Drinks",
+"price_eur": 3.59,
+"description": "Freshly squeezed orange juice.",
+"tags": [
+"gluten-free",
+"vegan"
+],
+"brand": "Maison Dupont"
+},
+{
+"id": "P-0143",
+"name": "Orange juice 1 L (Terroir & Co)",
+"category": "Drinks",
+"price_eur": 3.22,
+"description": "Freshly squeezed orange juice.",
+"tags": [
+"gluten-free",
+"vegan"
+],
+"brand": "Terroir & Co"
+},
+{
+"id": "P-0144",
+"name": "Sparkling water 6 x 1 L (Bio Village)",
+"category": "Drinks",
+"price_eur": 5.27,
+"description": "Naturally sparkling mineral water. Certified organic.",
+"tags": [
+"gluten-free",
+"organic",
+"vegan"
+],
+"brand": "Bio Village"
+},
+{
+"id": "P-0145",
+"name": "Sparkling water 6 x 1 L (Les Halles)",
+"category": "Drinks",
+"price_eur": 4.49,
+"description": "Naturally sparkling mineral water.",
+"tags": [
+"gluten-free",
+"vegan"
+],
+"brand": "Les Halles"
+},
+{
+"id": "P-0146",
+"name": "Sparkling water 6 x 1 L (Maison Dupont)",
+"category": "Drinks",
+"price_eur": 3.49,
+"description": "Naturally sparkling mineral water.",
+"tags": [
+"gluten-free",
+"vegan"
+],
+"brand": "Maison Dupont"
+},
+{
+"id": "P-0147",
+"name": "Sparkling water 6 x 1 L (Popote)",
+"category": "Drinks",
+"price_eur": 3.87,
+"description": "Naturally sparkling mineral water.",
+"tags": [
+"gluten-free",
+"vegan"
+],
+"brand": "Popote"
+},
+{
+"id": "P-0148",
+"name": "Sparkling water 6 x 1 L (Terroir & Co)",
+"category": "Drinks",
+"price_eur": 4.37,
+"description": "Naturally sparkling mineral water.",
+"tags": [
+"gluten-free",
+"vegan"
+],
+"brand": "Terroir & Co"
+},
+{
+"id": "P-0149",
+"name": "Frozen fries 1 kg (Bio Village)",
+"category": "Frozen",
+"price_eur": 2.85,
+"description": "Oven fries, crispy outside. Certified organic.",
+"tags": [
+"gluten-free",
+"organic",
+"vegan"
+],
+"brand": "Bio Village"
+},
+{
+"id": "P-0150",
+"name": "Frozen fries 1 kg (Maison Dupont)",
+"category": "Frozen",
+"price_eur": 3.22,
+"description": "Oven fries, crispy outside.",
+"tags": [
+"gluten-free",
+"vegan"
+],
+"brand": "Maison Dupont"
+},
+{
+"id": "P-0151",
+"name": "Frozen fries 1 kg (Terroir & Co)",
+"category": "Frozen",
+"price_eur": 2.43,
+"description": "Oven fries, crispy outside.",
+"tags": [
+"gluten-free",
+"vegan"
+],
+"brand": "Terroir & Co"
+},
+{
+"id": "P-0152",
+"name": "Frozen peas 1 kg (Bio Village)",
+"category": "Frozen",
+"price_eur": 3.31,
+"description": "Sweet garden peas. Certified organic.",
+"tags": [
+"gluten-free",
+"organic",
+"vegan"
+],
+"brand": "Bio Village"
+},
+{
+"id": "P-0153",
+"name": "Frozen peas 1 kg (Les Halles)",
+"category": "Frozen",
+"price_eur": 2.73,
+"description": "Sweet garden peas.",
+"tags": [
+"gluten-free",
+"vegan"
+],
+"brand": "Les Halles"
+},
+{
+"id": "P-0154",
+"name": "Frozen peas 1 kg (Maison Dupont)",
+"category": "Frozen",
+"price_eur": 2.35,
+"description": "Sweet garden peas.",
+"tags": [
+"gluten-free",
+"vegan"
+],
+"brand": "Maison Dupont"
+},
+{
+"id": "P-0155",
+"name": "Frozen peas 1 kg (Popote)",
+"category": "Frozen",
+"price_eur": 2.49,
+"description": "Sweet garden peas.",
+"tags": [
+"gluten-free",
+"vegan"
+],
+"brand": "Popote"
+},
+{
+"id": "P-0156",
+"name": "Frozen peas 1 kg (Terroir & Co)",
+"category": "Frozen",
+"price_eur": 2.19,
+"description": "Sweet garden peas.",
+"tags": [
+"gluten-free",
+"vegan"
+],
+"brand": "Terroir & Co"
+},
+{
+"id": "P-0157",
+"name": "Margherita pizza (Bio Village)",
+"category": "Frozen",
+"price_eur": 5.28,
+"description": "Stone-baked pizza with mozzarella and basil. Certified organic.",
+"tags": [
+"organic",
+"vegetarian"
+],
+"brand": "Bio Village"
+},
+{
+"id": "P-0158",
+"name": "Margherita pizza (Les Halles)",
+"category": "Frozen",
+"price_eur": 4.38,
+"description": "Stone-baked pizza with mozzarella and basil.",
+"tags": [
+"vegetarian"
+],
+"brand": "Les Halles"
+},
+{
+"id": "P-0159",
+"name": "Margherita pizza (Maison Dupont)",
+"category": "Frozen",
+"price_eur": 4.49,
+"description": "Stone-baked pizza with mozzarella and basil.",
+"tags": [
+"vegetarian"
+],
+"brand": "Maison Dupont"
+},
+{
+"id": "P-0160",
+"name": "Margherita pizza (Popote)",
+"category": "Frozen",
+"price_eur": 3.96,
+"description": "Stone-baked pizza with mozzarella and basil.",
+"tags": [
+"vegetarian"
+],
+"brand": "Popote"
+},
+{
+"id": "P-0161",
+"name": "Margherita pizza (Terroir & Co)",
+"category": "Frozen",
+"price_eur": 4.29,
+"description": "Stone-baked pizza with mozzarella and basil.",
+"tags": [
+"vegetarian"
+],
+"brand": "Terroir & Co"
+},
+{
+"id": "P-0162",
+"name": "Vanilla ice cream 500 ml (Les Halles)",
+"category": "Frozen",
+"price_eur": 4.0,
+"description": "Ice cream with Madagascar vanilla.",
+"tags": [
+"gluten-free",
+"vegetarian"
+],
+"brand": "Les Halles"
+},
+{
+"id": "P-0163",
+"name": "Vanilla ice cream 500 ml (Popote)",
+"category": "Frozen",
+"price_eur": 4.88,
+"description": "Ice cream with Madagascar vanilla.",
+"tags": [
+"gluten-free",
+"vegetarian"
+],
+"brand": "Popote"
+},
+{
+"id": "P-0164",
+"name": "Vanilla ice cream 500 ml (Terroir & Co)",
+"category": "Frozen",
+"price_eur": 5.09,
+"description": "Ice cream with Madagascar vanilla.",
+"tags": [
+"gluten-free",
+"vegetarian"
+],
+"brand": "Terroir & Co"
+},
+{
+"id": "P-0165",
+"name": "Vegan ice cream 500 ml (Bio Village)",
+"category": "Frozen",
+"price_eur": 7.47,
+"description": "Coconut and cashew frozen dessert. Certified organic.",
+"tags": [
+"gluten-free",
+"lactose-free",
+"organic",
+"vegan"
+],
+"brand": "Bio Village"
+},
+{
+"id": "P-0166",
+"name": "Vegan ice cream 500 ml (Les Halles)",
+"category": "Frozen",
+"price_eur": 5.8,
+"description": "Coconut and cashew frozen dessert.",
+"tags": [
+"gluten-free",
+"lactose-free",
+"vegan"
+],
+"brand": "Les Halles"
+},
+{
+"id": "P-0167",
+"name": "Vegan ice cream 500 ml (Popote)",
+"category": "Frozen",
+"price_eur": 4.61,
+"description": "Coconut and cashew frozen dessert.",
+"tags": [
+"gluten-free",
+"lactose-free",
+"vegan"
+],
+"brand": "Popote"
+},
+{
+"id": "P-0168",
+"name": "Vegan ice cream 500 ml (Terroir & Co)",
+"category": "Frozen",
+"price_eur": 4.83,
+"description": "Coconut and cashew frozen dessert.",
+"tags": [
+"gluten-free",
+"lactose-free",
+"vegan"
+],
+"brand": "Terroir & Co"
+},
+{
+"id": "P-0169",
+"name": "Vegetable gyoza x20 (Les Halles)",
+"category": "Frozen",
+"price_eur": 5.44,
+"description": "Japanese dumplings with cabbage and mushrooms.",
+"tags": [
+"vegan"
+],
+"brand": "Les Halles"
+},
+{
+"id": "P-0170",
+"name": "Vegetable gyoza x20 (Maison Dupont)",
+"category": "Frozen",
+"price_eur": 4.52,
+"description": "Japanese dumplings with cabbage and mushrooms.",
+"tags": [
+"vegan"
+],
+"brand": "Maison Dupont"
+},
+{
+"id": "P-0171",
+"name": "Vegetable gyoza x20 (Popote)",
+"category": "Frozen",
+"price_eur": 5.41,
+"description": "Japanese dumplings with cabbage and mushrooms.",
+"tags": [
+"vegan"
+],
+"brand": "Popote"
+},
+{
+"id": "P-0172",
+"name": "Vegetable gyoza x20 (Terroir & Co)",
+"category": "Frozen",
+"price_eur": 4.85,
+"description": "Japanese dumplings with cabbage and mushrooms.",
+"tags": [
+"vegan"
+],
+"brand": "Terroir & Co"
+},
+{
+"id": "P-0173",
+"name": "Avocados x2 (Bio Village)",
+"category": "Fruit & vegetables",
+"price_eur": 3.39,
+"description": "Ready-to-eat Hass avocados. Certified organic.",
+"tags": [
+"gluten-free",
+"organic",
+"vegan"
+],
+"brand": "Bio Village"
+},
+{
+"id": "P-0174",
+"name": "Avocados x2 (Les Halles)",
+"category": "Fruit & vegetables",
+"price_eur": 2.51,
+"description": "Ready-to-eat Hass avocados.",
+"tags": [
+"gluten-free",
+"vegan"
+],
+"brand": "Les Halles"
+},
+{
+"id": "P-0175",
+"name": "Avocados x2 (Maison Dupont)",
+"category": "Fruit & vegetables",
+"price_eur": 2.94,
+"description": "Ready-to-eat Hass avocados.",
+"tags": [
+"gluten-free",
+"vegan"
+],
+"brand": "Maison Dupont"
+},
+{
+"id": "P-0176",
+"name": "Avocados x2 (Popote)",
+"category": "Fruit & vegetables",
+"price_eur": 2.95,
+"description": "Ready-to-eat Hass avocados.",
+"tags": [
+"gluten-free",
+"vegan"
+],
+"brand": "Popote"
+},
+{
+"id": "P-0177",
+"name": "Avocados x2 (Terroir & Co)",
+"category": "Fruit & vegetables",
+"price_eur": 3.04,
+"description": "Ready-to-eat Hass avocados.",
+"tags": [
+"gluten-free",
+"vegan"
+],
+"brand": "Terroir & Co"
+},
+{
+"id": "P-0178",
+"name": "Baby spinach 200 g (Bio Village)",
+"category": "Fruit & vegetables",
+"price_eur": 3.0,
+"description": "Washed baby spinach leaves for salads. Certified organic.",
+"tags": [
+"gluten-free",
+"organic",
+"vegan"
+],
+"brand": "Bio Village"
+},
+{
+"id": "P-0179",
+"name": "Baby spinach 200 g (Popote)",
+"category": "Fruit & vegetables",
+"price_eur": 2.64,
+"description": "Washed baby spinach leaves for salads.",
+"tags": [
+"gluten-free",
+"vegan"
+],
+"brand": "Popote"
+},
+{
+"id": "P-0180",
+"name": "Baby spinach 200 g (Terroir & Co)",
+"category": "Fruit & vegetables",
+"price_eur": 2.49,
+"description": "Washed baby spinach leaves for salads.",
+"tags": [
+"gluten-free",
+"vegan"
+],
+"brand": "Terroir & Co"
+},
+{
+"id": "P-0181",
+"name": "Bananas 1 kg (Bio Village)",
+"category": "Fruit & vegetables",
+"price_eur": 2.55,
+"description": "Ripe yellow bananas, perfect for breakfast. Certified organic.",
+"tags": [
+"gluten-free",
+"organic",
+"vegan"
+],
+"brand": "Bio Village"
+},
+{
+"id": "P-0182",
+"name": "Bananas 1 kg (Les Halles)",
+"category": "Fruit & vegetables",
+"price_eur": 1.94,
+"description": "Ripe yellow bananas, perfect for breakfast.",
+"tags": [
+"gluten-free",
+"vegan"
+],
+"brand": "Les Halles"
+},
+{
+"id": "P-0183",
+"name": "Bananas 1 kg (Maison Dupont)",
+"category": "Fruit & vegetables",
+"price_eur": 1.96,
+"description": "Ripe yellow bananas, perfect for breakfast.",
+"tags": [
+"gluten-free",
+"vegan"
+],
+"brand": "Maison Dupont"
+},
+{
+"id": "P-0184",
+"name": "Bananas 1 kg (Popote)",
+"category": "Fruit & vegetables",
+"price_eur": 1.88,
+"description": "Ripe yellow bananas, perfect for breakfast.",
+"tags": [
+"gluten-free",
+"vegan"
+],
+"brand": "Popote"
+},
+{
+"id": "P-0185",
+"name": "Bananas 1 kg (Terroir & Co)",
+"category": "Fruit & vegetables",
+"price_eur": 1.87,
+"description": "Ripe yellow bananas, perfect for breakfast.",
+"tags": [
+"gluten-free",
+"vegan"
+],
+"brand": "Terroir & Co"
+},
+{
+"id": "P-0186",
+"name": "Butternut squash (Bio Village)",
+"category": "Fruit & vegetables",
+"price_eur": 3.1,
+"description": "Sweet squash for soups and roasting. Certified organic.",
+"tags": [
+"gluten-free",
+"organic",
+"vegan"
+],
+"brand": "Bio Village"
+},
+{
+"id": "P-0187",
+"name": "Butternut squash (Maison Dupont)",
+"category": "Fruit & vegetables",
+"price_eur": 2.34,
+"description": "Sweet squash for soups and roasting.",
+"tags": [
+"gluten-free",
+"vegan"
+],
+"brand": "Maison Dupont"
+},
+{
+"id": "P-0188",
+"name": "Butternut squash (Popote)",
+"category": "Fruit & vegetables",
+"price_eur": 2.89,
+"description": "Sweet squash for soups and roasting.",
+"tags": [
+"gluten-free",
+"vegan"
+],
+"brand": "Popote"
+},
+{
+"id": "P-0189",
+"name": "Carrots 1 kg (Bio Village)",
+"category": "Fruit & vegetables",
+"price_eur": 2.39,
+"description": "Sweet carrots from Ile-de-France farms. Certified organic.",
+"tags": [
+"gluten-free",
+"local",
+"organic",
+"vegan"
+],
+"brand": "Bio Village"
+},
+{
+"id": "P-0190",
+"name": "Carrots 1 kg (Les Halles)",
+"category": "Fruit & vegetables",
+"price_eur": 1.95,
+"description": "Sweet carrots from Ile-de-France farms.",
+"tags": [
+"gluten-free",
+"local",
+"vegan"
+],
+"brand": "Les Halles"
+},
+{
+"id": "P-0191",
+"name": "Carrots 1 kg (Popote)",
+"category": "Fruit & vegetables",
+"price_eur": 1.66,
+"description": "Sweet carrots from Ile-de-France farms.",
+"tags": [
+"gluten-free",
+"local",
+"vegan"
+],
+"brand": "Popote"
+},
+{
+"id": "P-0192",
+"name": "Cherry tomatoes 250 g (Bio Village)",
+"category": "Fruit & vegetables",
+"price_eur": 3.75,
+"description": "Sweet tomatoes on the vine. Certified organic.",
+"tags": [
+"gluten-free",
+"organic",
+"vegan"
+],
+"brand": "Bio Village"
+},
+{
+"id": "P-0193",
+"name": "Cherry tomatoes 250 g (Les Halles)",
+"category": "Fruit & vegetables",
+"price_eur": 2.24,
+"description": "Sweet tomatoes on the vine.",
+"tags": [
+"gluten-free",
+"vegan"
+],
+"brand": "Les Halles"
+},
+{
+"id": "P-0194",
+"name": "Cherry tomatoes 250 g (Maison Dupont)",
+"category": "Fruit & vegetables",
+"price_eur": 2.81,
+"description": "Sweet tomatoes on the vine.",
+"tags": [
+"gluten-free",
+"vegan"
+],
+"brand": "Maison Dupont"
+},
+{
+"id": "P-0195",
+"name": "Cherry tomatoes 250 g (Popote)",
+"category": "Fruit & vegetables",
+"price_eur": 2.69,
+"description": "Sweet tomatoes on the vine.",
+"tags": [
+"gluten-free",
+"vegan"
+],
+"brand": "Popote"
+},
+{
+"id": "P-0196",
+"name": "Cherry tomatoes 250 g (Terroir & Co)",
+"category": "Fruit & vegetables",
+"price_eur": 2.94,
+"description": "Sweet tomatoes on the vine.",
+"tags": [
+"gluten-free",
+"vegan"
+],
+"brand": "Terroir & Co"
+},
+{
+"id": "P-0197",
+"name": "Clementines 1 kg (Bio Village)",
+"category": "Fruit & vegetables",
+"price_eur": 4.2,
+"description": "Juicy clementines from Corsica. Certified organic.",
+"tags": [
+"gluten-free",
+"organic",
+"vegan"
+],
+"brand": "Bio Village"
+},
+{
+"id": "P-0198",
+"name": "Clementines 1 kg (Les Halles)",
+"category": "Fruit & vegetables",
+"price_eur": 3.79,
+"description": "Juicy clementines from Corsica.",
+"tags": [
+"gluten-free",
+"vegan"
+],
+"brand": "Les Halles"
+},
+{
+"id": "P-0199",
+"name": "Clementines 1 kg (Popote)",
+"category": "Fruit & vegetables",
+"price_eur": 3.42,
+"description": "Juicy clementines from Corsica.",
+"tags": [
+"gluten-free",
+"vegan"
+],
+"brand": "Popote"
+},
+{
+"id": "P-0200",
+"name": "Fresh herbs mix (Bio Village)",
+"category": "Fruit & vegetables",
+"price_eur": 2.57,
+"description": "Parsley, chives and coriander. Certified organic.",
+"tags": [
+"gluten-free",
+"organic",
+"vegan"
+],
+"brand": "Bio Village"
+},
+{
+"id": "P-0201",
+"name": "Fresh herbs mix (Les Halles)",
+"category": "Fruit & vegetables",
+"price_eur": 1.97,
+"description": "Parsley, chives and coriander.",
+"tags": [
+"gluten-free",
+"vegan"
+],
+"brand": "Les Halles"
+},
+{
+"id": "P-0202",
+"name": "Fresh herbs mix (Maison Dupont)",
+"category": "Fruit & vegetables",
+"price_eur": 2.33,
+"description": "Parsley, chives and coriander.",
+"tags": [
+"gluten-free",
+"vegan"
+],
+"brand": "Maison Dupont"
+},
+{
+"id": "P-0203",
+"name": "Fresh herbs mix (Popote)",
+"category": "Fruit & vegetables",
+"price_eur": 2.03,
+"description": "Parsley, chives and coriander.",
+"tags": [
+"gluten-free",
+"vegan"
+],
+"brand": "Popote"
+},
+{
+"id": "P-0204",
+"name": "Fresh herbs mix (Terroir & Co)",
+"category": "Fruit & vegetables",
+"price_eur": 1.71,
+"description": "Parsley, chives and coriander.",
+"tags": [
+"gluten-free",
+"vegan"
+],
+"brand": "Terroir & Co"
+},
+{
+"id": "P-0205",
+"name": "Garlic 3 heads (Bio Village)",
+"category": "Fruit & vegetables",
+"price_eur": 2.55,
+"description": "Purple garlic from Lautrec. Certified organic.",
+"tags": [
+"gluten-free",
+"organic",
+"vegan"
+],
+"brand": "Bio Village"
+},
+{
+"id": "P-0206",
+"name": "Garlic 3 heads (Les Halles)",
+"category": "Fruit & vegetables",
+"price_eur": 1.93,
+"description": "Purple garlic from Lautrec.",
+"tags": [
+"gluten-free",
+"vegan"
+],
+"brand": "Les Halles"
+},
+{
+"id": "P-0207",
+"name": "Garlic 3 heads (Maison Dupont)",
+"category": "Fruit & vegetables",
+"price_eur": 1.76,
+"description": "Purple garlic from Lautrec.",
+"tags": [
+"gluten-free",
+"vegan"
+],
+"brand": "Maison Dupont"
+},
+{
+"id": "P-0208",
+"name": "Garlic 3 heads (Popote)",
+"category": "Fruit & vegetables",
+"price_eur": 2.19,
+"description": "Purple garlic from Lautrec.",
+"tags": [
+"gluten-free",
+"vegan"
+],
+"brand": "Popote"
+},
+{
+"id": "P-0209",
+"name": "Garlic 3 heads (Terroir & Co)",
+"category": "Fruit & vegetables",
+"price_eur": 2.18,
+"description": "Purple garlic from Lautrec.",
+"tags": [
+"gluten-free",
+"vegan"
+],
+"brand": "Terroir & Co"
+},
+{
+"id": "P-0210",
+"name": "Grenaille potatoes 1 kg (Bio Village)",
+"category": "Fruit & vegetables",
+"price_eur": 4.35,
+"description": "Small firm potatoes, the classic for raclette. Certified organic.",
+"tags": [
+"gluten-free",
+"local",
+"organic",
+"vegan"
+],
+"brand": "Bio Village"
+},
+{
+"id": "P-0211",
+"name": "Grenaille potatoes 1 kg (Les Halles)",
+"category": "Fruit & vegetables",
+"price_eur": 2.87,
+"description": "Small firm potatoes, the classic for raclette.",
+"tags": [
+"gluten-free",
+"local",
+"vegan"
+],
+"brand": "Les Halles"
+},
+{
+"id": "P-0212",
+"name": "Grenaille potatoes 1 kg (Maison Dupont)",
+"category": "Fruit & vegetables",
+"price_eur": 2.9,
+"description": "Small firm potatoes, the classic for raclette.",
+"tags": [
+"gluten-free",
+"local",
+"vegan"
+],
+"brand": "Maison Dupont"
+},
+{
+"id": "P-0213",
+"name": "Grenaille potatoes 1 kg (Popote)",
+"category": "Fruit & vegetables",
+"price_eur": 2.88,
+"description": "Small firm potatoes, the classic for raclette.",
+"tags": [
+"gluten-free",
+"local",
+"vegan"
+],
+"brand": "Popote"
+},
+{
+"id": "P-0214",
+"name": "Grenaille potatoes 1 kg (Terroir & Co)",
+"category": "Fruit & vegetables",
+"price_eur": 3.33,
+"description": "Small firm potatoes, the classic for raclette.",
+"tags": [
+"gluten-free",
+"local",
+"vegan"
+],
+"brand": "Terroir & Co"
+},
+{
+"id": "P-0215",
+"name": "Leeks 1 kg (Bio Village)",
+"category": "Fruit & vegetables",
+"price_eur": 3.52,
+"description": "Fresh leeks for soups and quiches. Certified organic.",
+"tags": [
+"gluten-free",
+"local",
+"organic",
+"vegan"
+],
+"brand": "Bio Village"
+},
+{
+"id": "P-0216",
+"name": "Leeks 1 kg (Les Halles)",
+"category": "Fruit & vegetables",
+"price_eur": 2.53,
+"description": "Fresh leeks for soups and quiches.",
+"tags": [
+"gluten-free",
+"local",
+"vegan"
+],
+"brand": "Les Halles"
+},
+{
+"id": "P-0217",
+"name": "Leeks 1 kg (Maison Dupont)",
+"category": "Fruit & vegetables",
+"price_eur": 2.96,
+"description": "Fresh leeks for soups and quiches.",
+"tags": [
+"gluten-free",
+"local",
+"vegan"
+],
+"brand": "Maison Dupont"
+},
+{
+"id": "P-0218",
+"name": "Leeks 1 kg (Popote)",
+"category": "Fruit & vegetables",
+"price_eur": 2.13,
+"description": "Fresh leeks for soups and quiches.",
+"tags": [
+"gluten-free",
+"local",
+"vegan"
+],
+"brand": "Popote"
+},
+{
+"id": "P-0219",
+"name": "Leeks 1 kg (Terroir & Co)",
+"category": "Fruit & vegetables",
+"price_eur": 2.33,
+"description": "Fresh leeks for soups and quiches.",
+"tags": [
+"gluten-free",
+"local",
+"vegan"
+],
+"brand": "Terroir & Co"
+},
+{
+"id": "P-0220",
+"name": "Lemons x4 (Bio Village)",
+"category": "Fruit & vegetables",
+"price_eur": 2.41,
+"description": "Unwaxed lemons for cooking and drinks. Certified organic.",
+"tags": [
+"gluten-free",
+"organic",
+"vegan"
+],
+"brand": "Bio Village"
+},
+{
+"id": "P-0221",
+"name": "Lemons x4 (Les Halles)",
+"category": "Fruit & vegetables",
+"price_eur": 2.04,
+"description": "Unwaxed lemons for cooking and drinks.",
+"tags": [
+"gluten-free",
+"vegan"
+],
+"brand": "Les Halles"
+},
+{
+"id": "P-0222",
+"name": "Lemons x4 (Maison Dupont)",
+"category": "Fruit & vegetables",
+"price_eur": 2.23,
+"description": "Unwaxed lemons for cooking and drinks.",
+"tags": [
+"gluten-free",
+"vegan"
+],
+"brand": "Maison Dupont"
+},
+{
+"id": "P-0223",
+"name": "Lemons x4 (Popote)",
+"category": "Fruit & vegetables",
+"price_eur": 2.05,
+"description": "Unwaxed lemons for cooking and drinks.",
+"tags": [
+"gluten-free",
+"vegan"
+],
+"brand": "Popote"
+},
+{
+"id": "P-0224",
+"name": "Lemons x4 (Terroir & Co)",
+"category": "Fruit & vegetables",
+"price_eur": 2.36,
+"description": "Unwaxed lemons for cooking and drinks.",
+"tags": [
+"gluten-free",
+"vegan"
+],
+"brand": "Terroir & Co"
+},
+{
+"id": "P-0225",
+"name": "Mushrooms 500 g (Bio Village)",
+"category": "Fruit & vegetables",
+"price_eur": 3.21,
+"description": "Button mushrooms grown in Paris quarries. Certified organic.",
+"tags": [
+"gluten-free",
+"local",
+"organic",
+"vegan"
+],
+"brand": "Bio Village"
+},
+{
+"id": "P-0226",
+"name": "Mushrooms 500 g (Les Halles)",
+"category": "Fruit & vegetables",
+"price_eur": 3.53,
+"description": "Button mushrooms grown in Paris quarries.",
+"tags": [
+"gluten-free",
+"local",
+"vegan"
+],
+"brand": "Les Halles"
+},
+{
+"id": "P-0227",
+"name": "Mushrooms 500 g (Maison Dupont)",
+"category": "Fruit & vegetables",
+"price_eur": 2.96,
+"description": "Button mushrooms grown in Paris quarries.",
+"tags": [
+"gluten-free",
+"local",
+"vegan"
+],
+"brand": "Maison Dupont"
+},
+{
+"id": "P-0228",
+"name": "Pink Lady apples 1 kg (Bio Village)",
+"category": "Fruit & vegetables",
+"price_eur": 5.65,
+"description": "Crisp, sweet apples from the Loire valley. Certified organic.",
+"tags": [
+"gluten-free",
+"local",
+"organic",
+"vegan"
+],
+"brand": "Bio Village"
+},
+{
+"id": "P-0229",
+"name": "Pink Lady apples 1 kg (Les Halles)",
+"category": "Fruit & vegetables",
+"price_eur": 3.97,
+"description": "Crisp, sweet apples from the Loire valley.",
+"tags": [
+"gluten-free",
+"local",
+"vegan"
+],
+"brand": "Les Halles"
+},
+{
+"id": "P-0230",
+"name": "Pink Lady apples 1 kg (Popote)",
+"category": "Fruit & vegetables",
+"price_eur": 4.28,
+"description": "Crisp, sweet apples from the Loire valley.",
+"tags": [
+"gluten-free",
+"local",
+"vegan"
+],
+"brand": "Popote"
+},
+{
+"id": "P-0231",
+"name": "Shallots 500 g (Bio Village)",
+"category": "Fruit & vegetables",
+"price_eur": 2.57,
+"description": "Mild shallots, the base of French sauces. Certified organic.",
+"tags": [
+"gluten-free",
+"organic",
+"vegan"
+],
+"brand": "Bio Village"
+},
+{
+"id": "P-0232",
+"name": "Shallots 500 g (Les Halles)",
+"category": "Fruit & vegetables",
+"price_eur": 2.29,
+"description": "Mild shallots, the base of French sauces.",
+"tags": [
+"gluten-free",
+"vegan"
+],
+"brand": "Les Halles"
+},
+{
+"id": "P-0233",
+"name": "Shallots 500 g (Terroir & Co)",
+"category": "Fruit & vegetables",
+"price_eur": 2.81,
+"description": "Mild shallots, the base of French sauces.",
+"tags": [
+"gluten-free",
+"vegan"
+],
+"brand": "Terroir & Co"
+},
+{
+"id": "P-0234",
+"name": "Strawberries 250 g (Bio Village)",
+"category": "Fruit & vegetables",
+"price_eur": 5.01,
+"description": "Sweet strawberries in season. Certified organic.",
+"tags": [
+"gluten-free",
+"organic",
+"vegan"
+],
+"brand": "Bio Village"
+},
+{
+"id": "P-0235",
+"name": "Strawberries 250 g (Les Halles)",
+"category": "Fruit & vegetables",
+"price_eur": 3.49,
+"description": "Sweet strawberries in season.",
+"tags": [
+"gluten-free",
+"vegan"
+],
+"brand": "Les Halles"
+},
+{
+"id": "P-0236",
+"name": "Strawberries 250 g (Maison Dupont)",
+"category": "Fruit & vegetables",
+"price_eur": 3.18,
+"description": "Sweet strawberries in season.",
+"tags": [
+"gluten-free",
+"vegan"
+],
+"brand": "Maison Dupont"
+},
+{
+"id": "P-0237",
+"name": "Strawberries 250 g (Popote)",
+"category": "Fruit & vegetables",
+"price_eur": 3.25,
+"description": "Sweet strawberries in season.",
+"tags": [
+"gluten-free",
+"vegan"
+],
+"brand": "Popote"
+},
+{
+"id": "P-0238",
+"name": "Strawberries 250 g (Terroir & Co)",
+"category": "Fruit & vegetables",
+"price_eur": 4.26,
+"description": "Sweet strawberries in season.",
+"tags": [
+"gluten-free",
+"vegan"
+],
+"brand": "Terroir & Co"
+},
+{
+"id": "P-0239",
+"name": "Bacon lardons 200 g (Bio Village)",
+"category": "Meat & fish",
+"price_eur": 2.98,
+"description": "Smoked lardons for quiche and carbonara. Certified organic.",
+"tags": [
+"gluten-free",
+"organic"
+],
+"brand": "Bio Village"
+},
+{
+"id": "P-0240",
+"name": "Bacon lardons 200 g (Maison Dupont)",
+"category": "Meat & fish",
+"price_eur": 2.49,
+"description": "Smoked lardons for quiche and carbonara.",
+"tags": [
+"gluten-free"
+],
+"brand": "Maison Dupont"
+},
+{
+"id": "P-0241",
+"name": "Bacon lardons 200 g (Terroir & Co)",
+"category": "Meat & fish",
+"price_eur": 2.78,
+"description": "Smoked lardons for quiche and carbonara.",
+"tags": [
+"gluten-free"
+],
+"brand": "Terroir & Co"
+},
+{
+"id": "P-0242",
+"name": "Chicken breast 2 pieces (Maison Dupont)",
+"category": "Meat & fish",
+"price_eur": 6.8,
+"description": "Free-range chicken breast fillets.",
+"tags": [
+"gluten-free",
+"halal"
+],
+"brand": "Maison Dupont"
+},
+{
+"id": "P-0243",
+"name": "Chicken breast 2 pieces (Popote)",
+"category": "Meat & fish",
+"price_eur": 6.21,
+"description": "Free-range chicken breast fillets.",
+"tags": [
+"gluten-free",
+"halal"
+],
+"brand": "Popote"
+},
+{
+"id": "P-0244",
+"name": "Chicken breast 2 pieces (Terroir & Co)",
+"category": "Meat & fish",
+"price_eur": 5.6,
+"description": "Free-range chicken breast fillets.",
+"tags": [
+"gluten-free",
+"halal"
+],
+"brand": "Terroir & Co"
+},
+{
+"id": "P-0245",
+"name": "Cod fillets 300 g (Bio Village)",
+"category": "Meat & fish",
+"price_eur": 8.64,
+"description": "Line-caught cod from the North Atlantic. Certified organic.",
+"tags": [
+"gluten-free",
+"organic"
+],
+"brand": "Bio Village"
+},
+{
+"id": "P-0246",
+"name": "Cod fillets 300 g (Les Halles)",
+"category": "Meat & fish",
+"price_eur": 7.12,
+"description": "Line-caught cod from the North Atlantic.",
+"tags": [
+"gluten-free"
+],
+"brand": "Les Halles"
+},
+{
+"id": "P-0247",
+"name": "Cod fillets 300 g (Maison Dupont)",
+"category": "Meat & fish",
+"price_eur": 8.79,
+"description": "Line-caught cod from the North Atlantic.",
+"tags": [
+"gluten-free"
+],
+"brand": "Maison Dupont"
+},
+{
+"id": "P-0248",
+"name": "Cod fillets 300 g (Popote)",
+"category": "Meat & fish",
+"price_eur": 7.56,
+"description": "Line-caught cod from the North Atlantic.",
+"tags": [
+"gluten-free"
+],
+"brand": "Popote"
+},
+{
+"id": "P-0249",
+"name": "Cod fillets 300 g (Terroir & Co)",
+"category": "Meat & fish",
+"price_eur": 9.06,
+"description": "Line-caught cod from the North Atlantic.",
+"tags": [
+"gluten-free"
+],
+"brand": "Terroir & Co"
+},
+{
+"id": "P-0250",
+"name": "Merguez sausages x6 (Bio Village)",
+"category": "Meat & fish",
+"price_eur": 5.75,
+"description": "Spicy lamb and beef sausages. Certified organic.",
+"tags": [
+"gluten-free",
+"halal",
+"organic",
+"spicy"
+],
+"brand": "Bio Village"
+},
+{
+"id": "P-0251",
+"name": "Merguez sausages x6 (Les Halles)",
+"category": "Meat & fish",
+"price_eur": 4.88,
+"description": "Spicy lamb and beef sausages.",
+"tags": [
+"gluten-free",
+"halal",
+"spicy"
+],
+"brand": "Les Halles"
+},
+{
+"id": "P-0252",
+"name": "Merguez sausages x6 (Maison Dupont)",
+"category": "Meat & fish",
+"price_eur": 6.1,
+"description": "Spicy lamb and beef sausages.",
+"tags": [
+"gluten-free",
+"halal",
+"spicy"
+],
+"brand": "Maison Dupont"
+},
+{
+"id": "P-0253",
+"name": "Merguez sausages x6 (Terroir & Co)",
+"category": "Meat & fish",
+"price_eur": 5.26,
+"description": "Spicy lamb and beef sausages.",
+"tags": [
+"gluten-free",
+"halal",
+"spicy"
+],
+"brand": "Terroir & Co"
+},
+{
+"id": "P-0254",
+"name": "Minced beef 5% 400 g (Bio Village)",
+"category": "Meat & fish",
+"price_eur": 8.3,
+"description": "Lean minced beef from France. Certified organic.",
+"tags": [
+"gluten-free",
+"organic"
+],
+"brand": "Bio Village"
+},
+{
+"id": "P-0255",
+"name": "Minced beef 5% 400 g (Les Halles)",
+"category": "Meat & fish",
+"price_eur": 7.57,
+"description": "Lean minced beef from France.",
+"tags": [
+"gluten-free"
+],
+"brand": "Les Halles"
+},
+{
+"id": "P-0256",
+"name": "Minced beef 5% 400 g (Maison Dupont)",
+"category": "Meat & fish",
+"price_eur": 8.28,
+"description": "Lean minced beef from France.",
+"tags": [
+"gluten-free"
+],
+"brand": "Maison Dupont"
+},
+{
+"id": "P-0257",
+"name": "Minced beef 5% 400 g (Popote)",
+"category": "Meat & fish",
+"price_eur": 7.87,
+"description": "Lean minced beef from France.",
+"tags": [
+"gluten-free"
+],
+"brand": "Popote"
+},
+{
+"id": "P-0258",
+"name": "Minced beef 5% 400 g (Terroir & Co)",
+"category": "Meat & fish",
+"price_eur": 7.2,
+"description": "Lean minced beef from France.",
+"tags": [
+"gluten-free"
+],
+"brand": "Terroir & Co"
+},
+{
+"id": "P-0259",
+"name": "Paris ham 4 slices (Les Halles)",
+"category": "Meat & fish",
+"price_eur": 3.79,
+"description": "Classic cooked ham, no rind.",
+"tags": [
+"gluten-free"
+],
+"brand": "Les Halles"
+},
+{
+"id": "P-0260",
+"name": "Paris ham 4 slices (Maison Dupont)",
+"category": "Meat & fish",
+"price_eur": 3.12,
+"description": "Classic cooked ham, no rind.",
+"tags": [
+"gluten-free"
+],
+"brand": "Maison Dupont"
+},
+{
+"id": "P-0261",
+"name": "Paris ham 4 slices (Popote)",
+"category": "Meat & fish",
+"price_eur": 3.95,
+"description": "Classic cooked ham, no rind.",
+"tags": [
+"gluten-free"
+],
+"brand": "Popote"
+},
+{
+"id": "P-0262",
+"name": "Paris ham 4 slices (Terroir & Co)",
+"category": "Meat & fish",
+"price_eur": 3.25,
+"description": "Classic cooked ham, no rind.",
+"tags": [
+"gluten-free"
+],
+"brand": "Terroir & Co"
+},
+{
+"id": "P-0263",
+"name": "Raclette charcuterie platter 300 g (Bio Village)",
+"category": "Meat & fish",
+"price_eur": 9.7,
+"description": "Ham, rosette and bresaola for raclette night. Certified organic.",
+"tags": [
+"gluten-free",
+"organic"
+],
+"brand": "Bio Village"
+},
+{
+"id": "P-0264",
+"name": "Raclette charcuterie platter 300 g (Les Halles)",
+"category": "Meat & fish",
+"price_eur": 7.67,
+"description": "Ham, rosette and bresaola for raclette night.",
+"tags": [
+"gluten-free"
+],
+"brand": "Les Halles"
+},
+{
+"id": "P-0265",
+"name": "Raclette charcuterie platter 300 g (Maison Dupont)",
+"category": "Meat & fish",
+"price_eur": 8.69,
+"description": "Ham, rosette and bresaola for raclette night.",
+"tags": [
+"gluten-free"
+],
+"brand": "Maison Dupont"
+},
+{
+"id": "P-0266",
+"name": "Raclette charcuterie platter 300 g (Popote)",
+"category": "Meat & fish",
+"price_eur": 10.14,
+"description": "Ham, rosette and bresaola for raclette night.",
+"tags": [
+"gluten-free"
+],
+"brand": "Popote"
+},
+{
+"id": "P-0267",
+"name": "Raclette charcuterie platter 300 g (Terroir & Co)",
+"category": "Meat & fish",
+"price_eur": 7.67,
+"description": "Ham, rosette and bresaola for raclette night.",
+"tags": [
+"gluten-free"
+],
+"brand": "Terroir & Co"
+},
+{
+"id": "P-0268",
+"name": "Smoked salmon 4 slices (Bio Village)",
+"category": "Meat & fish",
+"price_eur": 7.4,
+"description": "Atlantic salmon smoked with beech wood. Certified organic.",
+"tags": [
+"gluten-free",
+"organic"
+],
+"brand": "Bio Village"
+},
+{
+"id": "P-0269",
+"name": "Smoked salmon 4 slices (Les Halles)",
+"category": "Meat & fish",
+"price_eur": 7.64,
+"description": "Atlantic salmon smoked with beech wood.",
+"tags": [
+"gluten-free"
+],
+"brand": "Les Halles"
+},
+{
+"id": "P-0270",
+"name": "Smoked salmon 4 slices (Maison Dupont)",
+"category": "Meat & fish",
+"price_eur": 6.46,
+"description": "Atlantic salmon smoked with beech wood.",
+"tags": [
+"gluten-free"
+],
+"brand": "Maison Dupont"
+},
+{
+"id": "P-0271",
+"name": "Smoked salmon 4 slices (Popote)",
+"category": "Meat & fish",
+"price_eur": 6.97,
+"description": "Atlantic salmon smoked with beech wood.",
+"tags": [
+"gluten-free"
+],
+"brand": "Popote"
+},
+{
+"id": "P-0272",
+"name": "Smoked salmon 4 slices (Terroir & Co)",
+"category": "Meat & fish",
+"price_eur": 7.91,
+"description": "Atlantic salmon smoked with beech wood.",
+"tags": [
+"gluten-free"
+],
+"brand": "Terroir & Co"
+},
+{
+"id": "P-0273",
+"name": "Basmati rice 1 kg (Bio Village)",
+"category": "Pantry",
+"price_eur": 3.56,
+"description": "Long-grain fragrant rice. Certified organic.",
+"tags": [
+"gluten-free",
+"organic",
+"vegan"
+],
+"brand": "Bio Village"
+},
+{
+"id": "P-0274",
+"name": "Basmati rice 1 kg (Les Halles)",
+"category": "Pantry",
+"price_eur": 2.85,
+"description": "Long-grain fragrant rice.",
+"tags": [
+"gluten-free",
+"vegan"
+],
+"brand": "Les Halles"
+},
+{
+"id": "P-0275",
+"name": "Basmati rice 1 kg (Maison Dupont)",
+"category": "Pantry",
+"price_eur": 3.13,
+"description": "Long-grain fragrant rice.",
+"tags": [
+"gluten-free",
+"vegan"
+],
+"brand": "Maison Dupont"
+},
+{
+"id": "P-0276",
+"name": "Basmati rice 1 kg (Popote)",
+"category": "Pantry",
+"price_eur": 3.51,
+"description": "Long-grain fragrant rice.",
+"tags": [
+"gluten-free",
+"vegan"
+],
+"brand": "Popote"
+},
+{
+"id": "P-0277",
+"name": "Basmati rice 1 kg (Terroir & Co)",
+"category": "Pantry",
+"price_eur": 2.71,
+"description": "Long-grain fragrant rice.",
+"tags": [
+"gluten-free",
+"vegan"
+],
+"brand": "Terroir & Co"
+},
+{
+"id": "P-0278",
+"name": "Chickpeas tin 400 g (Bio Village)",
+"category": "Pantry",
+"price_eur": 1.19,
+"description": "Cooked chickpeas, ready for hummus. Certified organic.",
+"tags": [
+"gluten-free",
+"organic",
+"vegan"
+],
+"brand": "Bio Village"
+},
+{
+"id": "P-0279",
+"name": "Chickpeas tin 400 g (Maison Dupont)",
+"category": "Pantry",
+"price_eur": 1.3,
+"description": "Cooked chickpeas, ready for hummus.",
+"tags": [
+"gluten-free",
+"vegan"
+],
+"brand": "Maison Dupont"
+},
+{
+"id": "P-0280",
+"name": "Chickpeas tin 400 g (Popote)",
+"category": "Pantry",
+"price_eur": 1.15,
+"description": "Cooked chickpeas, ready for hummus.",
+"tags": [
+"gluten-free",
+"vegan"
+],
+"brand": "Popote"
+},
+{
+"id": "P-0281",
+"name": "Chickpeas tin 400 g (Terroir & Co)",
+"category": "Pantry",
+"price_eur": 1.1,
+"description": "Cooked chickpeas, ready for hummus.",
+"tags": [
+"gluten-free",
+"vegan"
+],
+"brand": "Terroir & Co"
+},
+{
+"id": "P-0282",
+"name": "Coconut milk 400 ml (Bio Village)",
+"category": "Pantry",
+"price_eur": 2.47,
+"description": "Rich coconut milk for curries. Certified organic.",
+"tags": [
+"gluten-free",
+"organic",
+"vegan"
+],
+"brand": "Bio Village"
+},
+{
+"id": "P-0283",
+"name": "Coconut milk 400 ml (Les Halles)",
+"category": "Pantry",
+"price_eur": 2.27,
+"description": "Rich coconut milk for curries.",
+"tags": [
+"gluten-free",
+"vegan"
+],
+"brand": "Les Halles"
+},
+{
+"id": "P-0284",
+"name": "Coconut milk 400 ml (Maison Dupont)",
+"category": "Pantry",
+"price_eur": 1.85,
+"description": "Rich coconut milk for curries.",
+"tags": [
+"gluten-free",
+"vegan"
+],
+"brand": "Maison Dupont"
+},
+{
+"id": "P-0285",
+"name": "Coconut milk 400 ml (Terroir & Co)",
+"category": "Pantry",
+"price_eur": 2.23,
+"description": "Rich coconut milk for curries.",
+"tags": [
+"gluten-free",
+"vegan"
+],
+"brand": "Terroir & Co"
+},
+{
+"id": "P-0286",
+"name": "Cornichons 350 g (Bio Village)",
+"category": "Pantry",
+"price_eur": 2.55,
+"description": "Small crunchy gherkins, the raclette side. Certified organic.",
+"tags": [
+"gluten-free",
+"organic",
+"vegan"
+],
+"brand": "Bio Village"
+},
+{
+"id": "P-0287",
+"name": "Cornichons 350 g (Les Halles)",
+"category": "Pantry",
+"price_eur": 2.69,
+"description": "Small crunchy gherkins, the raclette side.",
+"tags": [
+"gluten-free",
+"vegan"
+],
+"brand": "Les Halles"
+},
+{
+"id": "P-0288",
+"name": "Cornichons 350 g (Maison Dupont)",
+"category": "Pantry",
+"price_eur": 2.72,
+"description": "Small crunchy gherkins, the raclette side.",
+"tags": [
+"gluten-free",
+"vegan"
+],
+"brand": "Maison Dupont"
+},
+{
+"id": "P-0289",
+"name": "Dark chocolate 70% 100 g (Bio Village)",
+"category": "Pantry",
+"price_eur": 3.15,
+"description": "Intense dark chocolate bar. Certified organic.",
+"tags": [
+"gluten-free",
+"organic",
+"vegan"
+],
+"brand": "Bio Village"
+},
+{
+"id": "P-0290",
+"name": "Dark chocolate 70% 100 g (Les Halles)",
+"category": "Pantry",
+"price_eur": 2.51,
+"description": "Intense dark chocolate bar.",
+"tags": [
+"gluten-free",
+"vegan"
+],
+"brand": "Les Halles"
+},
+{
+"id": "P-0291",
+"name": "Dark chocolate 70% 100 g (Maison Dupont)",
+"category": "Pantry",
+"price_eur": 2.45,
+"description": "Intense dark chocolate bar.",
+"tags": [
+"gluten-free",
+"vegan"
+],
+"brand": "Maison Dupont"
+},
+{
+"id": "P-0292",
+"name": "Dark chocolate 70% 100 g (Terroir & Co)",
+"category": "Pantry",
+"price_eur": 2.13,
+"description": "Intense dark chocolate bar.",
+"tags": [
+"gluten-free",
+"vegan"
+],
+"brand": "Terroir & Co"
+},
+{
+"id": "P-0293",
+"name": "Dijon mustard 210 g (Bio Village)",
+"category": "Pantry",
+"price_eur": 1.95,
+"description": "Strong mustard from Dijon. Certified organic.",
+"tags": [
+"gluten-free",
+"organic",
+"vegan"
+],
+"brand": "Bio Village"
+},
+{
+"id": "P-0294",
+"name": "Dijon mustard 210 g (Les Halles)",
+"category": "Pantry",
+"price_eur": 1.87,
+"description": "Strong mustard from Dijon.",
+"tags": [
+"gluten-free",
+"vegan"
+],
+"brand": "Les Halles"
+},
+{
+"id": "P-0295",
+"name": "Dijon mustard 210 g (Popote)",
+"category": "Pantry",
+"price_eur": 1.69,
+"description": "Strong mustard from Dijon.",
+"tags": [
+"gluten-free",
+"vegan"
+],
+"brand": "Popote"
+},
+{
+"id": "P-0296",
+"name": "Dijon mustard 210 g (Terroir & Co)",
+"category": "Pantry",
+"price_eur": 2.02,
+"description": "Strong mustard from Dijon.",
+"tags": [
+"gluten-free",
+"vegan"
+],
+"brand": "Terroir & Co"
+},
+{
+"id": "P-0297",
+"name": "Extra virgin olive oil 75 cl (Bio Village)",
+"category": "Pantry",
+"price_eur": 9.97,
+"description": "Cold-pressed olive oil from Spain. Certified organic.",
+"tags": [
+"gluten-free",
+"organic",
+"vegan"
+],
+"brand": "Bio Village"
+},
+{
+"id": "P-0298",
+"name": "Extra virgin olive oil 75 cl (Maison Dupont)",
+"category": "Pantry",
+"price_eur": 9.19,
+"description": "Cold-pressed olive oil from Spain.",
+"tags": [
+"gluten-free",
+"vegan"
+],
+"brand": "Maison Dupont"
+},
+{
+"id": "P-0299",
+"name": "Extra virgin olive oil 75 cl (Popote)",
+"category": "Pantry",
+"price_eur": 7.63,
+"description": "Cold-pressed olive oil from Spain.",
+"tags": [
+"gluten-free",
+"vegan"
+],
+"brand": "Popote"
+},
+{
+"id": "P-0300",
+"name": "Gluten-free fusilli 400 g (Bio Village)",
+"category": "Pantry",
+"price_eur": 4.14,
+"description": "Pasta made with corn and rice flour. Certified organic.",
+"tags": [
+"gluten-free",
+"organic",
+"vegan"
+],
+"brand": "Bio Village"
+},
+{
+"id": "P-0301",
+"name": "Gluten-free fusilli 400 g (Les Halles)",
+"category": "Pantry",
+"price_eur": 3.52,
+"description": "Pasta made with corn and rice flour.",
+"tags": [
+"gluten-free",
+"vegan"
+],
+"brand": "Les Halles"
+},
+{
+"id": "P-0302",
+"name": "Gluten-free fusilli 400 g (Maison Dupont)",
+"category": "Pantry",
+"price_eur": 3.24,
+"description": "Pasta made with corn and rice flour.",
+"tags": [
+"gluten-free",
+"vegan"
+],
+"brand": "Maison Dupont"
+},
+{
+"id": "P-0303",
+"name": "Gluten-free fusilli 400 g (Popote)",
+"category": "Pantry",
+"price_eur": 3.57,
+"description": "Pasta made with corn and rice flour.",
+"tags": [
+"gluten-free",
+"vegan"
+],
+"brand": "Popote"
+},
+{
+"id": "P-0304",
+"name": "Green lentils 500 g (Bio Village)",
+"category": "Pantry",
+"price_eur": 3.14,
+"description": "Lentils from Le Puy. Certified organic.",
+"tags": [
+"gluten-free",
+"local",
+"organic",
+"vegan"
+],
+"brand": "Bio Village"
+},
+{
+"id": "P-0305",
+"name": "Green lentils 500 g (Les Halles)",
+"category": "Pantry",
+"price_eur": 2.29,
+"description": "Lentils from Le Puy.",
+"tags": [
+"gluten-free",
+"local",
+"vegan"
+],
+"brand": "Les Halles"
+},
+{
+"id": "P-0306",
+"name": "Green lentils 500 g (Maison Dupont)",
+"category": "Pantry",
+"price_eur": 1.88,
+"description": "Lentils from Le Puy.",
+"tags": [
+"gluten-free",
+"local",
+"vegan"
+],
+"brand": "Maison Dupont"
+},
+{
+"id": "P-0307",
+"name": "Ground coffee 250 g (Bio Village)",
+"category": "Pantry",
+"price_eur": 5.0,
+"description": "Arabica coffee, medium roast. Certified organic.",
+"tags": [
+"gluten-free",
+"organic",
+"vegan"
+],
+"brand": "Bio Village"
+},
+{
+"id": "P-0308",
+"name": "Ground coffee 250 g (Les Halles)",
+"category": "Pantry",
+"price_eur": 5.68,
+"description": "Arabica coffee, medium roast.",
+"tags": [
+"gluten-free",
+"vegan"
+],
+"brand": "Les Halles"
+},
+{
+"id": "P-0309",
+"name": "Ground coffee 250 g (Maison Dupont)",
+"category": "Pantry",
+"price_eur": 4.43,
+"description": "Arabica coffee, medium roast.",
+"tags": [
+"gluten-free",
+"vegan"
+],
+"brand": "Maison Dupont"
+},
+{
+"id": "P-0310",
+"name": "Ground coffee 250 g (Popote)",
+"category": "Pantry",
+"price_eur": 5.42,
+"description": "Arabica coffee, medium roast.",
+"tags": [
+"gluten-free",
+"vegan"
+],
+"brand": "Popote"
+},
+{
+"id": "P-0311",
+"name": "Ground coffee 250 g (Terroir & Co)",
+"category": "Pantry",
+"price_eur": 4.46,
+"description": "Arabica coffee, medium roast.",
+"tags": [
+"gluten-free",
+"vegan"
+],
+"brand": "Terroir & Co"
+},
+{
+"id": "P-0312",
+"name": "Harissa 140 g (Bio Village)",
+"category": "Pantry",
+"price_eur": 3.08,
+"description": "Hot chilli paste from Tunisia. Certified organic.",
+"tags": [
+"gluten-free",
+"organic",
+"spicy",
+"vegan"
+],
+"brand": "Bio Village"
+},
+{
+"id": "P-0313",
+"name": "Harissa 140 g (Les Halles)",
+"category": "Pantry",
+"price_eur": 2.47,
+"description": "Hot chilli paste from Tunisia.",
+"tags": [
+"gluten-free",
+"spicy",
+"vegan"
+],
+"brand": "Les Halles"
+},
+{
+"id": "P-0314",
+"name": "Harissa 140 g (Maison Dupont)",
+"category": "Pantry",
+"price_eur": 2.29,
+"description": "Hot chilli paste from Tunisia.",
+"tags": [
+"gluten-free",
+"spicy",
+"vegan"
+],
+"brand": "Maison Dupont"
+},
+{
+"id": "P-0315",
+"name": "Harissa 140 g (Popote)",
+"category": "Pantry",
+"price_eur": 2.03,
+"description": "Hot chilli paste from Tunisia.",
+"tags": [
+"gluten-free",
+"spicy",
+"vegan"
+],
+"brand": "Popote"
+},
+{
+"id": "P-0316",
+"name": "Harissa 140 g (Terroir & Co)",
+"category": "Pantry",
+"price_eur": 2.41,
+"description": "Hot chilli paste from Tunisia.",
+"tags": [
+"gluten-free",
+"spicy",
+"vegan"
+],
+"brand": "Terroir & Co"
+},
+{
+"id": "P-0317",
+"name": "Honey 500 g (Les Halles)",
+"category": "Pantry",
+"price_eur": 6.13,
+"description": "Wildflower honey from Ile-de-France.",
+"tags": [
+"gluten-free",
+"local",
+"vegetarian"
+],
+"brand": "Les Halles"
+},
+{
+"id": "P-0318",
+"name": "Honey 500 g (Maison Dupont)",
+"category": "Pantry",
+"price_eur": 6.76,
+"description": "Wildflower honey from Ile-de-France.",
+"tags": [
+"gluten-free",
+"local",
+"vegetarian"
+],
+"brand": "Maison Dupont"
+},
+{
+"id": "P-0319",
+"name": "Honey 500 g (Popote)",
+"category": "Pantry",
+"price_eur": 7.68,
+"description": "Wildflower honey from Ile-de-France.",
+"tags": [
+"gluten-free",
+"local",
+"vegetarian"
+],
+"brand": "Popote"
+},
+{
+"id": "P-0320",
+"name": "Honey 500 g (Terroir & Co)",
+"category": "Pantry",
+"price_eur": 7.47,
+"description": "Wildflower honey from Ile-de-France.",
+"tags": [
+"gluten-free",
+"local",
+"vegetarian"
+],
+"brand": "Terroir & Co"
+},
+{
+"id": "P-0321",
+"name": "Penne rigate 500 g (Bio Village)",
+"category": "Pantry",
+"price_eur": 1.8,
+"description": "Durum wheat pasta from Italy. Certified organic.",
+"tags": [
+"organic",
+"vegan"
+],
+"brand": "Bio Village"
+},
+{
+"id": "P-0322",
+"name": "Penne rigate 500 g (Maison Dupont)",
+"category": "Pantry",
+"price_eur": 1.51,
+"description": "Durum wheat pasta from Italy.",
+"tags": [
+"vegan"
+],
+"brand": "Maison Dupont"
+},
+{
+"id": "P-0323",
+"name": "Penne rigate 500 g (Popote)",
+"category": "Pantry",
+"price_eur": 1.54,
+"description": "Durum wheat pasta from Italy.",
+"tags": [
+"vegan"
+],
+"brand": "Popote"
+},
+{
+"id": "P-0324",
+"name": "Penne rigate 500 g (Terroir & Co)",
+"category": "Pantry",
+"price_eur": 1.41,
+"description": "Durum wheat pasta from Italy.",
+"tags": [
+"vegan"
+],
+"brand": "Terroir & Co"
+},
+{
+"id": "P-0325",
+"name": "Rolled oats 500 g (Bio Village)",
+"category": "Pantry",
+"price_eur": 2.36,
+"description": "Oat flakes for porridge, may contain gluten. Certified organic.",
+"tags": [
+"organic",
+"vegan"
+],
+"brand": "Bio Village"
+},
+{
+"id": "P-0326",
+"name": "Rolled oats 500 g (Les Halles)",
+"category": "Pantry",
+"price_eur": 1.78,
+"description": "Oat flakes for porridge, may contain gluten.",
+"tags": [
+"vegan"
+],
+"brand": "Les Halles"
+},
+{
+"id": "P-0327",
+"name": "Rolled oats 500 g (Maison Dupont)",
+"category": "Pantry",
+"price_eur": 1.71,
+"description": "Oat flakes for porridge, may contain gluten.",
+"tags": [
+"vegan"
+],
+"brand": "Maison Dupont"
+},
+{
+"id": "P-0328",
+"name": "Soy sauce 250 ml (Bio Village)",
+"category": "Pantry",
+"price_eur": 2.78,
+"description": "Naturally brewed soy sauce, contains wheat. Certified organic.",
+"tags": [
+"organic",
+"spicy",
+"vegan"
+],
+"brand": "Bio Village"
+},
+{
+"id": "P-0329",
+"name": "Soy sauce 250 ml (Les Halles)",
+"category": "Pantry",
+"price_eur": 2.84,
+"description": "Naturally brewed soy sauce, contains wheat.",
+"tags": [
+"spicy",
+"vegan"
+],
+"brand": "Les Halles"
+},
+{
+"id": "P-0330",
+"name": "Soy sauce 250 ml (Terroir & Co)",
+"category": "Pantry",
+"price_eur": 2.43,
+"description": "Naturally brewed soy sauce, contains wheat.",
+"tags": [
+"spicy",
+"vegan"
+],
+"brand": "Terroir & Co"
+},
+{
+"id": "P-0331",
+"name": "Tomato passata 700 g (Bio Village)",
+"category": "Pantry",
+"price_eur": 2.2,
+"description": "Smooth Italian tomato puree. Certified organic.",
+"tags": [
+"gluten-free",
+"organic",
+"vegan"
+],
+"brand": "Bio Village"
+},
+{
+"id": "P-0332",
+"name": "Tomato passata 700 g (Maison Dupont)",
+"category": "Pantry",
+"price_eur": 1.63,
+"description": "Smooth Italian tomato puree.",
+"tags": [
+"gluten-free",
+"vegan"
+],
+"brand": "Maison Dupont"
+},
+{
+"id": "P-0333",
+"name": "Tomato passata 700 g (Popote)",
+"category": "Pantry",
+"price_eur": 1.48,
+"description": "Smooth Italian tomato puree.",
+"tags": [
+"gluten-free",
+"vegan"
+],
+"brand": "Popote"
+},
+{
+"id": "P-0334",
+"name": "Tomato passata 700 g (Terroir & Co)",
+"category": "Pantry",
+"price_eur": 1.53,
+"description": "Smooth Italian tomato puree.",
+"tags": [
+"gluten-free",
+"vegan"
+],
+"brand": "Terroir & Co"
+},
+{
+"id": "P-0335",
+"name": "Almond drink 1 L (Bio Village)",
+"category": "Plant-based",
+"price_eur": 3.09,
+"description": "Unsweetened almond drink. Certified organic.",
+"tags": [
+"gluten-free",
+"lactose-free",
+"organic",
+"vegan"
+],
+"brand": "Bio Village"
+},
+{
+"id": "P-0336",
+"name": "Almond drink 1 L (Les Halles)",
+"category": "Plant-based",
+"price_eur": 2.27,
+"description": "Unsweetened almond drink.",
+"tags": [
+"gluten-free",
+"lactose-free",
+"vegan"
+],
+"brand": "Les Halles"
+},
+{
+"id": "P-0337",
+"name": "Almond drink 1 L (Popote)",
+"category": "Plant-based",
+"price_eur": 2.34,
+"description": "Unsweetened almond drink.",
+"tags": [
+"gluten-free",
+"lactose-free",
+"vegan"
+],
+"brand": "Popote"
+},
+{
+"id": "P-0338",
+"name": "Almond drink 1 L (Terroir & Co)",
+"category": "Plant-based",
+"price_eur": 2.13,
+"description": "Unsweetened almond drink.",
+"tags": [
+"gluten-free",
+"lactose-free",
+"vegan"
+],
+"brand": "Terroir & Co"
+},
+{
+"id": "P-0339",
+"name": "Cashew cream cheese 150 g (Bio Village)",
+"category": "Plant-based",
+"price_eur": 5.02,
+"description": "Fermented cashew spread, like a fresh cheese. Certified organic.",
+"tags": [
+"gluten-free",
+"lactose-free",
+"organic",
+"vegan"
+],
+"brand": "Bio Village"
+},
+{
+"id": "P-0340",
+"name": "Cashew cream cheese 150 g (Popote)",
+"category": "Plant-based",
+"price_eur": 4.16,
+"description": "Fermented cashew spread, like a fresh cheese.",
+"tags": [
+"gluten-free",
+"lactose-free",
+"vegan"
+],
+"brand": "Popote"
+},
+{
+"id": "P-0341",
+"name": "Cashew cream cheese 150 g (Terroir & Co)",
+"category": "Plant-based",
+"price_eur": 4.43,
+"description": "Fermented cashew spread, like a fresh cheese.",
+"tags": [
+"gluten-free",
+"lactose-free",
+"vegan"
+],
+"brand": "Terroir & Co"
+},
+{
+"id": "P-0342",
+"name": "Chickpea falafel x12 (Bio Village)",
+"category": "Plant-based",
+"price_eur": 4.39,
+"description": "Ready-to-heat falafel balls. Certified organic.",
+"tags": [
+"gluten-free",
+"organic",
+"vegan"
+],
+"brand": "Bio Village"
+},
+{
+"id": "P-0343",
+"name": "Chickpea falafel x12 (Les Halles)",
+"category": "Plant-based",
+"price_eur": 4.01,
+"description": "Ready-to-heat falafel balls.",
+"tags": [
+"gluten-free",
+"vegan"
+],
+"brand": "Les Halles"
+},
+{
+"id": "P-0344",
+"name": "Chickpea falafel x12 (Maison Dupont)",
+"category": "Plant-based",
+"price_eur": 4.18,
+"description": "Ready-to-heat falafel balls.",
+"tags": [
+"gluten-free",
+"vegan"
+],
+"brand": "Maison Dupont"
+},
+{
+"id": "P-0345",
+"name": "Chickpea falafel x12 (Popote)",
+"category": "Plant-based",
+"price_eur": 3.6,
+"description": "Ready-to-heat falafel balls.",
+"tags": [
+"gluten-free",
+"vegan"
+],
+"brand": "Popote"
+},
+{
+"id": "P-0346",
+"name": "Chickpea falafel x12 (Terroir & Co)",
+"category": "Plant-based",
+"price_eur": 4.18,
+"description": "Ready-to-heat falafel balls.",
+"tags": [
+"gluten-free",
+"vegan"
+],
+"brand": "Terroir & Co"
+},
+{
+"id": "P-0347",
+"name": "Firm tofu 400 g (Bio Village)",
+"category": "Plant-based",
+"price_eur": 3.95,
+"description": "Organic firm tofu for stir-fries. Certified organic.",
+"tags": [
+"gluten-free",
+"organic",
+"vegan"
+],
+"brand": "Bio Village"
+},
+{
+"id": "P-0348",
+"name": "Firm tofu 400 g (Les Halles)",
+"category": "Plant-based",
+"price_eur": 2.44,
+"description": "Organic firm tofu for stir-fries.",
+"tags": [
+"gluten-free",
+"vegan"
+],
+"brand": "Les Halles"
+},
+{
+"id": "P-0349",
+"name": "Firm tofu 400 g (Maison Dupont)",
+"category": "Plant-based",
+"price_eur": 3.18,
+"description": "Organic firm tofu for stir-fries.",
+"tags": [
+"gluten-free",
+"vegan"
+],
+"brand": "Maison Dupont"
+},
+{
+"id": "P-0350",
+"name": "Firm tofu 400 g (Popote)",
+"category": "Plant-based",
+"price_eur": 2.71,
+"description": "Organic firm tofu for stir-fries.",
+"tags": [
+"gluten-free",
+"vegan"
+],
+"brand": "Popote"
+},
+{
+"id": "P-0351",
+"name": "Firm tofu 400 g (Terroir & Co)",
+"category": "Plant-based",
+"price_eur": 3.36,
+"description": "Organic firm tofu for stir-fries.",
+"tags": [
+"gluten-free",
+"vegan"
+],
+"brand": "Terroir & Co"
+},
+{
+"id": "P-0352",
+"name": "Lentil burger x2 (Bio Village)",
+"category": "Plant-based",
+"price_eur": 3.98,
+"description": "Burger patties made with green lentils and oat flakes. Certified organic.",
+"tags": [
+"organic",
+"vegan"
+],
+"brand": "Bio Village"
+},
+{
+"id": "P-0353",
+"name": "Lentil burger x2 (Maison Dupont)",
+"category": "Plant-based",
+"price_eur": 3.27,
+"description": "Burger patties made with green lentils and oat flakes.",
+"tags": [
+"vegan"
+],
+"brand": "Maison Dupont"
+},
+{
+"id": "P-0354",
+"name": "Lentil burger x2 (Popote)",
+"category": "Plant-based",
+"price_eur": 3.25,
+"description": "Burger patties made with green lentils and oat flakes.",
+"tags": [
+"vegan"
+],
+"brand": "Popote"
+},
+{
+"id": "P-0355",
+"name": "Lentil burger x2 (Terroir & Co)",
+"category": "Plant-based",
+"price_eur": 3.54,
+"description": "Burger patties made with green lentils and oat flakes.",
+"tags": [
+"vegan"
+],
+"brand": "Terroir & Co"
+},
+{
+"id": "P-0356",
+"name": "Oat drink 1 L (Bio Village)",
+"category": "Plant-based",
+"price_eur": 2.3,
+"description": "Creamy oat drink, contains oats (gluten traces). Certified organic.",
+"tags": [
+"lactose-free",
+"organic",
+"vegan"
+],
+"brand": "Bio Village"
+},
+{
+"id": "P-0357",
+"name": "Oat drink 1 L (Maison Dupont)",
+"category": "Plant-based",
+"price_eur": 1.8,
+"description": "Creamy oat drink, contains oats (gluten traces).",
+"tags": [
+"lactose-free",
+"vegan"
+],
+"brand": "Maison Dupont"
+},
+{
+"id": "P-0358",
+"name": "Oat drink 1 L (Popote)",
+"category": "Plant-based",
+"price_eur": 2.0,
+"description": "Creamy oat drink, contains oats (gluten traces).",
+"tags": [
+"lactose-free",
+"vegan"
+],
+"brand": "Popote"
+},
+{
+"id": "P-0359",
+"name": "Oat drink 1 L (Terroir & Co)",
+"category": "Plant-based",
+"price_eur": 2.51,
+"description": "Creamy oat drink, contains oats (gluten traces).",
+"tags": [
+"lactose-free",
+"vegan"
+],
+"brand": "Terroir & Co"
+},
+{
+"id": "P-0360",
+"name": "Plant-based charcuterie 100 g (Bio Village)",
+"category": "Plant-based",
+"price_eur": 4.53,
+"description": "Smoky plant-based slices, made with wheat protein. Certified organic.",
+"tags": [
+"lactose-free",
+"organic",
+"vegan"
+],
+"brand": "Bio Village"
+},
+{
+"id": "P-0361",
+"name": "Plant-based charcuterie 100 g (Les Halles)",
+"category": "Plant-based",
+"price_eur": 4.23,
+"description": "Smoky plant-based slices, made with wheat protein.",
+"tags": [
+"lactose-free",
+"vegan"
+],
+"brand": "Les Halles"
+},
+{
+"id": "P-0362",
+"name": "Plant-based charcuterie 100 g (Popote)",
+"category": "Plant-based",
+"price_eur": 3.35,
+"description": "Smoky plant-based slices, made with wheat protein.",
+"tags": [
+"lactose-free",
+"vegan"
+],
+"brand": "Popote"
+},
+{
+"id": "P-0363",
+"name": "Plant-based charcuterie 100 g (Terroir & Co)",
+"category": "Plant-based",
+"price_eur": 3.96,
+"description": "Smoky plant-based slices, made with wheat protein.",
+"tags": [
+"lactose-free",
+"vegan"
+],
+"brand": "Terroir & Co"
+},
+{
+"id": "P-0364",
+"name": "Soy yoghurt 4 x 100 g (Bio Village)",
+"category": "Plant-based",
+"price_eur": 3.66,
+"description": "Plain fermented soy dessert. Certified organic.",
+"tags": [
+"gluten-free",
+"lactose-free",
+"organic",
+"vegan"
+],
+"brand": "Bio Village"
+},
+{
+"id": "P-0365",
+"name": "Soy yoghurt 4 x 100 g (Les Halles)",
+"category": "Plant-based",
+"price_eur": 2.44,
+"description": "Plain fermented soy dessert.",
+"tags": [
+"gluten-free",
+"lactose-free",
+"vegan"
+],
+"brand": "Les Halles"
+},
+{
+"id": "P-0366",
+"name": "Soy yoghurt 4 x 100 g (Popote)",
+"category": "Plant-based",
+"price_eur": 2.59,
+"description": "Plain fermented soy dessert.",
+"tags": [
+"gluten-free",
+"lactose-free",
+"vegan"
+],
+"brand": "Popote"
+},
+{
+"id": "P-0367",
+"name": "Soy yoghurt 4 x 100 g (Terroir & Co)",
+"category": "Plant-based",
+"price_eur": 2.34,
+"description": "Plain fermented soy dessert.",
+"tags": [
+"gluten-free",
+"lactose-free",
+"vegan"
+],
+"brand": "Terroir & Co"
+},
+{
+"id": "P-0368",
+"name": "Vegan butter 250 g (Bio Village)",
+"category": "Plant-based",
+"price_eur": 3.32,
+"description": "Plant-based spread for cooking and toast. Certified organic.",
+"tags": [
+"gluten-free",
+"lactose-free",
+"organic",
+"vegan"
+],
+"brand": "Bio Village"
+},
+{
+"id": "P-0369",
+"name": "Vegan butter 250 g (Les Halles)",
+"category": "Plant-based",
+"price_eur": 3.39,
+"description": "Plant-based spread for cooking and toast.",
+"tags": [
+"gluten-free",
+"lactose-free",
+"vegan"
+],
+"brand": "Les Halles"
+},
+{
+"id": "P-0370",
+"name": "Vegan butter 250 g (Maison Dupont)",
+"category": "Plant-based",
+"price_eur": 2.93,
+"description": "Plant-based spread for cooking and toast.",
+"tags": [
+"gluten-free",
+"lactose-free",
+"vegan"
+],
+"brand": "Maison Dupont"
+},
+{
+"id": "P-0371",
+"name": "Vegan butter 250 g (Popote)",
+"category": "Plant-based",
+"price_eur": 2.88,
+"description": "Plant-based spread for cooking and toast.",
+"tags": [
+"gluten-free",
+"lactose-free",
+"vegan"
+],
+"brand": "Popote"
+},
+{
+"id": "P-0372",
+"name": "Vegan raclette slices 200 g (Bio Village)",
+"category": "Plant-based",
+"price_eur": 6.52,
+"description": "Plant-based melting slices made from cashew and coconut oil: raclette without dairy. Certified organic.",
+"tags": [
+"gluten-free",
+"lactose-free",
+"organic",
+"vegan"
+],
+"brand": "Bio Village"
+},
+{
+"id": "P-0373",
+"name": "Vegan raclette slices 200 g (Les Halles)",
+"category": "Plant-based",
+"price_eur": 4.37,
+"description": "Plant-based melting slices made from cashew and coconut oil: raclette without dairy.",
+"tags": [
+"gluten-free",
+"lactose-free",
+"vegan"
+],
+"brand": "Les Halles"
+},
+{
+"id": "P-0374",
+"name": "Vegan raclette slices 200 g (Popote)",
+"category": "Plant-based",
+"price_eur": 5.74,
+"description": "Plant-based melting slices made from cashew and coconut oil: raclette without dairy.",
+"tags": [
+"gluten-free",
+"lactose-free",
+"vegan"
+],
+"brand": "Popote"
+},
+{
+"id": "P-0375",
+"name": "Butter biscuits 200 g (Bio Village)",
+"category": "Snacks",
+"price_eur": 2.34,
+"description": "Petit beurre biscuits from Nantes. Certified organic.",
+"tags": [
+"organic",
+"vegetarian"
+],
+"brand": "Bio Village"
+},
+{
+"id": "P-0376",
+"name": "Butter biscuits 200 g (Maison Dupont)",
+"category": "Snacks",
+"price_eur": 2.11,
+"description": "Petit beurre biscuits from Nantes.",
+"tags": [
+"vegetarian"
+],
+"brand": "Maison Dupont"
+},
+{
+"id": "P-0377",
+"name": "Butter biscuits 200 g (Popote)",
+"category": "Snacks",
+"price_eur": 1.93,
+"description": "Petit beurre biscuits from Nantes.",
+"tags": [
+"vegetarian"
+],
+"brand": "Popote"
+},
+{
+"id": "P-0378",
+"name": "Butter biscuits 200 g (Terroir & Co)",
+"category": "Snacks",
+"price_eur": 1.94,
+"description": "Petit beurre biscuits from Nantes.",
+"tags": [
+"vegetarian"
+],
+"brand": "Terroir & Co"
+},
+{
+"id": "P-0379",
+"name": "Granola bars x6 (Bio Village)",
+"category": "Snacks",
+"price_eur": 3.19,
+"description": "Oat and honey bars. Certified organic.",
+"tags": [
+"organic",
+"vegetarian"
+],
+"brand": "Bio Village"
+},
+{
+"id": "P-0380",
+"name": "Granola bars x6 (Maison Dupont)",
+"category": "Snacks",
+"price_eur": 3.52,
+"description": "Oat and honey bars.",
+"tags": [
+"vegetarian"
+],
+"brand": "Maison Dupont"
+},
+{
+"id": "P-0381",
+"name": "Granola bars x6 (Terroir & Co)",
+"category": "Snacks",
+"price_eur": 2.56,
+"description": "Oat and honey bars.",
+"tags": [
+"vegetarian"
+],
+"brand": "Terroir & Co"
+},
+{
+"id": "P-0382",
+"name": "Hummus 200 g (Les Halles)",
+"category": "Snacks",
+"price_eur": 2.08,
+"description": "Chickpea dip with tahini and lemon.",
+"tags": [
+"gluten-free",
+"vegan"
+],
+"brand": "Les Halles"
+},
+{
+"id": "P-0383",
+"name": "Hummus 200 g (Maison Dupont)",
+"category": "Snacks",
+"price_eur": 2.38,
+"description": "Chickpea dip with tahini and lemon.",
+"tags": [
+"gluten-free",
+"vegan"
+],
+"brand": "Maison Dupont"
+},
+{
+"id": "P-0384",
+"name": "Hummus 200 g (Popote)",
+"category": "Snacks",
+"price_eur": 1.99,
+"description": "Chickpea dip with tahini and lemon.",
+"tags": [
+"gluten-free",
+"vegan"
+],
+"brand": "Popote"
+},
+{
+"id": "P-0385",
+"name": "Hummus 200 g (Terroir & Co)",
+"category": "Snacks",
+"price_eur": 2.31,
+"description": "Chickpea dip with tahini and lemon.",
+"tags": [
+"gluten-free",
+"vegan"
+],
+"brand": "Terroir & Co"
+},
+{
+"id": "P-0386",
+"name": "Mixed nuts 200 g (Bio Village)",
+"category": "Snacks",
+"price_eur": 6.03,
+"description": "Cashews, almonds and hazelnuts. Certified organic.",
+"tags": [
+"gluten-free",
+"organic",
+"vegan"
+],
+"brand": "Bio Village"
+},
+{
+"id": "P-0387",
+"name": "Mixed nuts 200 g (Maison Dupont)",
+"category": "Snacks",
+"price_eur": 4.54,
+"description": "Cashews, almonds and hazelnuts.",
+"tags": [
+"gluten-free",
+"vegan"
+],
+"brand": "Maison Dupont"
+},
+{
+"id": "P-0388",
+"name": "Mixed nuts 200 g (Terroir & Co)",
+"category": "Snacks",
+"price_eur": 4.86,
+"description": "Cashews, almonds and hazelnuts.",
+"tags": [
+"gluten-free",
+"vegan"
+],
+"brand": "Terroir & Co"
+},
+{
+"id": "P-0389",
+"name": "Olives tapenade 100 g (Maison Dupont)",
+"category": "Snacks",
+"price_eur": 3.21,
+"description": "Black olive spread from Provence.",
+"tags": [
+"gluten-free",
+"vegan"
+],
+"brand": "Maison Dupont"
+},
+{
+"id": "P-0390",
+"name": "Olives tapenade 100 g (Popote)",
+"category": "Snacks",
+"price_eur": 2.25,
+"description": "Black olive spread from Provence.",
+"tags": [
+"gluten-free",
+"vegan"
+],
+"brand": "Popote"
+},
+{
+"id": "P-0391",
+"name": "Olives tapenade 100 g (Terroir & Co)",
+"category": "Snacks",
+"price_eur": 2.78,
+"description": "Black olive spread from Provence.",
+"tags": [
+"gluten-free",
+"vegan"
+],
+"brand": "Terroir & Co"
+},
+{
+"id": "P-0392",
+"name": "Rice cakes 130 g (Les Halles)",
+"category": "Snacks",
+"price_eur": 1.62,
+"description": "Light puffed rice cakes.",
+"tags": [
+"gluten-free",
+"vegan"
+],
+"brand": "Les Halles"
+},
+{
+"id": "P-0393",
+"name": "Rice cakes 130 g (Maison Dupont)",
+"category": "Snacks",
+"price_eur": 1.53,
+"description": "Light puffed rice cakes.",
+"tags": [
+"gluten-free",
+"vegan"
+],
+"brand": "Maison Dupont"
+},
+{
+"id": "P-0394",
+"name": "Rice cakes 130 g (Popote)",
+"category": "Snacks",
+"price_eur": 1.36,
+"description": "Light puffed rice cakes.",
+"tags": [
+"gluten-free",
+"vegan"
+],
+"brand": "Popote"
+},
+{
+"id": "P-0395",
+"name": "Rice cakes 130 g (Terroir & Co)",
+"category": "Snacks",
+"price_eur": 1.49,
+"description": "Light puffed rice cakes.",
+"tags": [
+"gluten-free",
+"vegan"
+],
+"brand": "Terroir & Co"
+},
+{
+"id": "P-0396",
+"name": "Salted crisps 150 g (Bio Village)",
+"category": "Snacks",
+"price_eur": 2.48,
+"description": "Thin and crunchy potato crisps. Certified organic.",
+"tags": [
+"gluten-free",
+"organic",
+"vegan"
+],
+"brand": "Bio Village"
+},
+{
+"id": "P-0397",
+"name": "Salted crisps 150 g (Les Halles)",
+"category": "Snacks",
+"price_eur": 1.95,
+"description": "Thin and crunchy potato crisps.",
+"tags": [
+"gluten-free",
+"vegan"
+],
+"brand": "Les Halles"
+},
+{
+"id": "P-0398",
+"name": "Salted crisps 150 g (Maison Dupont)",
+"category": "Snacks",
+"price_eur": 2.06,
+"description": "Thin and crunchy potato crisps.",
+"tags": [
+"gluten-free",
+"vegan"
+],
+"brand": "Maison Dupont"
+},
+{
+"id": "P-0399",
+"name": "Salted crisps 150 g (Popote)",
+"category": "Snacks",
+"price_eur": 2.2,
+"description": "Thin and crunchy potato crisps.",
+"tags": [
+"gluten-free",
+"vegan"
+],
+"brand": "Popote"
+},
+{
+"id": "P-0400",
+"name": "Salted crisps 150 g (Terroir & Co)",
+"category": "Snacks",
+"price_eur": 2.06,
+"description": "Thin and crunchy potato crisps.",
+"tags": [
+"gluten-free",
+"vegan"
+],
+"brand": "Terroir & Co"
+}
+]
+}
