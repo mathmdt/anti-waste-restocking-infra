@@ -64,6 +64,7 @@ fallback's mean. We expected the opposite (Cu > Co, ratio 0.58 with a 1.20 € b
 | one request end to end (`GET /orders/S1/2026-11-07`) | p50 11.1 ms, p95 23.7 ms direct (8060); p50 14.5 ms, p95 33.5 ms through the hub (8000) | 50 × `curl -w %{time_total}` | 2026-12-01 16:21 |
 | `GET /dashboard` (8 weeks scored + runs + tonight) | p50 14.2 ms, p95 23.9 ms | 50 × `curl` | 2026-12-01 16:21 |
 | start, one command (images already built) | 19–23 s until every healthcheck passes | `docker compose up -d --build --wait` | 2026-12-01 |
+| first start on a fresh clone | 1 min 40 s: build 70 s (`--no-cache`, base images already on the laptop) + start 29 s; `down -v` leaves 0 containers, 0 volumes, 0 networks | fresh `git clone`, `docker compose build --no-cache`, `up -d --wait` | 2026-12-01 16:41 |
 
 ---
 

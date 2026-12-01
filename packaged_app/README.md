@@ -15,8 +15,10 @@ cd packaged_app
 docker compose up -d --build --wait
 ```
 
-The first time it takes about **MEASURED_FIRST_START** (building 5 images; measured on MEASURED_ON). Afterwards
-about 20 s. On start the generator fills Postgres (seeded, about 10 s), checks its data, and the pipeline runs once,
+The first time it takes about **1 min 40 s**: 70 s to build the five images (`docker compose build --no-cache`)
+and 29 s to start, measured on a fresh clone on 1 Dec 2026 (MacBook, Docker Desktop, 8 CPUs, 5.8 GB). That laptop
+already had the base images (python, Postgres, MinIO, Redis); on one that has none, add their download.
+Afterwards about 20–25 s. On start the generator fills Postgres (seeded, about 10 s), checks its data, and the pipeline runs once,
 so tomorrow's orders are already `ready` when the command returns.
 
 ## Open
