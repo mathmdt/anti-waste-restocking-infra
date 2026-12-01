@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Popote restock: tomorrow's fresh order</title>
+<style>
+  :root { --ink:#0b0b0b; --muted:#52514e; --line:#e4e3df; --surface:#fcfcfb; --card:#fff;
+          --model:#2a78d6; --fallback:#eb6834; --ok:#0a7d32; --alert:#b42318; }
+  * { box-sizing: border-box; }
+  body { margin:0; font:15px/1.45 system-ui, -apple-system, "Segoe UI", Arial, sans-serif; color:var(--ink);
+         background:var(--surface); }
+  header { padding:20px 28px 8px; display:flex; align-items:baseline; gap:16px; flex-wrap:wrap; }
+  h1 { font-size:20px; margin:0; }
+  .muted { color:var(--muted); }
+  main { padding:8px 28px 28px; display:grid; grid-template-columns:repeat(auto-fit, minmax(300px, 1fr)); gap:16px; }
+  .card { background:var(--card); border:1px solid var(--line); border-radius:10px; padding:16px; }
+  .card h2 { font-size:17px; margin:0 0 4px; display:flex; justify-content:space-between; align-items:center; }
+  .pill { font-size:12px; font-weight:600; padding:2px 9px; border-radius:999px; border:1px solid; }
+  .pill.model { color:var(--model); border-color:var(--model); }
+  .pill.fallback { color:var(--fallback); border-color:var(--fallback); }
+  .pill.sent { color:var(--ok); border-color:var(--ok); }
+  table { width:100%; border-collapse:collapse; margin:10px 0; font-variant-numeric:tabular-nums; }
+  th, td { text-align:right; padding:5px 4px; border-bottom:1px solid var(--line); }
+  th:first-child, td:first-child { text-align:left; }
+  th { font-size:12px; color:var(--muted); font-weight:600; }
+  input[type=number] { width:68px; padding:3px 5px; font:inherit; text-align:right; }
+  button { font:inherit; padding:6px 12px; border-radius:7px; border:1px solid var(--ink); background:var(--ink);
+           color:#fff; cursor:pointer; }
+  button.secondary { background:#fff; color:var(--ink); }
+  button:disabled { opacity:.45; cursor:default; }
+  .why { font-size:13px; color:var(--alert); margin:6px 0 0; }
+  .pipe { font-size:13px; color:var(--muted); margin:2px 0 0; }
+  #msgs { grid-column:1 / -1; }
+  #msgs ul { list-style:none; margin:8px 0 0; padding:0; }
+  #msgs li { padding:7px 0; border-bottom:1px solid var(--line); font-size:14px; }
+  #msgs li.alert b { color:var(--alert); }
+  .bar { display:flex; gap:8px; align-items:center; flex-wrap:wrap; }
+  #status { font-size:13px; }
+</style>
+</head>
+<body>
+<header>
+  <h1>Tomorrow's fresh order</h1>
+  <span class="muted" id="when">loading...</span>
+  <span class="bar" style="margin-left:auto">
+    <button class="secondary" id="publish" title="What the 20:00 scheduler does, by hand for the demo">Send now (20:00 deadline)</button>
+    <span id="status" class="muted"></span>
+  </span>
+</header>
+<main id="stores"></main>
+<main><section class="card" id="msgs"><h2>Messages to the store managers <span class="muted" style="font-size:12px;font-weight:400">from notify</span></h2><ul></ul></section></main>
+
+<script>
+const STORES = ["S1", "S2", "S3"];
+const NAMES = {bread: "Bread", fruit_veg: "Fruit & veg", dairy: "Dairy"};
+let health = null;
+
+async function j(url, opts) {
+  const r = await fetch(url, opts);
+  const body = await r.json().catch(() => ({}));
+  if (!r.ok) throw new Error(body.detail || r.statusText);
+  return body;
+}
+
+function card(o) {
+  const sent = o.published;
+  const src = sent ? sent.source : o.source;
+  const rows = o.lines.map(l => `
+    <tr><td>${NAMES[l.category]}</td>
+        <td>${l.model ?? "–"}</td><td>${l.fallback}</td>
+        <td>${sent ? `<b>${l.quantity}</b>` :
+          `<input type="number" min="0" value="${l.quantity}" data-store="${o.store}" data-cat="${l.category}"
+                  aria-label="${NAMES[l.category]} quantity for ${o.store}">`}
+            ${l.correction ? `<div class="muted" style="font-size:11px">corrected ${l.correction.at.slice(11,16)}</div>` : ""}</td></tr>`).join("");
+  const p = o.pipeline;
+  const pipe = p ? `Pipeline run ${p.run_id}: ${p.status}${p.failed_step ? " at " + p.failed_step : ""}${p.seconds != null ? ` (${p.seconds} s)` : ""}`
+                 : "No pipeline run yet for this evening";
+  const why = !sent && o.source === "fallback" && p && p.message ? `<p class="why">Fallback because: ${p.message}</p>` : "";
+  return `<section class="card">
+    <h2>Store ${o.store}
+      <span>${sent ? `<span class="pill sent">sent ${sent.at.slice(11,16)} · ${sent.source}</span>` :
+                     `<span class="pill ${src}">${src === "model" ? "model ready" : "fallback"}</span>`}</span></h2>
+    <p class="pipe">${pipe}</p>${why}
+    <table><thead><tr><th>Category</th><th>Model</th><th>Fallback</th><th>To order</th></tr></thead>
+    <tbody>${rows}</tbody></table>
+    ${sent ? "" : `<button data-save="${o.store}">Save corrections</button>`}
+  </section>`;
+}
+
+async function refresh() {
+  health = health || await j("/health");
+  document.getElementById("when").textContent =
+    `orders for ${health.orders_for} · sent to the supplier at ${health.deadline}`;
+  const orders = await Promise.all(STORES.map(s => j(`/orders/${s}/${health.orders_for}`)));
+  document.getElementById("stores").innerHTML = orders.map(card).join("");
+  const m = await j("/messages");
+  document.querySelector("#msgs ul").innerHTML = (m.notifications || []).slice().reverse().map(n =>
+    `<li class="${n.alert ? "alert" : ""}"><span class="muted">${n.at}</span> · ${n.recipient} · <b>${n.title}</b> — ${n.body}</li>`
+  ).join("") || `<li class="muted">${m.error || "No message yet."}</li>`;
+}
+
+document.addEventListener("click", async e => {
+  const st = document.getElementById("status");
+  if (e.target.dataset.save) {
+    const s = e.target.dataset.save;
+    const inputs = [...document.querySelectorAll(`input[data-store="${s}"]`)];
+    const o = await j(`/orders/${s}/${health.orders_for}`);
+    for (const i of inputs) {
+      const line = o.lines.find(l => l.category === i.dataset.cat);
+      if (Number(i.value) !== line.quantity) {
+        await j("/corrections", {method: "POST", headers: {"Content-Type": "application/json"},
+          body: JSON.stringify({store: s, day: health.orders_for, category: i.dataset.cat,
+                                quantity: Number(i.value), reason: "manager screen"})});
+      }
+    }
+    st.textContent = `Corrections saved for ${s}.`;
+    refresh();
+  }
+  if (e.target.id === "publish") {
+    e.target.disabled = true;
+    try {
+      const r = await j("/publish", {method: "POST"});
+      st.textContent = r.results.map(x => `${x.store}: ${x.status} (${x.source})`).join(" · ") + ` in ${r.ms} ms`;
+    } catch (err) { st.textContent = "Publish failed: " + err.message; }
+    e.target.disabled = false;
+    setTimeout(refresh, 800);
+  }
+});
+
+refresh().catch(err => document.getElementById("when").textContent = "Error: " + err.message);
+let editing = false;
+document.addEventListener("input", () => { editing = true; });
+document.addEventListener("click", e => { if (e.target.dataset.save || e.target.id === "publish") editing = false; }, true);
+setInterval(() => { if (!editing && document.activeElement.tagName !== "INPUT") refresh().catch(() => {}); }, 5000);
+</script>
+</body>
+</html>

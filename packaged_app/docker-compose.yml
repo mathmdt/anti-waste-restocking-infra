@@ -4,6 +4,12 @@
 
 x-env: &paris
   TZ: Europe/Paris   # 18:30 and 20:00 are Paris time
+  PGTZ: Europe/Paris # times read from Postgres in Paris time too
+
+x-health: &health   # from the course lab
+  start_period: 60s
+  start_interval: 1s
+  interval: 30s
 
 services:
   db:
@@ -21,6 +27,7 @@ services:
       - ../world/db/01_schema.sql:/docker-entrypoint-initdb.d/01_schema.sql:ro
       - ../world/db/02_seed.sql:/docker-entrypoint-initdb.d/02_seed.sql:ro
       - ./db/03_restock.sql:/docker-entrypoint-initdb.d/03_restock.sql:ro
+      - ./db/04_publish.sql:/docker-entrypoint-initdb.d/04_publish.sql:ro
       - ../world/data:/world/data:ro
     healthcheck:
       test: ["CMD", "pg_isready", "-h", "127.0.0.1", "-U", "popote", "-d", "popote"]
@@ -74,17 +81,57 @@ services:
       minio: {condition: service_started}
     restart: unless-stopped
 
-  restock:                                # service: holds the 20:00 deadline
+  restock:
+    # The 20:00 deadline (service): the manager's screen and API, the scheduler that publishes at PUBLISH_AT,
+    # and the relay outbox -> queue. Demo: POST http://localhost:8060/publish
     build: ./restock
     environment:
+      <<: *paris
       DATABASE_URL: postgresql://popote:${DB_PASSWORD:-popote-local-only}@db:5432/popote
-    ports: ["127.0.0.1:8060:8060"]        # the manager's screen
+      QUEUE_URL: redis://queue:6379/0
+      NOTIFY_URL: http://notify:8003
+      BUSINESS_DAY: ${BUSINESS_DAY:-2026-11-06}
+      PUBLISH_AT: ${PUBLISH_AT:-20:00}
+    ports: ["127.0.0.1:${RESTOCK_PORT:-8060}:8060"]     # the manager's screen: the only port besides the hub
     depends_on:
       db: {condition: service_healthy}
+      queue: {condition: service_healthy}
+      generator: {condition: service_completed_successfully}
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:8060/health')"]
+      <<: *health
+    restart: unless-stopped
 
-  # notify: TODO copy from the lab (reads the queue, sends to supplier + manager)
-  # hub:    TODO copy from the lab (dashboard on 127.0.0.1:8000)
+  queue:
+    # From the course lab 7 (same image, settings and healthcheck): Redis as a queue, noeviction (a full queue
+    # refuses new orders instead of dropping old ones), append-only file on the named volume queue-data.
+    image: redis:7.4.6-alpine
+    command: ["redis-server", "--appendonly", "yes", "--save", "",
+              "--maxmemory", "${QUEUE_MAXMEMORY:-32mb}", "--maxmemory-policy", "noeviction"]
+    volumes:
+      - queue-data:/data
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      <<: *health
+    # private
 
-volumes:
+  notify:
+    # From the course lab 7 (same base and contract); reads q:orders: supplier + store manager, alert on fallback.
+    build: ./notify
+    environment:
+      <<: *paris
+      QUEUE_URL: redis://queue:6379/0
+    depends_on:
+      queue: {condition: service_healthy}
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:8003/health')"]
+      <<: *health
+    restart: unless-stopped
+    # private: restock reads the managers' messages from it by name
+
+  # hub: TODO step 5 (dashboard on 127.0.0.1:8000)
+
+volumes:   # named volumes only: "docker compose down -v" deletes them all
   db_data:
   bucket_data:
+  queue-data:
