@@ -30,3 +30,29 @@ CREATE TABLE daily_stock (
     expiry_day   date NOT NULL,                              -- the batch's expiry (shelf life from config)
     PRIMARY KEY (store_id, day, category)
 );
+
+-- One row per run of the 18:30 DAG: what the dashboard shows (status, failed step, duration).
+CREATE TABLE pipeline_runs (
+    run_id        bigserial PRIMARY KEY,
+    business_day  date NOT NULL,                             -- the evening of the run; orders are for the next day
+    trigger       text NOT NULL,                             -- 'schedule' (18:30) or 'manual'
+    started_at    timestamptz NOT NULL DEFAULT now(),
+    finished_at   timestamptz,
+    status        text NOT NULL DEFAULT 'running' CHECK (status IN ('running', 'success', 'failed')),
+    failed_step   text,
+    message       text
+);
+
+-- The pipeline's suggestion for the next day, one row per store x category. restock reads it at 20:00.
+CREATE TABLE suggested_orders (
+    store_id        text NOT NULL,
+    day             date NOT NULL,                           -- the delivery day (business_day + 1)
+    category        text NOT NULL CHECK (category IN ('bread', 'fruit_veg', 'dairy')),
+    quantity        int  NOT NULL CHECK (quantity >= 0),
+    usual           numeric(8, 1) NOT NULL,                  -- fallback: mean of the same weekday, last 4 weeks
+    critical_ratio  numeric(4, 3) NOT NULL,
+    status          text NOT NULL CHECK (status IN ('ready')),
+    run_id          bigint NOT NULL REFERENCES pipeline_runs,
+    created_at      timestamptz NOT NULL DEFAULT now(),
+    PRIMARY KEY (store_id, day, category)
+);

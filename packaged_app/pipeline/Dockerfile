@@ -3,5 +3,5 @@ WORKDIR /app
 COPY requirements.txt .
 RUN pip install --no-cache-dir -r requirements.txt
 COPY . .
-# TODO: run at 18:30 (cron or the lab runner); for now runs once
-CMD ["python", "dag.py"]
+# the loop runs the DAG once at start, then at RUN_AT (18:30) every day
+CMD ["python", "dag.py", "--schedule"]

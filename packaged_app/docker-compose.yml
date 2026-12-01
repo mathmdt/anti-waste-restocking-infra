@@ -2,6 +2,9 @@
 # TODO: replace the postgres, minio, notify and hub blocks with the ones from the course lab (same images,
 # same healthchecks), so that only our three folders (generator, pipeline, restock) are new.
 
+x-env: &paris
+  TZ: Europe/Paris   # 18:30 and 20:00 are Paris time
+
 services:
   db:
     # From the course lab 7 (same image, same healthcheck). Postgres runs world/db/01_schema.sql, 02_seed.sql
@@ -26,11 +29,18 @@ services:
       interval: 30s
     # private: no published port
 
-  minio:                                  # the lake (bucket)
-    image: minio/minio
-    command: server /data
-    volumes: [bucket_data:/data]
-    # private
+  minio:
+    # The lake (bucket), from the course lab 7 (same image). Two changes: a named volume instead of the folder
+    # ./bucket (so "down -v" leaves nothing behind) and no published port (only the pipeline reads it).
+    image: chainguard/minio@sha256:3c60a2a8c4d33409a9bc7a623a7fcbfb4605adc3d89422d2f53b3f673a6e5597
+    command: ["server", "/data", "--console-address", ":9001"]
+    user: "0:0"
+    environment:
+      MINIO_ROOT_USER: popote
+      MINIO_ROOT_PASSWORD: ${MINIO_ROOT_PASSWORD:-popote-local-only}
+    volumes:
+      - bucket_data:/data
+    # private: no published port
 
   generator:                              # job: generates, loads into Postgres, runs the checks, then exits
     build: ./generator
@@ -42,12 +52,27 @@ services:
       db: {condition: service_healthy}
     restart: "no"
 
-  pipeline:                               # job: the 18:30 DAG
+  pipeline:
+    # The 18:30 DAG (job): runs once at start, then every day at RUN_AT. Manual run for the demo:
+    #   docker compose exec pipeline python dag.py
     build: ./pipeline
     environment:
+      <<: *paris
       DATABASE_URL: postgresql://popote:${DB_PASSWORD:-popote-local-only}@db:5432/popote
+      MINIO_ENDPOINT: minio:9000
+      MINIO_ROOT_USER: popote
+      MINIO_ROOT_PASSWORD: ${MINIO_ROOT_PASSWORD:-popote-local-only}
+      BUSINESS_DAY: ${BUSINESS_DAY:-2026-11-06}
+      RUN_AT: ${PIPELINE_RUN_AT:-18:30}
+      PYTHONUNBUFFERED: "1"
+    volumes:
+      - ../world:/world:ro
+      - ./generator/config.yaml:/config/config.yaml:ro
     depends_on:
       db: {condition: service_healthy}
+      generator: {condition: service_completed_successfully}
+      minio: {condition: service_started}
+    restart: unless-stopped
 
   restock:                                # service: holds the 20:00 deadline
     build: ./restock
