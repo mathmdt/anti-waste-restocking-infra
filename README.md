@@ -158,5 +158,5 @@ If time runs short: steps 1–2 plus an order that leaves at 20:00 already make 
 | --- | --- | --- |
 | `packaged_app/` | ........ | works end to end (levels 1 and 2), one command; limits in `packaged_app/README.md` |
 | `analysis/backtest.py` | ........ | done: `python analysis/backtest.py` → `docs/backtest.md`, `docs/backtest.png` |
-| `docs/BUSINESS.md`, `docs/ARCHITECTURE.md`, `docs/CLOUD.md` | ........ | BUSINESS: KPIs measured; ARCHITECTURE, CLOUD: scaffold |
+| `docs/BUSINESS.md`, `docs/ARCHITECTURE.md`, `docs/CLOUD.md` | ........ | BUSINESS: KPIs measured; ARCHITECTURE: box by box, one evening step by step; CLOUD: plan and bill (≈ 109 € / month, prices read 1 Dec) |
 | `docs/OPERATIONS.md` | ........ | drills run and timed (1 Dec) |
