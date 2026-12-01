@@ -262,3 +262,36 @@ def messages(store: str | None = None, since: int = 0):
         return httpx.get(f"{NOTIFY_URL}/notifications", params=params, timeout=2).json()
     except Exception as e:                                        # noqa: BLE001
         return {"notifications": [], "error": f"notify unreachable: {type(e).__name__}"}
+
+
+# --- the dashboard (read by the hub's Restock panel) --------------------------------------------------------------
+_EVAL = {"at": 0.0, "value": None}
+
+
+@app.get("/dashboard")
+def dashboard():
+    """Everything the hub shows: model vs fallback, share of fallback orders, pipeline runs, tonight's orders."""
+    from evaluation import evaluate
+    t0 = time.perf_counter()
+    with psycopg.connect(DB) as conn, conn.cursor() as cur:
+        if time.time() - _EVAL["at"] > 30:              # the history changes once a day: recompute every 30 s
+            _EVAL.update(at=time.time(), value=evaluate(cur))
+        cur.execute("""SELECT count(*), count(*) FILTER (WHERE source = 'fallback') FROM published_orders""")
+        n_pub, n_fb = cur.fetchone()
+        cur.execute("""SELECT run_id, business_day, trigger, status, failed_step, message, started_at,
+                              extract(epoch FROM finished_at - started_at)
+                       FROM pipeline_runs ORDER BY run_id DESC LIMIT 8""")
+        runs = [{"run_id": r[0], "business_day": r[1].isoformat(), "trigger": r[2], "status": r[3],
+                 "failed_step": r[4], "message": r[5], "started_at": r[6].isoformat(timespec="seconds"),
+                 "seconds": round(float(r[7]), 2) if r[7] is not None else None} for r in cur.fetchall()]
+        tonight = [order_for(cur, s, tomorrow()) for s in STORES]
+    ms = round((time.perf_counter() - t0) * 1000, 1)
+    metrics.record(ms)
+    return {"orders_for": tomorrow().isoformat(), "deadline": PUBLISH_AT, "evaluation": _EVAL["value"],
+            "published": {"orders": n_pub, "fallback": n_fb,
+                          "fallback_share_pct": round(100 * n_fb / n_pub, 1) if n_pub else None},
+            "pipeline_runs": runs,
+            "tonight": [{"store": o["store"], "source": o["source"], "published": o["published"],
+                         "lines": [{"category": l["category"], "quantity": l["quantity"]} for l in o["lines"]]}
+                        for o in tonight],
+            "ms": ms}

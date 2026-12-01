@@ -1,0 +1,11 @@
+{
+  "about": "Our services, read by the course's hub (registry.py). The hub reads each one's URL from its variable. The pipeline (a job) has no /health: its runs are shown in the Restock panel, from Postgres.",
+  "sessions": {"1": "Fri 6 Nov", "2": "Tue 17 Nov", "3": "Wed 18 Nov", "4": "Thu 19 Nov",
+               "5": "Fri 20 Nov", "6": "Mon 23 Nov", "7": "Wed 25 Nov", "8": "Thu 26 Nov"},
+  "services": [
+    {"name": "restock", "env": "RESTOCK_URL", "session": 3, "panel": "restock",
+     "role": "tomorrow's fresh order: sent at 20:00, or the fallback; outbox relay"},
+    {"name": "notify", "env": "NOTIFY_URL", "session": 3, "panel": "system",
+     "role": "reads the queue: supplier order + store manager, alert on fallback"}
+  ]
+}

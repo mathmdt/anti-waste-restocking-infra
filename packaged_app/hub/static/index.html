@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Popote · Anti-waste restocking</title>
+  <link rel="icon" href="/static/logo.svg">
+  <link rel="stylesheet" href="/static/room.css">
+</head>
+<body>
+  <header class="top">
+    <div class="brand">
+      <img src="/static/logo.svg" alt="" width="40" height="40">
+      <div><b>Popote</b><span>Anti-waste restocking</span></div>
+    </div>
+    <div class="clock" title="Popote time runs faster than real time">
+      <span id="clock">--:--</span>
+      <small><span id="day">...</span> <em id="speed"></em></small>
+    </div>
+    <div class="counters" id="counters"></div>
+    <div class="sessions" id="sessions" title="Sessions: a dot lights up when its service answers"></div>
+    <label class="switch" title="Fill the panels that are not built yet with the simulation, to see where the course goes">
+      <input type="checkbox" id="preview"><span class="track"><span class="knob"></span></span><span>Preview</span>
+    </label>
+  </header>
+
+  <main class="grid restock-grid">
+    <section class="panel p-restock" data-panel="restock">
+      <header class="ph"><h2>Restock</h2><span class="svc">restock · tomorrow's fresh order</span><span class="pill"></span></header>
+      <div class="pbody"></div>
+    </section>
+    <section class="panel p-system" data-panel="system">
+      <header class="ph"><h2>System</h2><span class="svc">every service</span><span class="pill"></span></header>
+      <div class="pbody"></div>
+    </section>
+  </main>
+  <footer class="foot">Popote is a fake company: every order is synthetic (course world/ + our seeded generator). Group 3 · anti-waste restocking.</footer>
+
+  <script src="/static/js/core.js"></script>
+  <script src="/static/js/system.js"></script>
+  <script src="/static/js/restock.js"></script>
+  <script>Room.start();</script>
+</body>
+</html>

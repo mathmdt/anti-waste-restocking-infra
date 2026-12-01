@@ -1,6 +1,8 @@
 # Anti-waste restocking — one command: docker compose up -d --build --wait
-# TODO: replace the postgres, minio, notify and hub blocks with the ones from the course lab (same images,
-# same healthchecks), so that only our three folders (generator, pipeline, restock) are new.
+# db, minio, queue, notify and hub come from the course lab 7 (same images, healthchecks and code base);
+# generator, pipeline and restock are ours. Ports open on 127.0.0.1 only: the dashboard (hub, 8000) and the
+# manager's screen (restock, 8060). Everything else is private to the compose network.
+# Stop and leave nothing behind: docker compose down -v (all volumes are named).
 
 x-env: &paris
   TZ: Europe/Paris   # 18:30 and 20:00 are Paris time
@@ -84,7 +86,7 @@ services:
   restock:
     # The 20:00 deadline (service): the manager's screen and API, the scheduler that publishes at PUBLISH_AT,
     # and the relay outbox -> queue. Demo: POST http://localhost:8060/publish
-    build: ./restock
+    build: {context: ., dockerfile: restock/Dockerfile}
     environment:
       <<: *paris
       DATABASE_URL: postgresql://popote:${DB_PASSWORD:-popote-local-only}@db:5432/popote
@@ -92,6 +94,9 @@ services:
       NOTIFY_URL: http://notify:8003
       BUSINESS_DAY: ${BUSINESS_DAY:-2026-11-06}
       PUBLISH_AT: ${PUBLISH_AT:-20:00}
+    volumes:
+      - ../world:/world:ro                               # catalogue prices, for the dashboard's comparison
+      - ./generator/config.yaml:/config/config.yaml:ro   # margin and penalty: the same file as the generator
     ports: ["127.0.0.1:${RESTOCK_PORT:-8060}:8060"]     # the manager's screen: the only port besides the hub
     depends_on:
       db: {condition: service_healthy}
@@ -129,7 +134,24 @@ services:
     restart: unless-stopped
     # private: restock reads the managers' messages from it by name
 
-  # hub: TODO step 5 (dashboard on 127.0.0.1:8000)
+  hub:
+    # The course's Control Room (lab 7 hub, same image and code), with our Restock panel and its System panel.
+    # Only our services' variables are set; the city simulation still runs inside (the hub needs it) but its
+    # panels are not shown. The dashboard: http://localhost:8000
+    build: ./hub
+    environment:
+      <<: *paris
+      LAB: "anti-waste"
+      RESTOCK_URL: http://restock:8060
+      NOTIFY_URL: http://notify:8003
+    volumes:
+      - ../world:/world:ro
+    ports: ["127.0.0.1:${HUB_PORT:-8000}:8000"]
+    depends_on:
+      restock: {condition: service_healthy}
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:8000/health')"]
+      <<: *health
 
 volumes:   # named volumes only: "docker compose down -v" deletes them all
   db_data:
