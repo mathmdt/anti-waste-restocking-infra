@@ -129,9 +129,13 @@ anti-waste-restocking/
   packaged_app/             the product, one command
     docker-compose.yml
     README.md               how to start it, three things to try, what does not work
+    drills.sh               the three failure drills, timed, on the running product
+    db/                     our tables (run at Postgres init after the course's world/db scripts)
     generator/              seeded data generator + checks
     pipeline/               the 18:30 DAG: tests, forecast, newsvendor
-    restock/                the 20:00 ordering service
+    restock/                the 20:00 ordering service + the manager's screen + the outbox relay
+    notify/                 from the course lab: supplier + manager messages, reads the queue
+    hub/                    the course's Control Room with our Restock panel (the dashboard)
   analysis/
     backtest.py             model vs fallback over the same weeks (our main number)
   world/                    copied from the course, unchanged (read as ../world)
@@ -152,6 +156,7 @@ If time runs short: steps 1–2 plus an order that leaves at 20:00 already make 
 
 | Part | Owner | Status |
 | --- | --- | --- |
-| `packaged_app/` | ........ | scaffold |
-| `docs/BUSINESS.md`, `docs/ARCHITECTURE.md`, `docs/CLOUD.md` | ........ | scaffold |
-| `docs/OPERATIONS.md` | ........ | scaffold |
+| `packaged_app/` | ........ | works end to end (levels 1 and 2), one command; limits in `packaged_app/README.md` |
+| `analysis/backtest.py` | ........ | done: `python analysis/backtest.py` → `docs/backtest.md`, `docs/backtest.png` |
+| `docs/BUSINESS.md`, `docs/ARCHITECTURE.md`, `docs/CLOUD.md` | ........ | BUSINESS: KPIs measured; ARCHITECTURE, CLOUD: scaffold |
+| `docs/OPERATIONS.md` | ........ | drills run and timed (1 Dec) |
