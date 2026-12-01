@@ -36,7 +36,7 @@ check proves is that no other day got one.
 | € thrown away per store per week | fallback: 191.6 € | model: 188.2 € (−2 %) | same | 2026-11-30 |
 | Missing units per 100 orders | fallback: 36.8 | model: 35.1 (−5 %) | same | 2026-11-30 |
 | Days with a stock-out (store × category) | fallback: 41.6 % | model: 41.0 % | same | 2026-11-30 |
-| Pipeline duration (18:30 run) | | | pipeline logs | |
+| Pipeline duration (18:30 run) | first run, fills the lake (365 days): 3.57 s | next runs: median 0.18 s (0.11–0.87 s, 6 runs) | `pipeline_runs` table, dashboard; `docker compose exec pipeline python dag.py` | 2026-12-01 |
 
 What surprised us: the model barely beats the fallback. With the catalogue's mean prices (bread 3.40 €, fruit-veg
 2.82 €, dairy 3.54 €) and a 40 % margin, a missing unit costs less than a thrown one (bread: Cu 1.86 € < Co
@@ -48,15 +48,22 @@ fallback's mean. We expected the opposite (Cu > Co, ratio 0.58 with a 1.20 € b
 
 | What we measured | Value | Where and how | Date |
 | --- | --- | --- | --- |
-| Time from 20:00 to order in the queue | | restock logs | |
-| Drill "pipeline late": order sent at 20:00? | | `docker compose stop pipeline` | |
+| Time from 20:00 to order in the queue | 0.35–1.51 s (4 deadlines, 12 orders: 1.51 normal, 0.35 late, 0.83 sales missing, 0.59 lake down) | `./drills.sh <drill>`: `outbox.sent_at` − deadline | 2026-12-01 |
+| Publish → supplier line in notify's log | 0.25–0.52 s | notify logs ("SUPPLIER <- order … ms after publish") | 2026-12-01 |
+| Drill "pipeline late": order sent at 20:00? | yes: the fallback, in the queue 0.35 s after the deadline, alert to the 3 managers | `./drills.sh late` | 2026-12-01 |
+| Drill "yesterday's sales missing" | DAG stopped at `tests` in 0.09 s; fallback in the queue 0.83 s after the deadline; back to normal 8 s after the sales arrived | `./drills.sh missing-sales` | 2026-12-01 |
+| Drill "forecast down" (lake stopped) | DAG stopped at `ingest` after 3 attempts (24.3 s); fallback 0.59 s after the deadline; back 3 s after MinIO restarted | `./drills.sh lake-down` | 2026-12-01 |
+| Publish twice | 1 order per store (3 rows), second call `already_published` | `POST /publish` twice | 2026-12-01 |
+| Queue down at publish | order kept in the outbox, in the queue 3.8 s after the queue restarted | `docker compose stop queue` | 2026-12-01 |
 
 ### The whole product
 
 | What we measured | Value | Where and how | Date |
 | --- | --- | --- | --- |
-| memory of all boxes at rest | | `docker stats` | |
-| one request end to end (`GET /orders/...`) | | | |
+| memory of all boxes at rest | 345 MiB for 7 containers (minio 78, pipeline 71, db 54, hub 50, restock 49, notify 39, queue 4) | `docker stats --no-stream`, stack idle | 2026-12-01 16:21 |
+| one request end to end (`GET /orders/S1/2026-11-07`) | p50 11.1 ms, p95 23.7 ms direct (8060); p50 14.5 ms, p95 33.5 ms through the hub (8000) | 50 × `curl -w %{time_total}` | 2026-12-01 16:21 |
+| `GET /dashboard` (8 weeks scored + runs + tonight) | p50 14.2 ms, p95 23.9 ms | 50 × `curl` | 2026-12-01 16:21 |
+| start, one command (images already built) | 19–23 s until every healthcheck passes | `docker compose up -d --build --wait` | 2026-12-01 |
 
 ---
 
@@ -71,7 +78,8 @@ Date and session: 30 Nov, after S7 feedback
 **The options we dropped.** An online forecast service (one more box to keep alive at 19:59, no benefit for a
 once-a-day decision) · a spreadsheet filled by the manager (no measurement, no fallback).
 
-**Our number.** ........
+**Our number.** The whole DAG takes 0.18 s (median of 6 runs) once the lake is filled, 3.6 s the first time: a
+service kept alive all day for a 0.2 s computation would be waste. Measured 2026-12-01, `pipeline_runs`.
 
 **What breaks first.** A late DAG → covered by the fallback at 20:00; seen in the share of fallback orders.
 
@@ -104,14 +112,22 @@ more precise; the computation stays a few seconds (the backtest regenerates and 
 
 ### D3 · The order goes through an outbox and a queue
 
-Date and session: ........
+Date and session: 1 Dec, step 4 (S4: outbox, idempotency)
 
-**The decision.** ........
+**The decision.** At 20:00 restock writes the order (`published_orders`, key store + day) and its message
+(`outbox`) in ONE transaction; a relay moves the outbox to a Redis queue (the course's `queue` block); notify reads
+the queue and remembers the keys it has handled.
 
-**The options we dropped.** ........
+**The options we dropped.** restock calls notify directly over HTTP (if notify is down at 20:00, the order is lost
+or sent late, and a retry can send it twice) · Kafka (one more heavy box for three messages a day).
 
-**Our number.** ........
+**Our number.** Publishing twice gives one order per store; with the queue stopped, the order waited in the
+outbox and reached the queue 3.8 s after the queue came back; a copy pushed into the queue was ignored; normal
+path: in the queue 0.35–1.51 s after 20:00 (2026-12-01, `./drills.sh`, see OPERATIONS.md).
 
-**What breaks first.** ........
+**What breaks first.** notify takes the message off the queue before handling it: a crash between the two loses
+the supplier line (the order itself stays in `published_orders` and `outbox`, so it can be replayed by hand).
+And Postgres: without it there is no order at all, not even the fallback.
 
-**With ten times more customers.** ........
+**With ten times more customers.** 30 stores = 30 messages at 20:00; the relay moves 100 per pass every 0.5 s.
+Nothing to change before far more stores.

@@ -55,6 +55,10 @@ RUN_AT = os.environ.get("RUN_AT", "18:30")
 HISTORY_WEEKS = 8
 
 
+STEP_NEEDS = {"start": "the database", "ingest": "the database or the lake (MinIO)", "tests": "the lake (MinIO)",
+              "forecast": "the lake (MinIO)", "write": "the database"}     # said to the manager in plain words
+
+
 class StepFailed(Exception):
     def __init__(self, step: str, message: str):
         super().__init__(message)
@@ -87,7 +91,9 @@ def run_step(name: str, fn, *args):
         except Exception as e:                                    # noqa: BLE001 - infra error: retry, then stop
             log.warning("step %s attempt %d/%d failed: %s", name, attempt + 1, RETRIES + 1, e)
             if attempt == RETRIES:
-                raise StepFailed(name, f"{type(e).__name__}: {e} (after {RETRIES + 1} attempts)") from e
+                log.error("step %s gave up: %s", name, e)          # the technical detail stays in the logs
+                raise StepFailed(name, f"{STEP_NEEDS.get(name, 'a dependency')} did not answer after "
+                                       f"{RETRIES + 1} attempts ({type(e).__name__})") from e
             time.sleep(RETRY_WAIT_S * 2 ** attempt)
 
 

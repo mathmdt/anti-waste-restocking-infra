@@ -158,7 +158,7 @@ def deadline_loop() -> None:
                 log(f"{PUBLISH_AT} deadline: {res['results']} in {res['ms']} ms")
             except Exception as e:                                # noqa: BLE001
                 log(f"{PUBLISH_AT} deadline FAILED: {type(e).__name__}: {e}")
-        time.sleep(5)
+        time.sleep(1)                                     # the deadline fires within 1 s of PUBLISH_AT
 
 
 def relay_loop() -> None:
