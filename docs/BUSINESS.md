@@ -11,8 +11,7 @@ today? What does your product change, and how will we know?
   evening by gut feeling.
 - **What it costs:** about **4.8 %** of fresh sales thrown away (bread 8.0 %, fruit and vegetables 4.8 %, dairy
   1.5 %, see [`ASSUMPTIONS.md`](../ASSUMPTIONS.md)), plus "missing item" tickets when they order too little.
-- **In euros:** ........ € of fresh sales per store per day (from our data) × 4.8 % = ........ € thrown away per
-  store per month. *(Illustration: 1,000 € a day → about 1,440 € a month per store.)*
+- **In euros:** 369 € of fresh sales per store per day (from our data) × 4.8 % = 17.7 € a day, about 531 € thrown away per store per month (30 days), 1,594 € a month for the three stores. Per store: S1 298 €, S2 366 €, S3 443 € of fresh sales a day. Per category (all stores): bread 119 €, fruit and vegetables 161 €, dairy 90 € a day. Measured on 2 Dec 2026 on the generated order_lines (seed 42, 1,095 store-days): SELECT avg(eur) FROM (SELECT store_id, day, sum(qty*unit_price) eur FROM order_lines GROUP BY 1,2).
 
 ## The decision your product changes
 
@@ -45,10 +44,12 @@ policies): [`backtest.md`](backtest.md). Why the metric is the total cost and no
 | Waste rate of fresh products | 4.8 % of fresh sales | Sourced, `ASSUMPTIONS.md` §1 |
 | Gross margin on fresh products | 40 % | Assumed from OPM range 35–59 %, `ASSUMPTIONS.md` §2 |
 | Penalty per missing unit | 0.50 € | Assumed, `ASSUMPTIONS.md` §2 |
-| Fresh sales per store per day | ........ | Course data (generated lines) |
+| Fresh sales per store per day | 369 € (S1 298 €, S2 366 €, S3 443 €) | Course data (generated lines) |
 
-- **Wrong by half:** with a waste rate of 2.4 %, the monthly pain and the gain are halved
-  (........ € instead of ........ €). Does the product still pay for its running cost? ........
+
+- **The value, in a month: the backtest saves 9.2 € of total cost per store per week (322.4 € → 313.2 €), about 40 € per store per month, 120 € a month for the three stores. The running cost in the cloud is about 15 $ a month (see CLOUD.md). Value line: 120 € − about 14 € = about +106 € a month.
+
+- **Wrong by half: with a waste rate of 2.4 %, the monthly pain and the gain are halved (266 € thrown away per store per month instead of 531 €; a gain of about 60 € a month for the three stores instead of 120 €). Does the product still pay for its running cost? Yes, but only just: about +46 € a month. The gain also depends on the 0.50 € stock-out penalty (see the sensitivity table in backtest.md): the case rests more on "the order always leaves at 20:00" than on the euros saved.
 
 ## Risks
 
