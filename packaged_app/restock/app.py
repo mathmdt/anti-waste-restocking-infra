@@ -2,6 +2,7 @@
 
 GET  /                        the store manager's screen (tomorrow's orders, corrections, messages)
 GET  /orders/{store}/{day}    tomorrow's order: the model's if the pipeline made it 'ready', else the fallback
+GET  /orders/{store}/{day}/why  read only: the numbers behind each line (last 8 same weekdays, costs), for the screen
 POST /corrections             the manager changes a quantity before 20:00; every correction is kept
 POST /publish                 what the scheduler calls at 20:00 (and the demo, by hand): send the ready order,
                               or the fallback, for each store
@@ -230,6 +231,45 @@ def get_order(store: str, day: dt.date):
 @app.get("/orders/{store}")
 def get_tomorrow(store: str):
     return get_order(store, tomorrow())
+
+
+@app.get("/orders/{store}/{day}/why")
+def why(store: str, day: dt.date):
+    """Read only: the numbers behind each line of the order, for the screen's "Why this number?".
+    The same rules as the pipeline and the fallback (newsvendor.py, fallback.py, copied at build time):
+    demand of the last 8 same weekdays (units sold + units asked for but missing), the costs per unit, the
+    model's quantile and the usual amount (mean of the last 4, rounded up)."""
+    from evaluation import prices_and_costs
+    from fallback import fallback_quantity
+    from newsvendor import order_quantity
+    check(store)
+    days = [day - dt.timedelta(weeks=k) for k in range(8, 0, -1)]                # oldest first
+    with psycopg.connect(DB) as conn, conn.cursor() as cur:
+        cur.execute("""
+            SELECT s.day, s.category, COALESCE(l.sold, 0), s.missing
+            FROM daily_stock s
+            LEFT JOIN (SELECT day, category, sum(qty) AS sold FROM order_lines
+                       WHERE store_id = %(s)s AND day = ANY(%(d)s) GROUP BY 1, 2) l USING (day, category)
+            WHERE s.store_id = %(s)s AND s.day = ANY(%(d)s) ORDER BY s.day""", {"s": store, "d": days})
+        hist = {c: [] for c in CATS}
+        for d, c, sold, missing in cur.fetchall():
+            hist[c].append({"day": d.isoformat(), "sold": int(sold), "missing": int(missing),
+                            "demand": int(sold) + int(missing)})
+        order = order_for(cur, store, day)
+    costs = prices_and_costs()
+    lines = []
+    for l in order["lines"]:
+        c, h = l["category"], hist[l["category"]]
+        demand = [x["demand"] for x in h]
+        k = costs[c]
+        lines.append({"category": c, "history": h, "price": k["price"], "cost_missing": round(k["cu"], 2),
+                      "cost_thrown": round(k["co"], 2), "ratio": round(k["ratio"], 3),
+                      "rule_suggestion": order_quantity(demand, k["ratio"]) if len(demand) == 8 else None,
+                      "rule_usual": fallback_quantity(demand) if demand else None,
+                      "model": l["model"], "usual": l["fallback"], "quantity": l["quantity"],
+                      "correction": l["correction"]})
+    return {"store": store, "day": day.isoformat(), "source": order["source"],
+            "published": order["published"], "lines": lines}
 
 
 @app.post("/corrections", status_code=201)

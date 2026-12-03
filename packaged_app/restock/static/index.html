@@ -53,6 +53,11 @@
   .note.dirty { color:var(--dirty); }
   .note.changed { color:var(--muted); font-weight:500; white-space:normal; }
   .legend { margin:0; font-size:13px; color:var(--muted); }
+  button.why { display:block; padding:2px 0; margin-top:2px; border:0; background:none; color:var(--ready);
+               font-size:13px; font-weight:600; text-decoration:underline; cursor:pointer; text-align:left; }
+  tr.explain td { text-align:left; background:#F3F1EA; padding:10px 12px; font-size:14.5px; line-height:1.5;
+                  border-bottom:1px solid var(--line); }
+  tr.explain p { margin:0 0 6px; } tr.explain p:last-child { margin:0; }
 
   .actions { display:flex; align-items:center; gap:10px; flex-wrap:wrap; margin-top:auto; }
   button { font:inherit; font-weight:600; padding:8px 16px; border-radius:8px; cursor:pointer; }
@@ -111,6 +116,8 @@ const STORES = ["S1", "S2", "S3"];
 const NAMES = {bread: "Bread", fruit_veg: "Fruit & vegetables", dairy: "Dairy"};
 let health = null;
 const saved = {};          // store -> message shown under the card after a save
+const open = new Set();    // "S1:bread": lines whose "Why this number?" is open
+const whyData = {};        // store -> GET /orders/{store}/{day}/why
 
 const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;","'":"&#39;"}[c]));
 const hhmm = iso => String(iso || "").slice(11, 16);        // "2026-11-06T19:12:03+01:00" -> "19:12" (Paris time)
@@ -157,6 +164,44 @@ function whyBackup(p) {
          "We will send your usual order instead.";
 }
 
+// "Why this number?": the order explained in plain words, from the real numbers (no guess, no AI).
+async function loadWhy(stores) {
+  await Promise.all(stores.map(async s => {
+    try { whyData[s] = await j(`/orders/${s}/${health.orders_for}/why`); } catch (e) { delete whyData[s]; }
+  }));
+}
+
+function explain(w, o) {
+  const [y, m, d] = o.day.split("-").map(Number);
+  const wd = new Date(y, m - 1, d).toLocaleDateString("en-GB", {weekday: "long"});
+  const name = NAMES[w.category].toLowerCase();
+  const eur = x => `€${Number(x).toFixed(2)}`;
+  const demand = w.history.map(h => h.demand);
+  const missed = w.history.reduce((a, h) => a + h.missing, 0);
+  const out = [];
+  out.push(`Over the last ${demand.length} ${wd}s, customers asked for <b>${demand.join(", ")}</b> units of ${name}` +
+           (missed ? `, including ${missed} they could not get because we ran out.` : "."));
+  const usualDays = demand.slice(-4);
+  const usualText = `Your usual amount is <b>${w.usual}</b>: the average of the last 4 ${wd}s ` +
+                    `(${usualDays.join(", ")}), rounded up.`;
+  if (w.model != null) {
+    const q = w.model, enough = demand.filter(x => x <= q).length;
+    const why = w.cost_thrown > w.cost_missing
+      ? `Why not more? An unsold unit costs us ${eur(w.cost_thrown)} (thrown away), a bit more than a missing one ` +
+        `(${eur(w.cost_missing)}: lost margin and an unhappy customer). So we do not order for the busiest ${wd}.`
+      : `Why not less? A missing unit costs us ${eur(w.cost_missing)} (lost margin and an unhappy customer), more than an ` +
+        `unsold one (${eur(w.cost_thrown)}, thrown away). So we order a little more than a typical ${wd}.`;
+    out.push(`We suggest <b>${q}</b>: it would have been enough on ${enough} of these ${demand.length} ${wd}s. ` +
+             why);
+    out.push(usualText);
+  } else {
+    out.push("Tonight there is no forecast, so the order uses your usual amount.");
+    out.push(usualText);
+  }
+  if (w.correction) out.push(`You changed it to <b>${w.quantity}</b> at ${hhmm(w.correction.at)}.`);
+  return out.map(t => `<p>${t}</p>`).join("");
+}
+
 function card(o) {
   const sent = o.published;
   const state = sent ? "sent" : (o.source === "model" ? "ready" : "backup");
@@ -178,9 +223,13 @@ function card(o) {
       : `<input type="number" inputmode="numeric" min="0" max="10000" value="${l.quantity}" data-saved="${l.quantity}"
                 data-store="${o.store}" data-cat="${l.category}" aria-label="${NAMES[l.category]}: units you order for store ${o.store}">
          <span class="note dirty" hidden>Not saved yet</span>${changed}`;
-    return `<tr><td>${NAMES[l.category]}</td>
+    const key = `${o.store}:${l.category}`, isOpen = open.has(key);
+    const whyLine = isOpen && whyData[o.store] ? whyData[o.store].lines.find(x => x.category === l.category) : null;
+    return `<tr><td>${NAMES[l.category]}
+        <button class="why" data-why="${key}" aria-expanded="${isOpen}">${isOpen ? "Hide" : "Why this number?"}</button></td>
       <td title="${l.model == null ? "No forecast tonight" : ""}">${l.model ?? "—"}</td>
-      <td>${l.fallback}</td><td class="you">${you}</td></tr>`;
+      <td>${l.fallback}</td><td class="you">${you}</td></tr>` +
+      (isOpen ? `<tr class="explain"><td colspan="4">${whyLine ? explain(whyLine, o) : "Loading…"}</td></tr>` : "");
   }).join("");
   const msg = saved[o.store] && Date.now() - saved[o.store].at < 10000 ? saved[o.store] : null;
   return `<section class="card ${state}" aria-label="Store ${o.store}">
@@ -213,6 +262,7 @@ function message(n) {
 async function refresh() {
   health = health || await j("/health");
   const orders = await Promise.all(STORES.map(s => j(`/orders/${s}/${health.orders_for}`)));
+  await loadWhy([...new Set([...open].map(k => k.split(":")[0]))]);
   document.getElementById("title").textContent = `Fresh order for ${longDate(health.orders_for)}`;
   document.getElementById("subtitle").textContent = orders.every(o => o.published)
     ? "Sent to the supplier. It can no longer be changed."
@@ -239,6 +289,12 @@ document.addEventListener("input", e => {
 document.addEventListener("click", async e => {
   const btn = e.target.closest("button");
   if (!btn) return;
+  if (btn.dataset.why) {
+    const k = btn.dataset.why;
+    open.has(k) ? open.delete(k) : open.add(k);
+    refresh().catch(() => {});
+    return;
+  }
   if (btn.dataset.save) {
     const s = btn.dataset.save;
     btn.disabled = true;
