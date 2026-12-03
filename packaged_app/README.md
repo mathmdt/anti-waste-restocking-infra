@@ -25,7 +25,8 @@ so tomorrow's orders are already `ready` when the command returns.
 
 - **http://localhost:8000** — the dashboard (the course's hub): model vs fallback, share of fallback orders,
   pipeline runs, tonight's order, and the health of every service
-- **http://localhost:8060** — the store manager's screen: tomorrow's order per store, corrections, messages
+- **http://localhost:8060** — the store manager's screen: tomorrow's order per store (blue = ready, orange =
+  backup order, green = sent), changes, messages
 - http://localhost:8060/docs — the restock API
 
 Only these two ports are open, on 127.0.0.1. Postgres, MinIO, the queue, the pipeline and notify are private.
@@ -34,24 +35,28 @@ The world's "today" is **Fri 6 Nov 2026** (the course data ends on Thu 5 Nov), s
 
 ## Three things to try
 
-1. **See tomorrow's order.** Open http://localhost:8060: the three stores show `model ready`, with the model's
-   quantity, the fallback's, and what will be ordered. Same in JSON:
-   `curl http://localhost:8060/orders/S1/2026-11-07`
-2. **Correct a quantity.** On the screen, change S1's bread to 50 and click *Save corrections* (or
-   `curl -X POST http://localhost:8060/corrections -H 'Content-Type: application/json' -d '{"store":"S1","day":"2026-11-07","category":"bread","quantity":50,"reason":"school fair"}'`).
-   The correction is stored (table `corrections`) and shown on the screen.
-3. **Break the pipeline and watch the fallback leave.** Delete yesterday's sales and rerun the 18:30 pipeline:
+1. **See tomorrow's order.** Open http://localhost:8060: the screen reads *Fresh order for Saturday 7 November*
+   and the three stores are **blue**, marked *Ready — check before 20:00*. Each card shows *Our suggestion* (the
+   model), the *Usual amount* (the fallback: same weekday, last 4 weeks) and *You order* (what will be sent). Same
+   in JSON: `curl http://localhost:8060/orders/S1/2026-11-07`
+2. **Correct a quantity.** On the screen, change S1's bread to 50: the box turns yellow, *Not saved yet*. Click
+   *Save my changes* (active only when something changed): the box shows *Changed by you at …*. Or with curl:
+   `curl -X POST http://localhost:8060/corrections -H 'Content-Type: application/json' -d '{"store":"S1","day":"2026-11-07","category":"bread","quantity":50,"reason":"school fair"}'`.
+   The correction is stored (table `corrections`).
+3. **Break the pipeline and watch the backup order leave.** Delete yesterday's sales and rerun the 18:30 pipeline:
 
    ```bash
    docker compose exec db psql -U popote -d popote -c "DELETE FROM order_lines WHERE day = '2026-11-05'"
    docker compose exec pipeline python dag.py
    ```
 
-   The run stops at the freshness test (`yesterday's sales (2026-11-05) did not arrive…`). Then trigger the 20:00
-   deadline: click *Send now (20:00 deadline)* on the screen (or `curl -X POST http://localhost:8060/publish`).
-   The three stores' **fallback** orders leave, each manager gets an **alert** saying why (on the screen), and the
-   dashboard shows 100 % fallback orders and the failed run. Click again: nothing new is sent (one order per store
-   and day).
+   The run stops at the freshness test (`yesterday's sales (2026-11-05) did not arrive…`). Within 5 s the three
+   cards turn **orange**, *Backup order*, with the reason in plain words: *Our forecast is not available tonight:
+   yesterday's sales did not arrive. We will send your usual order instead.* Then trigger the 20:00 deadline: click
+   *Demo: send now (simulates 20:00)* at the bottom of the screen (or `curl -X POST http://localhost:8060/publish`).
+   The cards turn **green**, *Sent at … · Backup order*, each manager gets a red **Alert** in *Messages* saying why,
+   and the dashboard shows 100 % fallback orders and the failed run. Click again: *Nothing new to send* (one order
+   per store and day).
 
 The three failure drills, timed, with the real scheduler: `./drills.sh late`, `./drills.sh missing-sales`,
 `./drills.sh lake-down` (about 2.5 minutes each; results in `docs/OPERATIONS.md`).

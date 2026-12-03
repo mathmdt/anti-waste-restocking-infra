@@ -3,136 +3,282 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Popote restock: tomorrow's fresh order</title>
+<title>Popote: tomorrow's fresh order</title>
 <style>
-  :root { --ink:#0b0b0b; --muted:#52514e; --line:#e4e3df; --surface:#fcfcfb; --card:#fff;
-          --model:#2a78d6; --fallback:#eb6834; --ok:#0a7d32; --alert:#b42318; }
-  * { box-sizing: border-box; }
-  body { margin:0; font:15px/1.45 system-ui, -apple-system, "Segoe UI", Arial, sans-serif; color:var(--ink);
-         background:var(--surface); }
-  header { padding:20px 28px 8px; display:flex; align-items:baseline; gap:16px; flex-wrap:wrap; }
-  h1 { font-size:20px; margin:0; }
+  /* Colours: every state is shown by a colour AND a word or icon. Text pairs meet WCAG AA (4.5:1). */
+  :root {
+    --bg:#F7F4EC; --card:#FFFFFF; --ink:#1B2A22; --muted:#4A5A50; --line:#DDD8CB;
+    --ready:#1F5FAD;  --ready-bg:#E6EEF8;                       /* ready: blue */
+    --backup:#B4531F; --backup-ink:#A14A1B; --backup-bg:#FBEADF; /* backup order: orange (darker ink for text) */
+    --sent:#1E6B3A;   --sent-bg:#E4F1E7;                        /* sent: green */
+    --alert:#A3261B;  --alert-bg:#FBECEA;                       /* alert message: red */
+    --dirty:#7A4D00;  --dirty-bg:#FFF4D6;                       /* changed, not saved yet */
+  }
+  * { box-sizing:border-box; }
+  [hidden] { display:none !important; }
+  body { margin:0; font:16px/1.5 system-ui, -apple-system, "Segoe UI", Arial, sans-serif; color:var(--ink);
+         background:var(--bg); }
+  .wrap { max-width:1200px; margin:0 auto; padding:24px 24px 40px; }
+  header h1 { font-size:26px; line-height:1.25; margin:0 0 4px; }
+  header p { margin:0; color:var(--muted); font-size:17px; }
   .muted { color:var(--muted); }
-  main { padding:8px 28px 28px; display:grid; grid-template-columns:repeat(auto-fit, minmax(300px, 1fr)); gap:16px; }
-  .card { background:var(--card); border:1px solid var(--line); border-radius:10px; padding:16px; }
-  .card h2 { font-size:17px; margin:0 0 4px; display:flex; justify-content:space-between; align-items:center; }
-  .pill { font-size:12px; font-weight:600; padding:2px 9px; border-radius:999px; border:1px solid; }
-  .pill.model { color:var(--model); border-color:var(--model); }
-  .pill.fallback { color:var(--fallback); border-color:var(--fallback); }
-  .pill.sent { color:var(--ok); border-color:var(--ok); }
-  table { width:100%; border-collapse:collapse; margin:10px 0; font-variant-numeric:tabular-nums; }
-  th, td { text-align:right; padding:5px 4px; border-bottom:1px solid var(--line); }
+
+  #stores { display:grid; grid-template-columns:repeat(auto-fit, minmax(300px, 1fr)); gap:18px; margin-top:22px; }
+  .card { background:var(--card); border:1px solid var(--line); border-left:8px solid var(--c); border-radius:10px;
+          overflow:hidden; display:flex; flex-direction:column; }
+  .card.ready  { --c:var(--ready);  --c-ink:var(--ready);      --c-bg:var(--ready-bg); }
+  .card.backup { --c:var(--backup); --c-ink:var(--backup-ink); --c-bg:var(--backup-bg); }
+  .card.sent   { --c:var(--sent);   --c-ink:var(--sent);       --c-bg:var(--sent-bg); }
+  .band { background:var(--c-bg); color:var(--c-ink); padding:10px 16px; display:flex; justify-content:space-between;
+          align-items:baseline; gap:10px; flex-wrap:wrap; }
+  .band h2 { margin:0; font-size:20px; color:var(--ink); }
+  .state { font-weight:700; font-size:16px; }
+  .body { padding:12px 16px 16px; display:flex; flex-direction:column; gap:10px; flex:1; }
+  .computed { margin:0; font-size:14px; color:var(--muted); cursor:help; }
+  .reason { margin:0; padding:10px 12px; background:var(--backup-bg); color:var(--backup-ink); border-radius:8px;
+            font-weight:600; }
+  .reason.soft { background:none; padding:0; font-weight:400; color:var(--muted); font-size:14px; }
+
+  table { width:100%; border-collapse:collapse; font-variant-numeric:tabular-nums; table-layout:fixed; }
+  col.c-name { width:27%; } col.c-num { width:23%; } col.c-you { width:27%; }
+  th, td { text-align:right; padding:7px 3px; border-bottom:1px solid var(--line); vertical-align:middle; }
   th:first-child, td:first-child { text-align:left; }
-  th { font-size:12px; color:var(--muted); font-weight:600; }
-  input[type=number] { width:68px; padding:3px 5px; font:inherit; text-align:right; }
-  button { font:inherit; padding:6px 12px; border-radius:7px; border:1px solid var(--ink); background:var(--ink);
-           color:#fff; cursor:pointer; }
-  button.secondary { background:#fff; color:var(--ink); }
-  button:disabled { opacity:.45; cursor:default; }
-  .why { font-size:13px; color:var(--alert); margin:6px 0 0; }
-  .pipe { font-size:13px; color:var(--muted); margin:2px 0 0; }
-  #msgs { grid-column:1 / -1; }
-  #msgs ul { list-style:none; margin:8px 0 0; padding:0; }
-  #msgs li { padding:7px 0; border-bottom:1px solid var(--line); font-size:14px; }
-  #msgs li.alert b { color:var(--alert); }
-  .bar { display:flex; gap:8px; align-items:center; flex-wrap:wrap; }
-  #status { font-size:13px; }
+  th { font-size:12.5px; line-height:1.3; color:var(--muted); font-weight:600; }
+  td.you { font-size:22px; font-weight:800; }
+  td.you input { width:100%; max-width:84px; padding:4px 5px; font:inherit; font-size:20px; font-weight:800; text-align:right;
+                 color:var(--ink); border:2px solid #9AA59E; border-radius:6px; background:#fff; }
+  td.you input:focus { outline:3px solid var(--ready); outline-offset:1px; }
+  td.you input.dirty { border-color:var(--dirty); background:var(--dirty-bg); }
+  .note { display:block; font-size:12px; font-weight:600; line-height:1.3; margin-top:3px; }
+  .note.dirty { color:var(--dirty); }
+  .note.changed { color:var(--muted); font-weight:500; white-space:normal; }
+  .legend { margin:0; font-size:13px; color:var(--muted); }
+
+  .actions { display:flex; align-items:center; gap:10px; flex-wrap:wrap; margin-top:auto; }
+  button { font:inherit; font-weight:600; padding:8px 16px; border-radius:8px; cursor:pointer; }
+  button.primary { background:var(--ink); color:#fff; border:2px solid var(--ink); }
+  button:disabled { background:#E9E6DD; color:#6B756F; border-color:#E9E6DD; cursor:default; }
+  .saved { font-size:14px; color:var(--muted); }
+  .saved.error { color:var(--alert); font-weight:600; }
+
+  #msgs { margin-top:28px; background:var(--card); border:1px solid var(--line); border-radius:10px; padding:16px; }
+  #msgs h2 { margin:0 0 6px; font-size:20px; }
+  #msgs ul { list-style:none; margin:0; padding:0; }
+  #msgs li { padding:10px 0 10px 12px; border-bottom:1px solid var(--line); border-left:4px solid transparent; }
+  #msgs li:last-child { border-bottom:0; }
+  #msgs li.alert { border-left-color:var(--alert); background:var(--alert-bg); }
+  #msgs .tag { font-weight:700; color:var(--alert); margin-right:6px; }
+  #msgs .title { font-weight:700; }
+  #msgs .meta { font-size:14px; color:var(--muted); }
+
+  .demo { margin-top:28px; padding:12px 16px; border:2px dashed #B9B3A3; border-radius:10px; display:flex;
+          align-items:center; gap:12px; flex-wrap:wrap; font-size:14px; color:var(--muted); }
+  .demo b { color:var(--ink); }
+  .demo button { background:transparent; color:var(--ink); border:1px solid #8C948E; font-weight:500;
+                 padding:6px 12px; font-size:14px; }
+
+  @media (max-width:480px) {
+    .wrap { padding:16px 12px 32px; }
+    header h1 { font-size:22px; }
+    .band, .body { padding-left:12px; padding-right:12px; }
+    th, td { padding:6px 2px; }
+  }
 </style>
 </head>
 <body>
-<header>
-  <h1>Tomorrow's fresh order</h1>
-  <span class="muted" id="when">loading...</span>
-  <span class="bar" style="margin-left:auto">
-    <button class="secondary" id="publish" title="What the 20:00 scheduler does, by hand for the demo">Send now (20:00 deadline)</button>
-    <span id="status" class="muted"></span>
-  </span>
-</header>
-<main id="stores"></main>
-<main><section class="card" id="msgs"><h2>Messages to the store managers <span class="muted" style="font-size:12px;font-weight:400">from notify</span></h2><ul></ul></section></main>
+<div class="wrap">
+  <header>
+    <h1 id="title">Fresh order</h1>
+    <p id="subtitle">Loading…</p>
+  </header>
+
+  <main id="stores" aria-live="polite"></main>
+
+  <section id="msgs" aria-label="Messages">
+    <h2>Messages</h2>
+    <ul></ul>
+  </section>
+
+  <section class="demo" aria-label="Demo tool">
+    <span><b>Demo tool</b> · in real life this happens by itself at 20:00</span>
+    <button id="publish" title="Sends the orders now, as the 20:00 deadline would">Demo: send now (simulates 20:00)</button>
+    <span id="status" role="status"></span>
+  </section>
+</div>
 
 <script>
 const STORES = ["S1", "S2", "S3"];
-const NAMES = {bread: "Bread", fruit_veg: "Fruit & veg", dairy: "Dairy"};
+const NAMES = {bread: "Bread", fruit_veg: "Fruit & vegetables", dairy: "Dairy"};
 let health = null;
+const saved = {};          // store -> message shown under the card after a save
+
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;","'":"&#39;"}[c]));
+const hhmm = iso => String(iso || "").slice(11, 16);        // "2026-11-06T19:12:03+01:00" -> "19:12" (Paris time)
+function longDate(isoDay) {                                  // "2026-11-07" -> "Saturday 7 November"
+  const [y, m, d] = isoDay.split("-").map(Number);
+  return new Date(y, m - 1, d).toLocaleDateString("en-GB", {weekday: "long", day: "numeric", month: "long"});
+}
 
 async function j(url, opts) {
   const r = await fetch(url, opts);
   const body = await r.json().catch(() => ({}));
-  if (!r.ok) throw new Error(body.detail || r.statusText);
+  if (!r.ok) { const e = new Error(body.detail || r.statusText); e.status = r.status; throw e; }
   return body;
+}
+
+// Why there is no forecast, in a store manager's words (the technical message stays in the tooltip).
+function plainReason(text) {
+  const t = String(text || "").toLowerCase();
+  if (t.includes("still running")) return "the calculation was not finished at 20:00";
+  if (t.includes("no pipeline run")) return "the calculation did not run tonight";
+  if (t.includes("freshness")) return "yesterday's sales did not arrive";
+  if (t.includes("volume")) return "yesterday's sales look very different from usual";
+  if (t.includes("values")) return "some of yesterday's sales figures are invalid";
+  if (t.includes("sanity")) return "one quantity was far above usual and was blocked for safety";
+  if (t.includes("did not answer")) return "our data storage did not respond";
+  if (t.includes("same weekdays")) return "there is not enough sales history";
+  return "the calculation did not finish";
+}
+
+function forecastLine(p) {
+  if (!p) return {text: "Forecast not calculated yet", tip: "No pipeline run for this evening"};
+  const tip = `Technical detail: run ${p.run_id}, ${p.status}` + (p.failed_step ? ` at step '${p.failed_step}'` : "") +
+              (p.seconds != null ? `, ${p.seconds} s` : "") + (p.message ? ` — ${p.message}` : "");
+  if (p.status === "success") return {text: `Computed at ${hhmm(p.started_at)} ✓`, tip};
+  if (p.status === "running") return {text: "Forecast being calculated…", tip};
+  return {text: "Forecast failed — backup order ready", tip};
+}
+
+function whyBackup(p) {
+  if (!p) return "Our forecast is not available tonight: the calculation did not run. We will send your usual order instead.";
+  if (p.status === "running")
+    return "Our forecast is still being calculated. If it is not ready by 20:00, we will send your usual order instead.";
+  return `Our forecast is not available tonight: ${plainReason((p.failed_step || "") + ": " + (p.message || ""))}. ` +
+         "We will send your usual order instead.";
 }
 
 function card(o) {
   const sent = o.published;
-  const src = sent ? sent.source : o.source;
-  const rows = o.lines.map(l => `
-    <tr><td>${NAMES[l.category]}</td>
-        <td>${l.model ?? "–"}</td><td>${l.fallback}</td>
-        <td>${sent ? `<b>${l.quantity}</b>` :
-          `<input type="number" min="0" value="${l.quantity}" data-store="${o.store}" data-cat="${l.category}"
-                  aria-label="${NAMES[l.category]} quantity for ${o.store}">`}
-            ${l.correction ? `<div class="muted" style="font-size:11px">corrected ${l.correction.at.slice(11,16)}</div>` : ""}</td></tr>`).join("");
-  const p = o.pipeline;
-  const pipe = p ? `Pipeline run ${p.run_id}: ${p.status}${p.failed_step ? " at " + p.failed_step : ""}${p.seconds != null ? ` (${p.seconds} s)` : ""}`
-                 : "No pipeline run yet for this evening";
-  const why = !sent && o.source === "fallback" && p && p.message ? `<p class="why">Fallback because: ${p.message}</p>` : "";
-  return `<section class="card">
-    <h2>Store ${o.store}
-      <span>${sent ? `<span class="pill sent">sent ${sent.at.slice(11,16)} · ${sent.source}</span>` :
-                     `<span class="pill ${src}">${src === "model" ? "model ready" : "fallback"}</span>`}</span></h2>
-    <p class="pipe">${pipe}</p>${why}
-    <table><thead><tr><th>Category</th><th>Model</th><th>Fallback</th><th>To order</th></tr></thead>
-    <tbody>${rows}</tbody></table>
-    ${sent ? "" : `<button data-save="${o.store}">Save corrections</button>`}
-  </section>`;
+  const state = sent ? "sent" : (o.source === "model" ? "ready" : "backup");
+  const kind = src => src === "model" ? "Suggested order" : "Backup order";
+  const label = state === "sent" ? `✓ Sent at ${hhmm(sent.at)} · ${kind(sent.source)}`
+              : state === "ready" ? "● Ready — check before 20:00"
+              : "⚠ Backup order";
+  const f = forecastLine(o.pipeline);
+  let info = `<p class="computed" title="${esc(f.tip)}">${esc(f.text)}</p>`;
+  if (state === "backup") info += `<p class="reason">${esc(whyBackup(o.pipeline))}</p>`;
+  if (state === "sent") {
+    info = sent.source === "fallback"
+      ? `<p class="reason soft" title="${esc(f.tip)}">Backup order: our forecast was not available, so your usual order was sent.</p>`
+      : `<p class="reason soft">This order has been sent to the supplier. It can no longer be changed.</p>`;
+  }
+  const rows = o.lines.map(l => {
+    const changed = l.correction ? `<span class="note changed">Changed by you at ${hhmm(l.correction.at)}</span>` : "";
+    const you = sent ? `${l.quantity}${changed}`
+      : `<input type="number" inputmode="numeric" min="0" max="10000" value="${l.quantity}" data-saved="${l.quantity}"
+                data-store="${o.store}" data-cat="${l.category}" aria-label="${NAMES[l.category]}: units you order for store ${o.store}">
+         <span class="note dirty" hidden>Not saved yet</span>${changed}`;
+    return `<tr><td>${NAMES[l.category]}</td>
+      <td title="${l.model == null ? "No forecast tonight" : ""}">${l.model ?? "—"}</td>
+      <td>${l.fallback}</td><td class="you">${you}</td></tr>`;
+  }).join("");
+  const msg = saved[o.store] && Date.now() - saved[o.store].at < 10000 ? saved[o.store] : null;
+  return `<section class="card ${state}" aria-label="Store ${o.store}">
+    <div class="band"><h2>Store ${o.store}</h2><span class="state">${esc(label)}</span></div>
+    <div class="body">${info}
+      <table><colgroup><col class="c-name"><col class="c-num"><col class="c-num"><col class="c-you"></colgroup><thead><tr><th>Product</th><th>Our suggestion</th><th>Usual amount</th><th class="you">You order</th></tr></thead>
+      <tbody>${rows}</tbody></table>
+      <p class="legend">In units. Usual amount = average of the same weekday over the last 4 weeks.</p>
+      ${sent ? "" : `<div class="actions"><button class="primary" data-save="${o.store}" disabled>Save my changes</button>
+        <span class="saved${msg && msg.error ? " error" : ""}">${esc(msg ? msg.text : "")}</span></div>`}
+    </div></section>`;
+}
+
+// Messages from notify, reworded for the manager (no technical words, dates in full, HH:MM).
+function message(n) {
+  const store = String(n.recipient || "").replace(/^manager-/, "Store ");
+  const dateIn = s => String(s).replace(/(\d{4}-\d{2}-\d{2})/, (_, d) => longDate(d));
+  let title = String(n.title || ""), body = String(n.body || "");
+  title = title.replace(/^Fallback order sent for/, "Backup order sent for").replace(/^Order sent for/, "Order sent to the supplier for");
+  title = dateIn(title);
+  const [lines, reason] = body.split(/\.\s*The forecast was not used:\s*/);
+  body = lines.replace(/\bbread\b/, "Bread").replace(/\bfruit & veg\b/, "Fruit & vegetables").replace(/\bdairy\b/, "Dairy")
+              .replace(/, /g, " · ").replace(/\(your corrections: ([^)]*)\)/, "(changed by you: $1)");
+  if (reason !== undefined) body += `. Our forecast was not available: ${plainReason(reason)}.`;
+  return `<li class="${n.alert ? "alert" : ""}">
+    ${n.alert ? `<span class="tag">⚠ Alert</span>` : ""}<span class="title">${esc(title)}</span>
+    <div>${esc(body)}</div><div class="meta">${esc(String(n.at || "").slice(0, 5))} · ${esc(store)}</div></li>`;
 }
 
 async function refresh() {
   health = health || await j("/health");
-  document.getElementById("when").textContent =
-    `orders for ${health.orders_for} · sent to the supplier at ${health.deadline}`;
   const orders = await Promise.all(STORES.map(s => j(`/orders/${s}/${health.orders_for}`)));
+  document.getElementById("title").textContent = `Fresh order for ${longDate(health.orders_for)}`;
+  document.getElementById("subtitle").textContent = orders.every(o => o.published)
+    ? "Sent to the supplier. It can no longer be changed."
+    : `Sent automatically to the supplier at ${health.deadline}. You can change any quantity until then.`;
   document.getElementById("stores").innerHTML = orders.map(card).join("");
   const m = await j("/messages");
-  document.querySelector("#msgs ul").innerHTML = (m.notifications || []).slice().reverse().map(n =>
-    `<li class="${n.alert ? "alert" : ""}"><span class="muted">${n.at}</span> · ${n.recipient} · <b>${n.title}</b> — ${n.body}</li>`
-  ).join("") || `<li class="muted">${m.error || "No message yet."}</li>`;
+  const items = (m.notifications || []).slice().reverse();
+  document.querySelector("#msgs ul").innerHTML = items.map(message).join("") ||
+    `<li class="muted">${m.error ? "Messages are not available right now." : "No message yet."}</li>`;
 }
 
+// A changed quantity is highlighted until it is saved; the card's Save button is active only then.
+document.addEventListener("input", e => {
+  const i = e.target;
+  if (!i.dataset || !i.dataset.store) return;
+  const dirty = i.value !== "" && Number(i.value) !== Number(i.dataset.saved);
+  i.classList.toggle("dirty", dirty);
+  i.parentElement.querySelector(".note.dirty").hidden = !dirty;
+  const s = i.dataset.store;
+  document.querySelector(`button[data-save="${s}"]`).disabled =
+    !document.querySelector(`input.dirty[data-store="${s}"]`);
+});
+
 document.addEventListener("click", async e => {
-  const st = document.getElementById("status");
-  if (e.target.dataset.save) {
-    const s = e.target.dataset.save;
-    const inputs = [...document.querySelectorAll(`input[data-store="${s}"]`)];
-    const o = await j(`/orders/${s}/${health.orders_for}`);
-    for (const i of inputs) {
-      const line = o.lines.find(l => l.category === i.dataset.cat);
-      if (Number(i.value) !== line.quantity) {
+  const btn = e.target.closest("button");
+  if (!btn) return;
+  if (btn.dataset.save) {
+    const s = btn.dataset.save;
+    btn.disabled = true;
+    try {
+      for (const i of document.querySelectorAll(`input.dirty[data-store="${s}"]`)) {   // one correction per changed line
         await j("/corrections", {method: "POST", headers: {"Content-Type": "application/json"},
           body: JSON.stringify({store: s, day: health.orders_for, category: i.dataset.cat,
                                 quantity: Number(i.value), reason: "manager screen"})});
       }
+      saved[s] = {text: "Your changes are saved.", at: Date.now()};
+    } catch (err) {
+      saved[s] = {error: true, at: Date.now(), text: err.status === 409 ? "Too late: this order has already been sent."
+                                                        : "Could not save. Please try again."};
     }
-    st.textContent = `Corrections saved for ${s}.`;
-    refresh();
+    refresh().catch(() => {});
   }
-  if (e.target.id === "publish") {
-    e.target.disabled = true;
+  if (btn.id === "publish") {
+    const st = document.getElementById("status");
+    btn.disabled = true;
     try {
       const r = await j("/publish", {method: "POST"});
-      st.textContent = r.results.map(x => `${x.store}: ${x.status} (${x.source})`).join(" · ") + ` in ${r.ms} ms`;
-    } catch (err) { st.textContent = "Publish failed: " + err.message; }
-    e.target.disabled = false;
-    setTimeout(refresh, 800);
+      const sent = r.results.filter(x => x.status === "published");
+      if (!sent.length) st.textContent = "Nothing new to send: tonight's orders have already been sent.";
+      else {
+        const by = src => sent.filter(x => x.source === src).map(x => x.store).join(", ");
+        st.textContent = "Orders sent: " + [["model", "suggested order"], ["fallback", "backup order"]]
+          .filter(([src]) => by(src)).map(([src, w]) => `${by(src)} — ${w}`).join(" · ");
+      }
+    } catch (err) { st.textContent = "Could not send: " + err.message; }
+    btn.disabled = false;
+    setTimeout(() => refresh().catch(() => {}), 800);
   }
 });
 
-refresh().catch(err => document.getElementById("when").textContent = "Error: " + err.message);
-let editing = false;
-document.addEventListener("input", () => { editing = true; });
-document.addEventListener("click", e => { if (e.target.dataset.save || e.target.id === "publish") editing = false; }, true);
-setInterval(() => { if (!editing && document.activeElement.tagName !== "INPUT") refresh().catch(() => {}); }, 5000);
+refresh().catch(err => { document.getElementById("subtitle").textContent = "The order cannot be loaded right now. " + err.message; });
+// Refresh every 5 s, except while the manager is typing or has unsaved changes.
+setInterval(() => {
+  const typing = document.activeElement && document.activeElement.tagName === "INPUT";
+  if (!typing && !document.querySelector("input.dirty")) refresh().catch(() => {});
+}, 5000);
 </script>
 </body>
 </html>
