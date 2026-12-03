@@ -1,7 +1,7 @@
 # Anti-waste restocking — Group 3
 
-Mathilde Maudet · Santiago Pastrana · Lucas Duthu Paloumet
-Advanced Cloud AI Infrastructure, Albert School — oral on Fri 4 Dec 2026, everything sent by Thu 3 Dec, 23:59.
+Mathilde Maudet · Santiago Pastrana · Lucas Duthu Paloumet · Emma Neumayer · Laura Oldakowski
+Advanced Cloud AI Infrastructure, Albert School — oral on Fri 4 Dec 2026.
 
 **In one sentence:** every evening, each of Popote's three dark stores receives the quantity of fresh products
 (bread, fruit and vegetables, dairy) to order for tomorrow, chosen to cost the least between what is thrown away
