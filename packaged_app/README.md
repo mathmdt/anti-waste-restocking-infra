@@ -37,8 +37,10 @@ The world's "today" is **Fri 6 Nov 2026** (the course data ends on Thu 5 Nov), s
 
 1. **See tomorrow's order.** Open http://localhost:8060: the screen reads *Fresh order for Saturday 7 November*
    and the three stores are **blue**, marked *Ready — check before 20:00*. Each card shows *Our suggestion* (the
-   model), the *Usual amount* (the fallback: same weekday, last 4 weeks) and *You order* (what will be sent). Same
-   in JSON: `curl http://localhost:8060/orders/S1/2026-11-07`
+   model), the *Usual amount* (the fallback: same weekday, last 4 weeks) and *You order* (what will be sent).
+   Click *Why this number?* under *Bread*: the last 8 Saturdays' demand, why we suggest this quantity (the cost of
+   an unsold unit vs a missing one) and how the usual amount is computed, all from the real data. Same in JSON:
+   `curl http://localhost:8060/orders/S1/2026-11-07` and `curl http://localhost:8060/orders/S1/2026-11-07/why`
 2. **Correct a quantity.** On the screen, change S1's bread to 50: the box turns yellow, *Not saved yet*. Click
    *Save my changes* (active only when something changed): the box shows *Changed by you at …*. Or with curl:
    `curl -X POST http://localhost:8060/corrections -H 'Content-Type: application/json' -d '{"store":"S1","day":"2026-11-07","category":"bread","quantity":50,"reason":"school fair"}'`.

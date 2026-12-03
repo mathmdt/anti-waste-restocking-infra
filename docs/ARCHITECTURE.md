@@ -291,7 +291,8 @@ uses `SKIP LOCKED` so two relays would not send the same row twice.
 - **What it does:** the manager screen and the API, the 20:00 deadline, the outbox relay, and the dashboard's data.
   Course modules: S3 (service), S4 (outbox, idempotency).
 - **Routes:** `GET /` (screen) · `GET /orders/{store}/{day}` (tomorrow's order: model if ready, else fallback,
-  with corrections applied) · `POST /corrections` (409 once the order has left) · `POST /publish` (what the
+  with corrections applied) · `GET /orders/{store}/{day}/why` (read only: the last 8 same weekdays and the costs
+  behind each line, for the screen's *Why this number?*) · `POST /corrections` (409 once the order has left) · `POST /publish` (what the
   deadline does, by hand for the demo) · `GET /messages` (the managers' messages, read from notify) ·
   `GET /dashboard` (what the hub shows) · `GET /health`, `/metrics`.
 - **Calls:** Postgres (SQL), the queue (relay), notify (`GET /notifications`). **Called by:** the manager's browser,
