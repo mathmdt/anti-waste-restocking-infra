@@ -1,6 +1,6 @@
 # Operations
 
-Owner: ........
+Owner: Emma Neumayer
 
 What breaks when we're ten times bigger, and who fixes it at 19:05 on a Friday?
 
